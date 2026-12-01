@@ -1,0 +1,17 @@
+{
+    "format": 1,
+    "releases": [
+        {
+            "version": "1.0.0",
+            "zip": "https://github.com/fellarrusto/kris-plugin-prenotazioni/releases/download/v1.0.0/prenotazioni-1.0.0.zip",
+            "sha256": "86a06aff2ff77395a0b05cd21032924c57092b075840587780d5139c09858293",
+            "size": 64814,
+            "requires": {
+                "kris": "2.2.0",
+                "php": "8.3"
+            },
+            "changelog_it": "Prima versione: prenotazione di un orario con numero di persone, email di conferma e annullamento, pannello per prenotazioni e disponibilità.",
+            "date": "2026-12-01"
+        }
+    ]
+}
