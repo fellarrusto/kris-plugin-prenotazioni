@@ -85,7 +85,6 @@ const r = await kb.book({ persone: 2, data: '2026-12-12', ora: '20:30', nome, co
 | `dettaglio` | GET `t` | 20/10m | riepilogo dal gettone dell'email |
 | `annulla` | POST `t` | 10/10m | annulla entro la soglia |
 
-Esempi completi in `examples/`: modulo su una colonna con il markup del tema, procedura a passi, modale con l'API.
 
 ## Email
 
