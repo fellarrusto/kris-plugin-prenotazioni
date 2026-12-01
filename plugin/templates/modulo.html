@@ -1,0 +1,69 @@
+<form class="kb" data-kris-booking="{{config_json}}" novalidate>
+  {{#if con_stile}}<link rel="stylesheet" href="{{stile}}">{{/if}}
+  <input type="hidden" data-kb-field="kris_form_token" value="{{form_token}}">
+
+  <div class="kb-row">
+    <label class="kb-label" for="kb-persone-{{lang}}">{{ui_people}}</label>
+    <select class="kb-input kb-people" id="kb-persone-{{lang}}" data-kb-field="persone" data-min="{{min_persone}}" data-max="{{max_persone}}"></select>
+  </div>
+
+  <div class="kb-pick">
+    <div class="kb-cal" data-kb-calendar aria-label="{{ui_day}}"></div>
+    <div class="kb-times">
+      <p class="kb-label" id="kb-times-label-{{lang}}">{{ui_time}}</p>
+      <div class="kb-slots" data-kb-slots role="group" aria-labelledby="kb-times-label-{{lang}}" aria-live="polite">
+        <p class="kb-hint">{{ui_pick_day}}</p>
+      </div>
+      <p class="kb-error" data-kb-error="ora" role="alert"></p>
+    </div>
+  </div>
+
+  <div class="kb-details" data-kb-details hidden>
+    <p class="kb-summary" data-kb-summary></p>
+    <div class="kb-grid">
+      <div class="kb-row">
+        <label class="kb-label" for="kb-nome-{{lang}}">{{ui_first_name}}</label>
+        <input class="kb-input" id="kb-nome-{{lang}}" data-kb-field="nome" autocomplete="given-name" required>
+        <p class="kb-error" data-kb-error="nome" role="alert"></p>
+      </div>
+      <div class="kb-row">
+        <label class="kb-label" for="kb-cognome-{{lang}}">{{ui_last_name}}</label>
+        <input class="kb-input" id="kb-cognome-{{lang}}" data-kb-field="cognome" autocomplete="family-name" required>
+        <p class="kb-error" data-kb-error="cognome" role="alert"></p>
+      </div>
+      <div class="kb-row">
+        <label class="kb-label" for="kb-telefono-{{lang}}">{{ui_phone}}</label>
+        <input class="kb-input" id="kb-telefono-{{lang}}" type="tel" data-kb-field="telefono" autocomplete="tel" required>
+        <p class="kb-error" data-kb-error="telefono" role="alert"></p>
+      </div>
+      <div class="kb-row">
+        <label class="kb-label" for="kb-email-{{lang}}">{{ui_email}}</label>
+        <input class="kb-input" id="kb-email-{{lang}}" type="email" data-kb-field="email" autocomplete="email" required>
+        <p class="kb-error" data-kb-error="email" role="alert"></p>
+      </div>
+    </div>
+    {{#if note_attive}}
+    <div class="kb-row">
+      <label class="kb-label" for="kb-note-{{lang}}">{{ui_notes}} <span class="kb-muted">{{ui_notes_hint}}</span></label>
+      <textarea class="kb-input" id="kb-note-{{lang}}" data-kb-field="note" rows="2" maxlength="500"></textarea>
+    </div>
+    {{/if}}
+    <div class="kb-hp" aria-hidden="true">
+      <label>Sito web <input data-kb-field="sito_web" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <div class="kb-terms">
+      <label class="kb-check"><input type="checkbox" data-kb-field="condizioni" required> <span>{{etichetta_condizioni}}</span></label>
+      <details class="kb-terms-text">
+        <summary>{{ui_show_terms}}</summary>
+        <div>{{condizioni}}</div>
+      </details>
+      {{#if privacy_url}}<p class="kb-muted"><a href="{{privacy_url}}" target="_blank" rel="noopener">{{ui_privacy}}</a></p>{{/if}}
+      <p class="kb-error" data-kb-error="condizioni" role="alert"></p>
+    </div>
+    <p class="kb-error" data-kb-error role="alert"></p>
+    <button class="kb-button" type="submit" data-kb-submit>{{ui_submit}}</button>
+  </div>
+
+  <div class="kb-done" data-kb-done hidden tabindex="-1"></div>
+  <script src="{{script}}" defer></script>
+</form>

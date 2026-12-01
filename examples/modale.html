@@ -1,0 +1,10 @@
+<!--
+  Il blocco pronto dentro un <dialog>, aperto da un pulsante. I gestori stanno in modale.js
+  (assets/js/ del tema): niente onclick nei template.
+-->
+<button type="button" class="button" data-open-booking>Prenota un tavolo</button>
+<dialog class="booking-dialog" id="booking-dialog" aria-label="Prenota un tavolo">
+  <button type="button" class="booking-close" data-close-booking aria-label="Chiudi">×</button>
+  <div k-plugin="prenotazioni:modulo"></div>
+</dialog>
+<script src="assets/js/modale.js" defer></script>

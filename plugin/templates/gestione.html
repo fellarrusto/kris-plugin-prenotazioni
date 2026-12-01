@@ -1,0 +1,7 @@
+<section class="kb kb-manage" data-kris-booking-manage="{{config_json}}" aria-live="polite">
+  {{#if con_stile}}<link rel="stylesheet" href="{{stile}}">{{/if}}
+  <div data-kb-manage-out><p class="kb-hint">{{ui_loading}}</p></div>
+  <p class="kb-error" data-kb-error role="alert"></p>
+  <button class="kb-button kb-button-danger" type="button" data-kb-cancel hidden>{{ui_cancel}}</button>
+  <script src="{{script}}" defer></script>
+</section>

@@ -1,0 +1,50 @@
+<!--
+  template/plugin-prenotazioni-modulo.html: sostituisce il markup del blocco prenotazioni:modulo.
+  Le etichette vengono da una raccolta del tema, prenota_testi (crearla con i campi usati qui),
+  così il cliente le cambia dall'editor. Lo stile è tutto del tema: niente booking.css.
+-->
+<form class="booking" data-kris-booking="{{config_json}}" novalidate>
+  <input type="hidden" data-kb-field="kris_form_token" value="{{form_token}}">
+  <h2 class="booking-title">{{prenota_testi.titolo}}</h2>
+
+  <label class="booking-field">{{prenota_testi.persone}}
+    <select data-kb-field="persone"></select>
+  </label>
+
+  <div class="booking-calendar" data-kb-calendar></div>
+
+  <div class="booking-times" data-kb-slots role="group" aria-label="{{prenota_testi.orario}}">
+    <template>
+      <button class="booking-time" type="button"><span data-kb-slot-time></span> <small data-kb-slot-few hidden>{{ui_few}}</small></button>
+    </template>
+  </div>
+  <p class="booking-error" data-kb-error="ora" role="alert"></p>
+
+  <fieldset class="booking-details" data-kb-details hidden>
+    <legend data-kb-summary></legend>
+    <label>{{ui_first_name}} <input data-kb-field="nome" autocomplete="given-name" required></label>
+    <p class="booking-error" data-kb-error="nome" role="alert"></p>
+    <label>{{ui_last_name}} <input data-kb-field="cognome" autocomplete="family-name" required></label>
+    <p class="booking-error" data-kb-error="cognome" role="alert"></p>
+    <label>{{ui_phone}} <input type="tel" data-kb-field="telefono" autocomplete="tel" required></label>
+    <p class="booking-error" data-kb-error="telefono" role="alert"></p>
+    <label>{{ui_email}} <input type="email" data-kb-field="email" autocomplete="email" required></label>
+    <p class="booking-error" data-kb-error="email" role="alert"></p>
+    {{#if note_attive}}<label>{{ui_notes}} <textarea data-kb-field="note" rows="2"></textarea></label>{{/if}}
+    <div hidden aria-hidden="true"><input data-kb-field="sito_web" tabindex="-1" autocomplete="off"></div>
+    <label class="booking-check"><input type="checkbox" data-kb-field="condizioni" required> {{etichetta_condizioni}}</label>
+    <details><summary>{{ui_show_terms}}</summary>{{condizioni}}</details>
+    {{#if privacy_url}}<a href="{{privacy_url}}">{{ui_privacy}}</a>{{/if}}
+    <p class="booking-error" data-kb-error="condizioni" role="alert"></p>
+    <p class="booking-error" data-kb-error role="alert"></p>
+    <button class="button" type="submit" data-kb-submit>{{prenota_testi.conferma}}</button>
+  </fieldset>
+
+  <div class="booking-done" data-kb-done hidden tabindex="-1">
+    <h3 data-kb-out="title"></h3>
+    <p><span data-kb-out="date"></span> · <span data-kb-out="time"></span> · <span data-kb-out="people"></span> {{ui_people_n}}</p>
+    <p>{{ui_code}}: <strong data-kb-out="code"></strong></p>
+    <p data-kb-out="text"></p>
+  </div>
+  <script src="{{script}}" defer></script>
+</form>

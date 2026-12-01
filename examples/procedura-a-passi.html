@@ -1,0 +1,29 @@
+<!--
+  Una procedura in tre passi scritta dal tema con l'API dello script (procedura-a-passi.js in assets/js/).
+  Il blocco serve solo a caricare lo script del plugin: data-style="none" e un template del tema
+  template/plugin-prenotazioni-modulo.html con dentro soltanto <script src="{{script}}" defer></script>.
+-->
+<div k-plugin="prenotazioni:modulo" data-style="none"></div>
+<section class="steps" id="prenota-passi" aria-live="polite">
+  <div data-step="1">
+    <label>Persone <input type="number" name="persone" min="1" value="2"></label>
+    <label>Giorno <input type="date" name="data"></label>
+    <div class="steps-times" data-times></div>
+  </div>
+
+  <form data-step="2" hidden>
+    <p data-when></p>
+    <label>Nome <input name="nome" required></label>
+    <label>Cognome <input name="cognome" required></label>
+    <label>Telefono <input name="telefono" type="tel" required></label>
+    <label>Email <input name="email" type="email" required></label>
+    <label><input type="checkbox" name="condizioni" required> <span data-terms-label></span></label>
+    <div data-terms></div>
+    <p class="steps-error" role="alert" data-error></p>
+    <button type="button" data-back>Indietro</button>
+    <button type="submit">Prenota</button>
+  </form>
+
+  <div data-step="3" hidden><h2>Prenotazione registrata</h2><p data-done></p></div>
+</section>
+<script src="assets/js/procedura-a-passi.js" defer></script>
