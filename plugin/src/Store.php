@@ -21,6 +21,8 @@ final class Store
 
     /** Stati che occupano posti. */
     public const ACTIVE = ['pending', 'confirmed', 'arrived'];
+    /** Giorni di validità dei link per approvare dall'email. */
+    public const REVIEW_DAYS = 7;
     public const STATUSES = ['pending', 'confirmed', 'rejected', 'cancelled', 'arrived', 'noshow'];
 
     public function __construct(private Context $kris)
@@ -68,6 +70,14 @@ final class Store
             $items->save(['id' => 0, 'values' => $item['values']]);
             return $this->config();
         });
+    }
+
+    /** Lo stato di una nuova prenotazione dal sito: da approvare, o confermata subito. */
+    public static function initialStatus(array $settings, int $people): string
+    {
+        if ($settings['mode'] === 'manual') return 'pending';
+        $max = (int) $settings['auto_max_people'];
+        return $max > 0 && $people > $max ? 'pending' : 'confirmed';
     }
 
     public function timezone(?array $settings = null): \DateTimeZone
@@ -162,6 +172,21 @@ final class Store
         return null;
     }
 
+    /**
+     * La richiesta di un link di approvazione e l'indirizzo a cui era stato mandato.
+     *
+     * @return array{0: array, 1: string}|null
+     */
+    public function byReviewHash(string $hash): ?array
+    {
+        foreach ($this->allBookings() as $b) {
+            foreach (is_array($b['review'] ?? null) ? $b['review'] : [] as $r) {
+                if (hash_equals((string) ($r['hash'] ?? ''), $hash)) return [$b, (string) $r['to']];
+            }
+        }
+        return null;
+    }
+
     /** Un codice breve mai usato, come K7F-329. */
     public function newCode(array $existing): string
     {
@@ -218,6 +243,7 @@ final class Store
                 foreach (['first_name', 'last_name', 'phone', 'email', 'notes', 'internal_notes', 'token_hash'] as $k) $v[$k] = '';
                 $v['history'] = [];
                 $v['emails'] = [];
+                $v['review'] = [];
                 $v['anonymized'] = true;
                 $items->save(['id' => $b['id'], 'values' => $v]);
             }

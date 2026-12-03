@@ -25,6 +25,8 @@ return function (Context $kris): void {
     $kris->on('endpoint:prenota', $site->book(...));
     $kris->on('endpoint:dettaglio', $site->detail(...));
     $kris->on('endpoint:annulla', $site->cancel(...));
+    $kris->on('endpoint:richiesta', $site->review(...));
+    $kris->on('endpoint:decidi', $site->decide(...));
 
     // Il markup dei blocchi lo può sostituire il tema: template/plugin-prenotazioni-modulo.html
     $kris->on('block:modulo', fn(array $page, array $attrs) => $kris->render('modulo', $site->blockValues($page, $attrs), ['condizioni' => 'richtext']));

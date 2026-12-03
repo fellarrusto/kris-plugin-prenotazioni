@@ -57,7 +57,9 @@
       slots: function (date, people) { return call('slot', 'GET', { data: date, persone: people }); },
       book: function (data) { return call('prenota', 'POST', null, data); },
       lookup: function (token) { return call('dettaglio', 'GET', { t: token }); },
-      cancel: function (token) { return call('annulla', 'POST', null, { t: token }); }
+      cancel: function (token) { return call('annulla', 'POST', null, { t: token }); },
+      review: function (token) { return call('richiesta', 'POST', null, { t: token }); },
+      decide: function (token, decision, reason) { return call('decidi', 'POST', null, { t: token, decisione: decision, motivo: reason || '' }); }
     };
   }
 
@@ -411,9 +413,71 @@
     return { client: api };
   }
 
+  // --- approvare una richiesta dall'email (stessa pagina, #kb-accetta=... o #kb-rifiuta=...) ---
+
+  var review = /^#kb-(accetta|rifiuta)=([A-Za-z0-9_-]+)$/.exec(location.hash);
+  // Il gettone non resta nell'indirizzo della pagina
+  if (review) history.replaceState(null, '', location.pathname + location.search);
+
+  function mountReview(root) {
+    var api = client(parseOpts(root.getAttribute('data-kris-booking-manage')));
+    var token = review[2];
+    // Via il contenuto per i clienti, restano stile e script
+    Array.prototype.slice.call(root.childNodes).forEach(function (n) {
+      if (!/^(LINK|STYLE|SCRIPT)$/.test(n.nodeName)) root.removeChild(n);
+    });
+    var box = root.appendChild(make('div', 'kb-review'));
+    function add(node) { return box.appendChild(node); }
+    function finish(text) {
+      box.textContent = '';
+      var p = add(make('p', 'kb-notice', text));
+      p.setAttribute('role', 'status');
+    }
+    function failed(e) { finish((e && e.data && e.data.error) || 'Qualcosa non ha funzionato. Riapri il link dall\'email.'); }
+    function button(cls, label, run) {
+      var b = make('button', 'kb-button ' + cls, label);
+      b.type = 'button';
+      b.addEventListener('click', run);
+      return b;
+    }
+
+    function show(d, rejecting) {
+      box.textContent = '';
+      add(make('h2', 'kb-title', rejecting ? 'Rifiuta la richiesta' : 'Richiesta da approvare'));
+      add(make('p', 'kb-done-when', d.name + ' \u00b7 ' + d.people + (d.people === 1 ? ' persona' : ' persone')));
+      add(make('p', '', d.when));
+      if (d.notes) add(make('p', 'kb-muted', d.notes));
+      var select;
+      if (rejecting) {
+        var label = add(make('label', 'kb-row'));
+        label.appendChild(make('span', 'kb-label', 'Motivo (lo legge il cliente nell\'email)'));
+        select = label.appendChild(make('select', 'kb-input'));
+        d.reasons.concat('').forEach(function (r) {
+          var o = select.appendChild(make('option', '', r || 'Nessun motivo'));
+          o.value = r;
+        });
+      }
+      function send(decision) {
+        qa(box, 'button').forEach(function (b) { b.disabled = true; });
+        api.decide(token, decision, select && select.value).then(function (r) { finish(r.message); }).catch(failed);
+      }
+      var row = add(make('div', 'kb-review-actions'));
+      if (rejecting) {
+        row.appendChild(button('kb-button-danger', 'Rifiuta e avvisa il cliente', function () { send('rifiuta'); }));
+        row.appendChild(button('kb-button-plain', 'Indietro', function () { show(d, false); }));
+      } else {
+        row.appendChild(button('', 'Accetta', function () { send('accetta'); }));
+        row.appendChild(button('kb-button-plain', 'Rifiuta\u2026', function () { show(d, true); }));
+      }
+    }
+
+    api.review(token).then(function (d) { show(d, review[1] === 'rifiuta'); }).catch(failed);
+    return { client: api };
+  }
+
   function mount(el) {
     if (!el || el.__krisBooking) return el && el.__krisBooking;
-    el.__krisBooking = el.hasAttribute('data-kris-booking-manage') ? mountManage(el) : mountForm(el);
+    el.__krisBooking = el.hasAttribute('data-kris-booking-manage') ? (review ? mountReview(el) : mountManage(el)) : mountForm(el);
     return el.__krisBooking;
   }
 

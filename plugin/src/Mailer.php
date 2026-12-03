@@ -90,14 +90,48 @@ final class Mailer
         return $ok;
     }
 
-    /** L'avviso all'admin (solo italiano). */
-    public function notifyAdmin(array $b, array $config, string $what = ''): void
+    /** Gli indirizzi scritti nelle impostazioni, separati da virgole, spazi o righe. */
+    public static function addresses(string $list): array
+    {
+        return array_values(array_unique(preg_split('/[\s,;]+/', mb_strtolower($list), -1, PREG_SPLIT_NO_EMPTY) ?: []));
+    }
+
+    /** Chi può approvare dall'email adesso: togliere un indirizzo o spegnere l'opzione annulla anche i link già mandati. */
+    public static function reviewers(array $settings): array
+    {
+        $on = $settings['notify'] === true && $settings['notify_decide'] === true && $settings['manage_page'] !== '' && $settings['site_url'] !== '';
+        return $on ? self::addresses((string) $settings['notify_email']) : [];
+    }
+
+    /**
+     * L'avviso agli indirizzi delle notifiche (solo italiano). $tokens (indirizzo => gettone)
+     * aggiunge i link per decidere: ognuno riceve il suo, così la cronologia dice chi ha deciso.
+     */
+    public function notifyAdmin(array $b, array $config, string $what = '', array $tokens = []): void
     {
         $s = $config['settings'];
-        if (($s['notify'] ?? false) !== true || !self::validEmail((string) $s['notify_email'])) return;
+        if (($s['notify'] ?? false) !== true) return;
         $mail = $this->render(self::template($config, 'admin', 'it'), $this->values($b, $config));
         if ($what !== '') $mail['subject'] = $what . ': ' . $mail['subject'];
-        if (!$this->send((string) $s['notify_email'], $mail, $config)) $this->kris->log('Avviso all\'indirizzo delle notifiche non partito.');
+        foreach (self::addresses((string) $s['notify_email']) as $to) {
+            $own = isset($tokens[$to]) ? self::withReviewLinks($mail, $s, $tokens[$to]) : $mail;
+            if (!$this->send($to, $own, $config)) $this->kris->log('Avviso a un indirizzo delle notifiche non partito.');
+        }
+    }
+
+    /**
+     * L'indirizzo del sito è quello salvato dal pannello, mai quello della richiesta: chi prenota
+     * potrebbe falsificare l'intestazione Host. Il gettone sta dopo #, quindi non arriva nei log.
+     */
+    private static function withReviewLinks(array $mail, array $s, string $token): array
+    {
+        $url = fn(string $do) => $s['site_url'] . '/index.php?page=' . rawurlencode((string) $s['manage_page']) . "#kb-{$do}={$token}";
+        $btn = fn(string $do, string $label, string $bg) => '<a href="' . htmlspecialchars($url($do), ENT_QUOTES, 'UTF-8')
+            . '" style="display:inline-block;margin:0 8px 8px 0;padding:12px 20px;border-radius:6px;background:' . $bg . ';color:#ffffff;text-decoration:none">' . $label . '</a>';
+        $note = 'I link valgono solo per questa richiesta, per ' . Store::REVIEW_DAYS . ' giorni. Non inoltrare questa email: chi la riceve può decidere al posto tuo.';
+        $mail['html'] .= '<p>' . $btn('accetta', 'Accetta', '#166534') . $btn('rifiuta', 'Rifiuta', '#b91c1c') . '</p><p style="font-size:13px;color:#6b7280">' . $note . '</p>';
+        $mail['text'] .= "\nAccetta: {$url('accetta')}\n\nRifiuta: {$url('rifiuta')}\n\n{$note}\n";
+        return $mail;
     }
 
     public function send(string $to, array $mail, array $config): bool

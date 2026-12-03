@@ -1,30 +1,30 @@
-import { ref as L, useId as Le, onMounted as ve, onBeforeUnmount as Ue, openBlock as l, createElementBlock as o, withModifiers as be, unref as V, normalizeStyle as Te, normalizeClass as Z, createElementVNode as e, toDisplayString as c, renderSlot as we, createVNode as B, createCommentVNode as w, watch as pe, computed as T, Fragment as S, renderList as E, createBlock as G, withCtx as P, createTextVNode as k, withDirectives as A, vModelText as N, vModelCheckbox as Me, inject as ce, reactive as Ee, vModelRadio as me, vModelSelect as ge, shallowRef as Re, provide as Se, resolveDynamicComponent as Pe } from "vue";
-import { pluginApi as Oe, KIcon as W, useUiStore as ae, KSwitch as he, RichText as Ne, useSiteStore as Fe } from "@kris/editor";
-const R = Oe("prenotazioni"), Ce = {
+import { ref as S, useId as Me, onMounted as ve, onBeforeUnmount as Ue, openBlock as t, createElementBlock as s, withModifiers as me, unref as h, normalizeStyle as Te, normalizeClass as Z, createElementVNode as e, toDisplayString as b, renderSlot as Ce, createVNode as O, createCommentVNode as _, watch as de, computed as I, Fragment as U, renderList as j, createBlock as F, withCtx as E, createTextVNode as k, withDirectives as x, vModelText as M, vModelCheckbox as xe, inject as be, reactive as Ee, vModelRadio as ce, vModelSelect as ze, shallowRef as Re, provide as Se, resolveDynamicComponent as Pe } from "vue";
+import { pluginApi as Oe, KIcon as Y, useUiStore as ne, KSwitch as ge, RichText as Ne, useSiteStore as Fe } from "@kris/editor";
+const T = Oe("prenotazioni"), he = {
   pending: { label: "Da approvare", tone: "warn" },
   confirmed: { label: "Confermata", tone: "" },
   arrived: { label: "Arrivati", tone: "ok" },
   noshow: { label: "Non presentati", tone: "muted" },
   cancelled: { label: "Annullata", tone: "danger" },
   rejected: { label: "Rifiutata", tone: "danger" }
-}, Ae = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"], qe = ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"], xe = (x) => String(x).padStart(2, "0"), re = (x) => `${x.getFullYear()}-${xe(x.getMonth() + 1)}-${xe(x.getDate())}`, ye = (x) => /* @__PURE__ */ new Date(`${x}T00:00:00`);
-function Be(x, $) {
-  const g = ye(x);
-  return g.setDate(g.getDate() + $), re(g);
+}, Ae = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"], qe = ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"], Le = (A) => String(A).padStart(2, "0"), re = (A) => `${A.getFullYear()}-${Le(A.getMonth() + 1)}-${Le(A.getDate())}`, ye = (A) => /* @__PURE__ */ new Date(`${A}T00:00:00`);
+function Be(A, $) {
+  const z = ye(A);
+  return z.setDate(z.getDate() + $), re(z);
 }
-function De(x, $) {
-  const g = ye(`${x}-01`);
-  return g.setMonth(g.getMonth() + $), re(g).slice(0, 7);
+function De(A, $) {
+  const z = ye(`${A}-01`);
+  return z.setMonth(z.getMonth() + $), re(z).slice(0, 7);
 }
-const Ie = (x) => new Intl.DateTimeFormat("it-IT", x), de = (x) => Ie({ weekday: "long", day: "numeric", month: "long" }).format(ye(x));
-function Ve(x) {
-  const $ = Ie({ month: "long", year: "numeric" }).format(ye(`${x}-01`));
+const Ie = (A) => new Intl.DateTimeFormat("it-IT", A), pe = (A) => Ie({ weekday: "long", day: "numeric", month: "long" }).format(ye(A));
+function Ve(A) {
+  const $ = Ie({ month: "long", year: "numeric" }).format(ye(`${A}-01`));
   return $.charAt(0).toUpperCase() + $.slice(1);
 }
-const J = (x, $, g) => `${x} ${x === 1 ? $ : g}`;
-function Ge(x, $, g = "text/csv;charset=utf-8") {
-  const _ = URL.createObjectURL(new Blob([$], { type: g })), i = document.createElement("a");
-  i.href = _, i.download = x, document.body.appendChild(i), i.click(), i.remove(), setTimeout(() => URL.revokeObjectURL(_), 1e3);
+const J = (A, $, z) => `${A} ${A === 1 ? $ : z}`;
+function Ge(A, $, z = "text/csv;charset=utf-8") {
+  const w = URL.createObjectURL(new Blob([$], { type: z })), u = document.createElement("a");
+  u.href = w, u.download = A, document.body.appendChild(u), u.click(), u.remove(), setTimeout(() => URL.revokeObjectURL(w), 1e3);
 }
 const Ke = ["role", "aria-labelledby"], Ye = { class: "pz-dialog-in" }, We = { class: "dialog-head" }, He = { class: "pz-dialog-title" }, Qe = ["id"], Xe = { class: "dialog-body" }, Je = {
   key: 0,
@@ -38,53 +38,53 @@ const Ke = ["role", "aria-labelledby"], Ye = { class: "pz-dialog-in" }, We = { c
     alert: Boolean
   },
   emits: ["close"],
-  setup(x, { emit: $ }) {
-    const g = x, _ = $, i = L(null), t = Le();
-    let b = null;
+  setup(A, { emit: $ }) {
+    const z = A, w = $, u = S(null), l = Me();
+    let y = null;
     ve(() => {
-      var u;
-      b = document.activeElement, (u = i.value) == null || u.showModal();
+      var d;
+      y = document.activeElement, (d = u.value) == null || d.showModal();
     }), Ue(() => {
-      var u;
-      (u = i.value) == null || u.close(), b && document.contains(b) && b.focus();
+      var d;
+      (d = u.value) == null || d.close(), y && document.contains(y) && y.focus();
     });
-    function v(u) {
-      if (u.target !== i.value) return;
-      const d = i.value.getBoundingClientRect();
-      (u.clientX < d.left || u.clientX > d.right || u.clientY < d.top || u.clientY > d.bottom) && _("close");
+    function m(d) {
+      if (d.target !== u.value) return;
+      const p = u.value.getBoundingClientRect();
+      (d.clientX < p.left || d.clientX > p.right || d.clientY < p.top || d.clientY > p.bottom) && w("close");
     }
-    return (u, d) => (l(), o("dialog", {
+    return (d, p) => (t(), s("dialog", {
       ref_key: "el",
-      ref: i,
-      class: Z(["pz-dialog", { "pz-drawer": g.drawer }]),
-      style: Te({ "--pz-w": g.width }),
-      role: g.alert ? "alertdialog" : "dialog",
-      "aria-labelledby": V(t),
-      onCancel: d[1] || (d[1] = be((a) => _("close"), ["prevent"])),
-      onClick: v
+      ref: u,
+      class: Z(["pz-dialog", { "pz-drawer": z.drawer }]),
+      style: Te({ "--pz-w": z.width }),
+      role: z.alert ? "alertdialog" : "dialog",
+      "aria-labelledby": h(l),
+      onCancel: p[1] || (p[1] = me((o) => w("close"), ["prevent"])),
+      onClick: m
     }, [
       e("div", Ye, [
         e("div", We, [
           e("div", He, [
-            e("h2", { id: V(t) }, c(g.title), 9, Qe),
-            we(u.$slots, "subtitle")
+            e("h2", { id: h(l) }, b(z.title), 9, Qe),
+            Ce(d.$slots, "subtitle")
           ]),
-          g.alert ? w("", !0) : (l(), o("button", {
+          z.alert ? _("", !0) : (t(), s("button", {
             key: 0,
             type: "button",
             class: "pz-icon-btn",
             "aria-label": "Chiudi",
-            onClick: d[0] || (d[0] = (a) => _("close"))
+            onClick: p[0] || (p[0] = (o) => w("close"))
           }, [
-            B(V(W), { name: "close" })
+            O(h(Y), { name: "close" })
           ]))
         ]),
         e("div", Xe, [
-          we(u.$slots, "default")
+          Ce(d.$slots, "default")
         ]),
-        u.$slots.foot ? (l(), o("div", Je, [
-          we(u.$slots, "foot")
-        ])) : w("", !0)
+        d.$slots.foot ? (t(), s("div", Je, [
+          Ce(d.$slots, "foot")
+        ])) : _("", !0)
       ])
     ], 46, Ke));
   }
@@ -99,56 +99,56 @@ const Ke = ["role", "aria-labelledby"], Ye = { class: "pz-dialog-in" }, We = { c
     disabled: Boolean
   },
   emits: ["update:modelValue", "info"],
-  setup(x, { emit: $ }) {
-    const g = x, _ = $, i = Le(), t = L(null);
-    pe(
-      () => g.date,
-      async (d) => {
-        if (t.value = null, !!/^\d{4}-\d{2}-\d{2}$/.test(d || ""))
+  setup(A, { emit: $ }) {
+    const z = A, w = $, u = Me(), l = S(null);
+    de(
+      () => z.date,
+      async (p) => {
+        if (l.value = null, !!/^\d{4}-\d{2}-\d{2}$/.test(p || ""))
           try {
-            t.value = (await R.get("day-get", { date: d })).day;
+            l.value = (await T.get("day-get", { date: p })).day;
           } catch {
-            t.value = null;
+            l.value = null;
           }
       },
       { immediate: !0 }
     );
-    const b = T(() => {
-      var a;
-      const d = [];
-      for (const s of ((a = t.value) == null ? void 0 : a.bands) || [])
-        for (const U of s.slots) {
-          const I = U.time === g.current ? g.people : 0, j = t.value.capacity - U.booked + I;
-          d.push({ time: U.time, left: j, off: U.off });
+    const y = I(() => {
+      var o;
+      const p = [];
+      for (const i of ((o = l.value) == null ? void 0 : o.bands) || [])
+        for (const V of i.slots) {
+          const q = V.time === z.current ? z.people : 0, L = l.value.capacity - V.booked + q;
+          p.push({ time: V.time, left: L, off: V.off });
         }
-      return g.modelValue && !d.some((s) => s.time === g.modelValue) && d.unshift({ time: g.modelValue, left: null, off: !1 }), d;
-    }), v = T(() => b.value.find((d) => d.time === g.modelValue)), u = T(() => {
-      if (!t.value) return "";
-      if (!t.value.open) return "Questo giorno è chiuso: la prenotazione si salva lo stesso.";
-      const d = v.value;
-      return !d || d.left === null ? "" : d.off ? `Le ${d.time} sono disattivate in questo giorno.` : d.left - g.people < 0 ? `Alle ${d.time} restano ${Math.max(0, d.left)} posti: la superi, ma si può.` : `Alle ${d.time} restano ${d.left} posti.`;
+      return z.modelValue && !p.some((i) => i.time === z.modelValue) && p.unshift({ time: z.modelValue, left: null, off: !1 }), p;
+    }), m = I(() => y.value.find((p) => p.time === z.modelValue)), d = I(() => {
+      if (!l.value) return "";
+      if (!l.value.open) return "Questo giorno è chiuso: la prenotazione si salva lo stesso.";
+      const p = m.value;
+      return !p || p.left === null ? "" : p.off ? `Le ${p.time} sono disattivate in questo giorno.` : p.left - z.people < 0 ? `Alle ${p.time} restano ${Math.max(0, p.left)} posti: la superi, ma si può.` : `Alle ${p.time} restano ${p.left} posti.`;
     });
-    return pe(u, (d) => _("info", d), { immediate: !0 }), (d, a) => (l(), o("div", Ze, [
-      e("label", { for: V(i) }, "Ora", 8, et),
+    return de(d, (p) => w("info", p), { immediate: !0 }), (p, o) => (t(), s("div", Ze, [
+      e("label", { for: h(u) }, "Ora", 8, et),
       e("select", {
-        id: V(i),
+        id: h(u),
         class: "input",
-        value: g.modelValue,
-        disabled: g.disabled || !g.date,
-        onChange: a[0] || (a[0] = (s) => _("update:modelValue", s.target.value))
+        value: z.modelValue,
+        disabled: z.disabled || !z.date,
+        onChange: o[0] || (o[0] = (i) => w("update:modelValue", i.target.value))
       }, [
-        a[1] || (a[1] = e("option", {
+        o[1] || (o[1] = e("option", {
           value: "",
           disabled: ""
         }, "Scegli", -1)),
-        (l(!0), o(S, null, E(b.value, (s) => (l(), o("option", {
-          key: s.time,
-          value: s.time
-        }, c(s.time) + c(s.off ? " · disattivato" : s.left !== null && s.left < g.people ? " · pieno" : ""), 9, lt))), 128))
+        (t(!0), s(U, null, j(y.value, (i) => (t(), s("option", {
+          key: i.time,
+          value: i.time
+        }, b(i.time) + b(i.off ? " · disattivato" : i.left !== null && i.left < z.people ? " · pieno" : ""), 9, lt))), 128))
       ], 40, tt)
     ]));
   }
-}, nt = { class: "muted pz-m0" }, at = { class: "mono" }, ot = { class: "pz-contacts" }, st = ["href"], it = ["href"], ut = {
+}, at = { class: "muted pz-m0" }, nt = { class: "mono" }, ot = { class: "pz-contacts" }, st = ["href"], it = ["href"], ut = {
   key: 2,
   class: "muted"
 }, rt = {
@@ -169,277 +169,277 @@ const Ke = ["role", "aria-labelledby"], Ye = { class: "pz-dialog-in" }, We = { c
 }, _t = ["disabled"], wt = {
   key: 5,
   class: "muted pz-m0"
-}, ht = { class: "field-label" }, Ct = { class: "pz-history" }, Vt = { key: 0 }, Ut = { class: "mono" }, St = { class: "mono" }, At = ["disabled"], xt = { class: "pz-m0" }, Lt = {
+}, Ct = { class: "field-label" }, ht = { class: "pz-history" }, Vt = { key: 0 }, Ut = { class: "mono" }, xt = { class: "mono" }, St = ["disabled"], At = { class: "pz-m0" }, Lt = {
   key: 0,
   class: "pz-check"
 }, Mt = { class: "field-label" }, Nt = ["disabled"], qt = {
   __name: "BookingDetail",
   props: { id: { type: Number, required: !0 } },
   emits: ["close", "changed", "review"],
-  setup(x, { emit: $ }) {
-    const g = x, _ = $, i = ae(), t = L(null), b = L({ people: 0, date: "", time: "", internal_notes: "" }), v = L(!1), u = L(!1), d = L({ send: !0, reason: "" });
-    async function a() {
+  setup(A, { emit: $ }) {
+    const z = A, w = $, u = ne(), l = S(null), y = S({ people: 0, date: "", time: "", internal_notes: "" }), m = S(!1), d = S(!1), p = S({ send: !0, reason: "" });
+    async function o() {
       try {
-        t.value = await R.get("bookings-get", { id: g.id }), b.value = { people: t.value.people, date: t.value.date, time: t.value.time, internal_notes: t.value.internal_notes };
-      } catch (D) {
-        i.toast(D.message), _("close");
+        l.value = await T.get("bookings-get", { id: z.id }), y.value = { people: l.value.people, date: l.value.date, time: l.value.time, internal_notes: l.value.internal_notes };
+      } catch (a) {
+        u.toast(a.message), w("close");
       }
     }
-    ve(a);
-    const s = T(() => t.value && ["pending", "confirmed"].includes(t.value.status)), U = T(() => t.value && ["pending", "confirmed", "arrived"].includes(t.value.status)), I = T(() => t.value && (b.value.date !== t.value.date || b.value.time !== t.value.time || Number(b.value.people) !== t.value.people)), j = T(() => t.value && (I.value || b.value.internal_notes !== t.value.internal_notes));
-    async function M() {
-      v.value = !0;
+    ve(o);
+    const i = I(() => l.value && ["pending", "confirmed"].includes(l.value.status)), V = I(() => l.value && ["pending", "confirmed", "arrived"].includes(l.value.status)), q = I(() => l.value && (y.value.date !== l.value.date || y.value.time !== l.value.time || Number(y.value.people) !== l.value.people)), L = I(() => l.value && (q.value || y.value.internal_notes !== l.value.internal_notes));
+    async function H() {
+      m.value = !0;
       try {
-        const D = await R.post("bookings-update", { id: g.id, ...b.value, people: Number(b.value.people) });
-        let z = "Modifiche salvate.";
-        D.email === !0 && (z += " Il cliente riceve la nuova conferma."), D.email === !1 && (z += " La nuova conferma non è partita."), D.warning && (z += " " + D.warning), _("changed", z), _("close");
-      } catch (D) {
-        i.toast(D.message);
+        const a = await T.post("bookings-update", { id: z.id, ...y.value, people: Number(y.value.people) });
+        let r = "Modifiche salvate.";
+        a.email === !0 && (r += " Il cliente riceve la nuova conferma."), a.email === !1 && (r += " La nuova conferma non è partita."), a.warning && (r += " " + a.warning), w("changed", r), w("close");
+      } catch (a) {
+        u.toast(a.message);
       } finally {
-        v.value = !1;
+        m.value = !1;
       }
     }
-    async function r(D, z, y = {}) {
-      v.value = !0;
+    async function G(a, r, f = {}) {
+      m.value = !0;
       try {
-        const X = await R.post("bookings-status", { id: g.id, status: D, ...y });
-        _("changed", z + (X.email === !1 ? " L’email non è partita." : "")), _("close");
-      } catch (X) {
-        i.toast(X.message);
+        const Q = await T.post("bookings-status", { id: z.id, status: a, ...f });
+        w("changed", r + (Q.email === !1 ? " L’email non è partita." : "")), w("close");
+      } catch (Q) {
+        u.toast(Q.message);
       } finally {
-        v.value = !1;
+        m.value = !1;
       }
     }
-    async function f() {
-      const D = t.value.people, z = t.value.time;
-      await r("cancelled", `Prenotazione annullata. ${D} ${D === 1 ? "posto" : "posti"} di nuovo liberi alle ${z}.`, {
-        send_email: d.value.send && !!t.value.email,
-        reason: d.value.reason
+    async function D() {
+      const a = l.value.people, r = l.value.time;
+      await G("cancelled", `Prenotazione annullata. ${a} ${a === 1 ? "posto" : "posti"} di nuovo liberi alle ${r}.`, {
+        send_email: p.value.send && !!l.value.email,
+        reason: p.value.reason
       });
     }
-    async function C() {
+    async function g() {
       try {
-        const D = await R.post("bookings-resend", { id: g.id });
-        i.toast(D.email ? "Email inviata di nuovo." : "L’email non è partita neanche stavolta: controlla l’indirizzo o l’hosting."), await a(), _("changed");
-      } catch (D) {
-        i.toast(D.message);
+        const a = await T.post("bookings-resend", { id: z.id });
+        u.toast(a.email ? "Email inviata di nuovo." : "L’email non è partita neanche stavolta: controlla l’indirizzo o l’hosting."), await o(), w("changed");
+      } catch (a) {
+        u.toast(a.message);
       }
     }
-    return pe(
-      () => b.value.date,
-      (D, z) => {
-        z && D !== z && (b.value.time = "");
+    return de(
+      () => y.value.date,
+      (a, r) => {
+        r && a !== r && (y.value.time = "");
       }
-    ), (D, z) => (l(), o(S, null, [
-      t.value && !u.value ? (l(), G(ee, {
+    ), (a, r) => (t(), s(U, null, [
+      l.value && !d.value ? (t(), F(ee, {
         key: 0,
-        title: t.value.name,
+        title: l.value.name,
         drawer: "",
         width: "460px",
-        onClose: z[10] || (z[10] = (y) => _("close"))
+        onClose: r[10] || (r[10] = (f) => w("close"))
       }, {
-        subtitle: P(() => {
-          var y;
+        subtitle: E(() => {
+          var f;
           return [
-            e("p", nt, [
-              k(c((y = V(Ce)[t.value.status]) == null ? void 0 : y.label) + " · ", 1),
-              e("span", at, c(t.value.code), 1),
-              k(" · " + c(t.value.source === "panel" ? "dal pannello" : "dal sito"), 1)
+            e("p", at, [
+              k(b((f = h(he)[l.value.status]) == null ? void 0 : f.label) + " · ", 1),
+              e("span", nt, b(l.value.code), 1),
+              k(" · " + b(l.value.source === "panel" ? "dal pannello" : "dal sito"), 1)
             ])
           ];
         }),
-        foot: P(() => [
-          U.value ? (l(), o("button", {
+        foot: E(() => [
+          V.value ? (t(), s("button", {
             key: 0,
             type: "button",
             class: "btn pz-ghost pz-danger",
-            onClick: z[9] || (z[9] = (y) => u.value = !0)
-          }, "Annulla prenotazione")) : w("", !0),
-          z[20] || (z[20] = e("span", { class: "pz-spacer" }, null, -1)),
+            onClick: r[9] || (r[9] = (f) => d.value = !0)
+          }, "Annulla prenotazione")) : _("", !0),
+          r[20] || (r[20] = e("span", { class: "pz-spacer" }, null, -1)),
           e("button", {
             type: "button",
             class: "btn btn-primary",
-            disabled: !j.value || v.value || s.value && !b.value.time,
-            onClick: M
-          }, "Salva le modifiche", 8, At)
+            disabled: !L.value || m.value || i.value && !y.value.time,
+            onClick: H
+          }, "Salva le modifiche", 8, St)
         ]),
-        default: P(() => [
+        default: E(() => [
           e("div", ot, [
-            t.value.phone ? (l(), o("a", {
+            l.value.phone ? (t(), s("a", {
               key: 0,
-              href: `tel:${t.value.phone.replace(/\s/g, "")}`
-            }, c(t.value.phone), 9, st)) : w("", !0),
-            t.value.email ? (l(), o("a", {
+              href: `tel:${l.value.phone.replace(/\s/g, "")}`
+            }, b(l.value.phone), 9, st)) : _("", !0),
+            l.value.email ? (t(), s("a", {
               key: 1,
-              href: `mailto:${t.value.email}`
-            }, c(t.value.email), 9, it)) : w("", !0),
-            t.value.notes ? (l(), o("span", ut, "«" + c(t.value.notes) + "»", 1)) : w("", !0)
+              href: `mailto:${l.value.email}`
+            }, b(l.value.email), 9, it)) : _("", !0),
+            l.value.notes ? (t(), s("span", ut, "«" + b(l.value.notes) + "»", 1)) : _("", !0)
           ]),
-          t.value.email_failed ? (l(), o("div", rt, [
-            z[15] || (z[15] = e("span", null, "L'ultima email al cliente non è partita.", -1)),
+          l.value.email_failed ? (t(), s("div", rt, [
+            r[15] || (r[15] = e("span", null, "L'ultima email al cliente non è partita.", -1)),
             e("button", {
               type: "button",
               class: "btn btn-white btn-small",
-              onClick: C
+              onClick: g
             }, "Riprova l'invio")
-          ])) : w("", !0),
+          ])) : _("", !0),
           e("div", dt, [
             e("label", pt, [
-              z[16] || (z[16] = k("Persone", -1)),
-              A(e("input", {
-                "onUpdate:modelValue": z[0] || (z[0] = (y) => b.value.people = y),
+              r[16] || (r[16] = k("Persone", -1)),
+              x(e("input", {
+                "onUpdate:modelValue": r[0] || (r[0] = (f) => y.value.people = f),
                 class: "input",
                 type: "number",
                 min: "1",
-                disabled: !s.value
+                disabled: !i.value
               }, null, 8, vt), [
-                [N, b.value.people]
+                [M, y.value.people]
               ])
             ]),
             e("label", mt, [
-              z[17] || (z[17] = k("Data", -1)),
-              A(e("input", {
-                "onUpdate:modelValue": z[1] || (z[1] = (y) => b.value.date = y),
+              r[17] || (r[17] = k("Data", -1)),
+              x(e("input", {
+                "onUpdate:modelValue": r[1] || (r[1] = (f) => y.value.date = f),
                 class: "input",
                 type: "date",
-                disabled: !s.value
+                disabled: !i.value
               }, null, 8, ct), [
-                [N, b.value.date]
+                [M, y.value.date]
               ])
             ]),
-            B(je, {
-              modelValue: b.value.time,
-              "onUpdate:modelValue": z[2] || (z[2] = (y) => b.value.time = y),
-              date: b.value.date,
-              people: Number(b.value.people),
-              exclude: t.value.id,
-              current: t.value.date === b.value.date ? t.value.time : "",
-              disabled: !s.value
+            O(je, {
+              modelValue: y.value.time,
+              "onUpdate:modelValue": r[2] || (r[2] = (f) => y.value.time = f),
+              date: y.value.date,
+              people: Number(y.value.people),
+              exclude: l.value.id,
+              current: l.value.date === y.value.date ? l.value.time : "",
+              disabled: !i.value
             }, null, 8, ["modelValue", "date", "people", "exclude", "current", "disabled"])
           ]),
-          s.value ? (l(), o("p", bt, "Se cambi data, ora o persone il cliente riceve una nuova conferma.")) : w("", !0),
-          t.value.status === "confirmed" ? (l(), o("div", yt, [
+          i.value ? (t(), s("p", bt, "Se cambi data, ora o persone il cliente riceve una nuova conferma.")) : _("", !0),
+          l.value.status === "confirmed" ? (t(), s("div", yt, [
             e("button", {
               type: "button",
               class: "btn btn-primary",
-              disabled: v.value,
-              onClick: z[3] || (z[3] = (y) => r("arrived", `${t.value.name}: arrivati.`))
+              disabled: m.value,
+              onClick: r[3] || (r[3] = (f) => G("arrived", `${l.value.name}: arrivati.`))
             }, "Segna come arrivati", 8, ft),
             e("button", {
               type: "button",
               class: "btn btn-white",
-              disabled: v.value,
-              onClick: z[4] || (z[4] = (y) => r("noshow", `${t.value.name}: non presentati.`))
+              disabled: m.value,
+              onClick: r[4] || (r[4] = (f) => G("noshow", `${l.value.name}: non presentati.`))
             }, "Non presentati", 8, gt)
-          ])) : t.value.status === "pending" ? (l(), o("div", zt, [
+          ])) : l.value.status === "pending" ? (t(), s("div", zt, [
             e("button", {
               type: "button",
               class: "btn btn-primary",
-              disabled: v.value,
-              onClick: z[5] || (z[5] = (y) => r("confirmed", "Prenotazione confermata. Il cliente riceve l’email."))
+              disabled: m.value,
+              onClick: r[5] || (r[5] = (f) => G("confirmed", "Prenotazione confermata. Il cliente riceve l’email."))
             }, "Accetta", 8, kt),
             e("button", {
               type: "button",
               class: "btn btn-white",
-              onClick: z[6] || (z[6] = (y) => _("review"))
+              onClick: r[6] || (r[6] = (f) => w("review"))
             }, "Rifiuta…")
-          ])) : t.value.status === "arrived" || t.value.status === "noshow" ? (l(), o("div", $t, [
+          ])) : l.value.status === "arrived" || l.value.status === "noshow" ? (t(), s("div", $t, [
             e("button", {
               type: "button",
               class: "btn btn-white",
-              disabled: v.value,
-              onClick: z[7] || (z[7] = (y) => r("confirmed", `${t.value.name}: di nuovo confermata.`))
+              disabled: m.value,
+              onClick: r[7] || (r[7] = (f) => G("confirmed", `${l.value.name}: di nuovo confermata.`))
             }, "Torna a confermata", 8, _t)
-          ])) : w("", !0),
-          t.value.reason && (t.value.status === "cancelled" || t.value.status === "rejected") ? (l(), o("p", wt, "Motivo: " + c(t.value.reason), 1)) : w("", !0),
-          e("label", ht, [
-            z[18] || (z[18] = k("Note interne", -1)),
-            A(e("textarea", {
-              "onUpdate:modelValue": z[8] || (z[8] = (y) => b.value.internal_notes = y),
+          ])) : _("", !0),
+          l.value.reason && (l.value.status === "cancelled" || l.value.status === "rejected") ? (t(), s("p", wt, "Motivo: " + b(l.value.reason), 1)) : _("", !0),
+          e("label", Ct, [
+            r[18] || (r[18] = k("Note interne", -1)),
+            x(e("textarea", {
+              "onUpdate:modelValue": r[8] || (r[8] = (f) => y.value.internal_notes = f),
               class: "input",
               rows: "2",
               placeholder: "Le vede solo chi usa il pannello"
             }, null, 512), [
-              [N, b.value.internal_notes]
+              [M, y.value.internal_notes]
             ])
           ]),
-          e("details", Ct, [
-            z[19] || (z[19] = e("summary", null, "Cronologia", -1)),
+          e("details", ht, [
+            r[19] || (r[19] = e("summary", null, "Cronologia", -1)),
             e("ul", null, [
-              t.value.terms_version ? (l(), o("li", Vt, "Condizioni accettate: versione " + c(t.value.terms_version), 1)) : w("", !0),
-              (l(!0), o(S, null, E(t.value.history, (y, X) => (l(), o("li", {
-                key: "h" + X
+              l.value.terms_version ? (t(), s("li", Vt, "Condizioni accettate: versione " + b(l.value.terms_version), 1)) : _("", !0),
+              (t(!0), s(U, null, j(l.value.history, (f, Q) => (t(), s("li", {
+                key: "h" + Q
               }, [
-                e("span", Ut, c(y.at), 1),
+                e("span", Ut, b(f.at), 1),
                 e("span", null, [
-                  k(c(y.what), 1),
-                  y.by ? (l(), o(S, { key: 0 }, [
-                    k(" · " + c(y.by), 1)
-                  ], 64)) : w("", !0)
+                  k(b(f.what), 1),
+                  f.by ? (t(), s(U, { key: 0 }, [
+                    k(" · " + b(f.by), 1)
+                  ], 64)) : _("", !0)
                 ])
               ]))), 128)),
-              (l(!0), o(S, null, E(t.value.emails, (y, X) => (l(), o("li", {
-                key: "m" + X
+              (t(!0), s(U, null, j(l.value.emails, (f, Q) => (t(), s("li", {
+                key: "m" + Q
               }, [
-                e("span", St, c(y.at), 1),
+                e("span", xt, b(f.at), 1),
                 e("span", {
-                  class: Z({ "pz-danger": !y.ok })
-                }, "Email «" + c(y.type) + "» a " + c(y.to) + ": " + c(y.ok ? "inviata" : "non partita"), 3)
+                  class: Z({ "pz-danger": !f.ok })
+                }, "Email «" + b(f.type) + "» a " + b(f.to) + ": " + b(f.ok ? "inviata" : "non partita"), 3)
               ]))), 128))
             ])
           ])
         ]),
         _: 1
-      }, 8, ["title"])) : w("", !0),
-      t.value && u.value ? (l(), G(ee, {
+      }, 8, ["title"])) : _("", !0),
+      l.value && d.value ? (t(), F(ee, {
         key: 1,
-        title: `Annullare la prenotazione di ${t.value.name}?`,
+        title: `Annullare la prenotazione di ${l.value.name}?`,
         alert: "",
         width: "460px",
-        onClose: z[14] || (z[14] = (y) => u.value = !1)
+        onClose: r[14] || (r[14] = (f) => d.value = !1)
       }, {
-        foot: P(() => [
+        foot: E(() => [
           e("button", {
             type: "button",
             class: "btn btn-white",
-            onClick: z[13] || (z[13] = (y) => u.value = !1)
+            onClick: r[13] || (r[13] = (f) => d.value = !1)
           }, "Tieni la prenotazione"),
           e("button", {
             type: "button",
             class: "btn btn-danger",
-            disabled: v.value,
-            onClick: f
+            disabled: m.value,
+            onClick: D
           }, [
-            B(V(W), { name: "close" }),
-            z[24] || (z[24] = k("Annulla prenotazione", -1))
+            O(h(Y), { name: "close" }),
+            r[24] || (r[24] = k("Annulla prenotazione", -1))
           ], 8, Nt)
         ]),
-        default: P(() => [
-          e("p", xt, c(t.value.people === 1 ? "Il posto" : `I ${t.value.people} posti`) + " delle " + c(t.value.time) + " di " + c(V(de)(t.value.date)) + " tornano prenotabili sul sito. Non si può tornare indietro: per ripristinarla dovrai crearne una nuova. ", 1),
-          t.value.email ? (l(), o("label", Lt, [
-            A(e("input", {
-              "onUpdate:modelValue": z[11] || (z[11] = (y) => d.value.send = y),
+        default: E(() => [
+          e("p", At, b(l.value.people === 1 ? "Il posto" : `I ${l.value.people} posti`) + " delle " + b(l.value.time) + " di " + b(h(pe)(l.value.date)) + " tornano prenotabili sul sito. Non si può tornare indietro: per ripristinarla dovrai crearne una nuova. ", 1),
+          l.value.email ? (t(), s("label", Lt, [
+            x(e("input", {
+              "onUpdate:modelValue": r[11] || (r[11] = (f) => p.value.send = f),
               type: "checkbox"
             }, null, 512), [
-              [Me, d.value.send]
+              [xe, p.value.send]
             ]),
-            z[21] || (z[21] = k()),
-            e("span", null, "Invia l'email «Annullata» a " + c(t.value.email), 1)
-          ])) : w("", !0),
+            r[21] || (r[21] = k()),
+            e("span", null, "Invia l'email «Annullata» a " + b(l.value.email), 1)
+          ])) : _("", !0),
           e("label", Mt, [
-            z[22] || (z[22] = k("Motivo ", -1)),
-            z[23] || (z[23] = e("span", { class: "muted" }, "Facoltativo, compare nell'email.", -1)),
-            A(e("input", {
-              "onUpdate:modelValue": z[12] || (z[12] = (y) => d.value.reason = y),
+            r[22] || (r[22] = k("Motivo ", -1)),
+            r[23] || (r[23] = e("span", { class: "muted" }, "Facoltativo, compare nell'email.", -1)),
+            x(e("input", {
+              "onUpdate:modelValue": r[12] || (r[12] = (f) => p.value.reason = f),
               class: "input",
               placeholder: "Per esempio: ci ha chiamato per disdire"
             }, null, 512), [
-              [N, d.value.reason]
+              [M, p.value.reason]
             ])
           ])
         ]),
         _: 1
-      }, 8, ["title"])) : w("", !0)
+      }, 8, ["title"])) : _("", !0)
     ], 64));
   }
 }, Dt = {
@@ -454,306 +454,306 @@ const Ke = ["role", "aria-labelledby"], Ye = { class: "pz-dialog-in" }, We = { c
 }, Bt = ["onClick"], Gt = ["disabled", "onClick"], Kt = {
   key: 0,
   class: "pz-reject"
-}, Yt = { class: "pz-fieldset" }, Wt = ["onUpdate:modelValue", "name", "value"], Ht = { class: "pz-radio" }, Qt = ["onUpdate:modelValue", "name", "value"], Xt = { class: "pz-radio" }, Jt = ["onUpdate:modelValue", "name", "value"], Zt = ["onUpdate:modelValue"], el = { class: "pz-row-btns pz-end" }, tl = ["onClick"], ll = ["disabled", "onClick"], nl = {
+}, Yt = { class: "pz-fieldset" }, Wt = ["onUpdate:modelValue", "name", "value"], Ht = { class: "pz-radio" }, Qt = ["onUpdate:modelValue", "name", "value"], Xt = { class: "pz-radio" }, Jt = ["onUpdate:modelValue", "name", "value"], Zt = ["onUpdate:modelValue"], el = { class: "pz-row-btns pz-end" }, tl = ["onClick"], ll = ["disabled", "onClick"], al = {
   __name: "ReviewDialog",
   emits: ["close", "changed"],
-  setup(x, { emit: $ }) {
-    const g = $, _ = ae(), i = ce("pz-go"), t = L(null), b = Ee({});
+  setup(A, { emit: $ }) {
+    const z = $, w = ne(), u = be("pz-go"), l = S(null), y = Ee({});
     ve(async () => {
       try {
-        t.value = (await R.get("bookings-pending")).rows;
-      } catch (d) {
-        _.toast(d.message), t.value = [];
+        l.value = (await T.get("bookings-pending")).rows;
+      } catch (p) {
+        w.toast(p.message), l.value = [];
       }
     });
-    const v = (d) => b[d] ?? (b[d] = { mode: "", label: "", pick: 0, custom: "", busy: !1 });
-    async function u(d, a) {
-      const s = v(d.id);
-      let U = "";
-      if (a === "rejected") {
-        const I = d.reasons || [];
-        if (s.pick < I.length) U = I[s.pick];
-        else if (s.pick === I.length + 1 && (U = s.custom.trim(), !U))
-          return _.toast("Scrivi il motivo, oppure scegli «Nessun motivo».");
+    const m = (p) => y[p] ?? (y[p] = { mode: "", label: "", pick: 0, custom: "", busy: !1 });
+    async function d(p, o) {
+      const i = m(p.id);
+      let V = "";
+      if (o === "rejected") {
+        const q = p.reasons || [];
+        if (i.pick < q.length) V = q[i.pick];
+        else if (i.pick === q.length + 1 && (V = i.custom.trim(), !V))
+          return w.toast("Scrivi il motivo, oppure scegli «Nessun motivo».");
       }
-      s.busy = !0;
+      i.busy = !0;
       try {
-        const I = await R.post("bookings-status", { id: d.id, status: a, reason: U }), j = I.email === !1 ? "email non partita" : I.email ? "email inviata" : "senza email";
-        s.mode = "done", s.label = (a === "confirmed" ? "Accettata, " : "Rifiutata, ") + j, s.ok = a === "confirmed", g("changed");
-      } catch (I) {
-        _.toast(I.message);
+        const q = await T.post("bookings-status", { id: p.id, status: o, reason: V }), L = q.email === !1 ? "email non partita" : q.email ? "email inviata" : "senza email";
+        i.mode = "done", i.label = (o === "confirmed" ? "Accettata, " : "Rifiutata, ") + L, i.ok = o === "confirmed", z("changed");
+      } catch (q) {
+        w.toast(q.message);
       } finally {
-        s.busy = !1;
+        i.busy = !1;
       }
     }
-    return (d, a) => (l(), G(ee, {
+    return (p, o) => (t(), F(ee, {
       title: "Richieste da approvare",
       width: "600px",
-      onClose: a[2] || (a[2] = (s) => g("close"))
+      onClose: o[2] || (o[2] = (i) => z("close"))
     }, {
-      foot: P(() => [
+      foot: E(() => [
         e("button", {
           type: "button",
           class: "btn btn-primary",
-          onClick: a[1] || (a[1] = (s) => g("close"))
+          onClick: o[1] || (o[1] = (i) => z("close"))
         }, "Fatto")
       ]),
-      default: P(() => [
-        a[6] || (a[6] = e("p", { class: "muted pz-m0" }, "Finché non decidi, i posti restano occupati. Il cliente riceve un'email con la tua risposta.", -1)),
-        t.value && !t.value.length ? (l(), o("p", Dt, "Nessuna richiesta in attesa.")) : w("", !0),
-        (l(!0), o(S, null, E(t.value || [], (s) => (l(), o("div", {
-          key: s.id,
+      default: E(() => [
+        o[6] || (o[6] = e("p", { class: "muted pz-m0" }, "Finché non decidi, i posti restano occupati. Il cliente riceve un'email con la tua risposta.", -1)),
+        l.value && !l.value.length ? (t(), s("p", Dt, "Nessuna richiesta in attesa.")) : _("", !0),
+        (t(!0), s(U, null, j(l.value || [], (i) => (t(), s("div", {
+          key: i.id,
           class: "pz-req"
         }, [
           e("div", It, [
             e("div", jt, [
               e("div", Tt, [
-                k(c(s.name) + " ", 1),
-                e("span", Et, "· " + c(s.people) + " persone", 1)
+                k(b(i.name) + " ", 1),
+                e("span", Et, "· " + b(i.people) + " persone", 1)
               ]),
               e("div", Rt, [
-                k(c(s.when) + " · ", 1),
-                e("span", Pt, c(s.phone), 1)
+                k(b(i.when) + " · ", 1),
+                e("span", Pt, b(i.phone), 1)
               ]),
-              s.notes ? (l(), o("div", Ot, "«" + c(s.notes) + "»", 1)) : w("", !0)
+              i.notes ? (t(), s("div", Ot, "«" + b(i.notes) + "»", 1)) : _("", !0)
             ]),
-            v(s.id).mode ? v(s.id).mode === "done" ? (l(), o("span", {
+            m(i.id).mode ? m(i.id).mode === "done" ? (t(), s("span", {
               key: 1,
-              class: Z(["pz-small", v(s.id).ok ? "pz-ok" : "pz-danger"])
-            }, c(v(s.id).label), 3)) : w("", !0) : (l(), o("div", Ft, [
+              class: Z(["pz-small", m(i.id).ok ? "pz-ok" : "pz-danger"])
+            }, b(m(i.id).label), 3)) : _("", !0) : (t(), s("div", Ft, [
               e("button", {
                 type: "button",
                 class: "btn btn-white btn-small",
-                onClick: (U) => v(s.id).mode = "rejecting"
+                onClick: (V) => m(i.id).mode = "rejecting"
               }, "Rifiuta", 8, Bt),
               e("button", {
                 type: "button",
                 class: "btn btn-primary btn-small",
-                disabled: v(s.id).busy,
-                onClick: (U) => u(s, "confirmed")
+                disabled: m(i.id).busy,
+                onClick: (V) => d(i, "confirmed")
               }, "Accetta", 8, Gt)
             ]))
           ]),
-          v(s.id).mode === "rejecting" ? (l(), o("div", Kt, [
+          m(i.id).mode === "rejecting" ? (t(), s("div", Kt, [
             e("fieldset", Yt, [
-              a[5] || (a[5] = e("legend", { class: "pz-strong" }, [
+              o[5] || (o[5] = e("legend", { class: "pz-strong" }, [
                 k("Motivo "),
                 e("span", { class: "muted" }, "· lo legge il cliente nell'email")
               ], -1)),
-              (l(!0), o(S, null, E(s.reasons, (U, I) => (l(), o("label", {
-                key: I,
+              (t(!0), s(U, null, j(i.reasons, (V, q) => (t(), s("label", {
+                key: q,
                 class: "pz-radio"
               }, [
-                A(e("input", {
-                  "onUpdate:modelValue": (j) => v(s.id).pick = j,
+                x(e("input", {
+                  "onUpdate:modelValue": (L) => m(i.id).pick = L,
                   type: "radio",
-                  name: `rsn-${s.id}`,
-                  value: I
+                  name: `rsn-${i.id}`,
+                  value: q
                 }, null, 8, Wt), [
-                  [me, v(s.id).pick]
+                  [ce, m(i.id).pick]
                 ]),
-                k(c(U), 1)
+                k(b(V), 1)
               ]))), 128)),
               e("label", Ht, [
-                A(e("input", {
-                  "onUpdate:modelValue": (U) => v(s.id).pick = U,
+                x(e("input", {
+                  "onUpdate:modelValue": (V) => m(i.id).pick = V,
                   type: "radio",
-                  name: `rsn-${s.id}`,
-                  value: s.reasons.length
+                  name: `rsn-${i.id}`,
+                  value: i.reasons.length
                 }, null, 8, Qt), [
-                  [me, v(s.id).pick]
+                  [ce, m(i.id).pick]
                 ]),
-                a[3] || (a[3] = k("Nessun motivo nell'email", -1))
+                o[3] || (o[3] = k("Nessun motivo nell'email", -1))
               ]),
               e("label", Xt, [
-                A(e("input", {
-                  "onUpdate:modelValue": (U) => v(s.id).pick = U,
+                x(e("input", {
+                  "onUpdate:modelValue": (V) => m(i.id).pick = V,
                   type: "radio",
-                  name: `rsn-${s.id}`,
-                  value: s.reasons.length + 1
+                  name: `rsn-${i.id}`,
+                  value: i.reasons.length + 1
                 }, null, 8, Jt), [
-                  [me, v(s.id).pick]
+                  [ce, m(i.id).pick]
                 ]),
-                a[4] || (a[4] = k("Altro motivo…", -1))
+                o[4] || (o[4] = k("Altro motivo…", -1))
               ])
             ]),
-            v(s.id).pick === s.reasons.length + 1 ? A((l(), o("textarea", {
+            m(i.id).pick === i.reasons.length + 1 ? x((t(), s("textarea", {
               key: 0,
-              "onUpdate:modelValue": (U) => v(s.id).custom = U,
+              "onUpdate:modelValue": (V) => m(i.id).custom = V,
               class: "input",
               rows: "2",
               "aria-label": "Scrivi il motivo",
               placeholder: "Scrivi il motivo"
             }, null, 8, Zt)), [
-              [N, v(s.id).custom]
-            ]) : w("", !0),
+              [M, m(i.id).custom]
+            ]) : _("", !0),
             e("a", {
               href: "#/app/prenotazioni/impostazioni",
               class: "muted pz-small",
-              onClick: a[0] || (a[0] = be((U) => (g("close"), V(i)("impostazioni")), ["prevent"]))
+              onClick: o[0] || (o[0] = me((V) => (z("close"), h(u)("impostazioni")), ["prevent"]))
             }, "Modifica l'elenco dei motivi in Impostazioni"),
             e("div", el, [
               e("button", {
                 type: "button",
                 class: "btn pz-ghost btn-small",
-                onClick: (U) => v(s.id).mode = ""
+                onClick: (V) => m(i.id).mode = ""
               }, "Indietro", 8, tl),
               e("button", {
                 type: "button",
                 class: "btn btn-danger btn-small",
-                disabled: v(s.id).busy,
-                onClick: (U) => u(s, "rejected")
+                disabled: m(i.id).busy,
+                onClick: (V) => d(i, "rejected")
               }, "Rifiuta e avvisa il cliente", 8, ll)
             ])
-          ])) : w("", !0)
+          ])) : _("", !0)
         ]))), 128))
       ]),
       _: 1
     }));
   }
-}, al = { class: "pz-grid3" }, ol = { class: "field-label" }, sl = { class: "field-label" }, il = {
+}, nl = { class: "pz-grid3" }, ol = { class: "field-label" }, sl = { class: "field-label" }, il = {
   key: 0,
   class: "muted pz-small pz-m0"
 }, ul = { class: "pz-grid2" }, rl = { class: "field-label" }, dl = { class: "field-label" }, pl = { class: "field-label" }, vl = { class: "field-label" }, ml = { class: "field-label" }, cl = { class: "pz-check" }, bl = ["disabled"], yl = {
   __name: "NewBooking",
   props: { date: { type: String, default: "" } },
   emits: ["close", "saved"],
-  setup(x, { emit: $ }) {
-    const g = x, _ = $, i = ae(), t = L({ people: 2, date: g.date, time: "", first_name: "", last_name: "", phone: "", email: "", notes: "", send_email: !0 }), b = L(""), v = L(!1);
-    async function u() {
-      v.value = !0;
+  setup(A, { emit: $ }) {
+    const z = A, w = $, u = ne(), l = S({ people: 2, date: z.date, time: "", first_name: "", last_name: "", phone: "", email: "", notes: "", send_email: !0 }), y = S(""), m = S(!1);
+    async function d() {
+      m.value = !0;
       try {
-        const d = await R.post("bookings-create", { ...t.value, people: Number(t.value.people) });
-        let a = `Prenotazione salvata per le ${d.booking.time}.`;
-        d.email === !0 && (a += " Il cliente riceve la conferma."), d.email === !1 && (a += " La conferma per email non è partita."), d.warning && (a += " " + d.warning), _("saved", a), _("close");
-      } catch (d) {
-        i.toast(d.message);
+        const p = await T.post("bookings-create", { ...l.value, people: Number(l.value.people) });
+        let o = `Prenotazione salvata per le ${p.booking.time}.`;
+        p.email === !0 && (o += " Il cliente riceve la conferma."), p.email === !1 && (o += " La conferma per email non è partita."), p.warning && (o += " " + p.warning), w("saved", o), w("close");
+      } catch (p) {
+        u.toast(p.message);
       } finally {
-        v.value = !1;
+        m.value = !1;
       }
     }
-    return (d, a) => (l(), G(ee, {
+    return (p, o) => (t(), F(ee, {
       title: "Nuova prenotazione",
       width: "560px",
-      onClose: a[11] || (a[11] = (s) => _("close"))
+      onClose: o[11] || (o[11] = (i) => w("close"))
     }, {
-      foot: P(() => [
+      foot: E(() => [
         e("button", {
           type: "button",
           class: "btn btn-white",
-          onClick: a[10] || (a[10] = (s) => _("close"))
+          onClick: o[10] || (o[10] = (i) => w("close"))
         }, "Annulla"),
         e("button", {
           type: "submit",
           form: "pz-new",
           class: "btn btn-primary",
-          disabled: v.value || !t.value.time
+          disabled: m.value || !l.value.time
         }, "Salva prenotazione", 8, bl)
       ]),
-      default: P(() => [
+      default: E(() => [
         e("form", {
           id: "pz-new",
           class: "pz-form",
-          onSubmit: be(u, ["prevent"])
+          onSubmit: me(d, ["prevent"])
         }, [
-          e("div", al, [
+          e("div", nl, [
             e("label", ol, [
-              a[12] || (a[12] = k("Persone", -1)),
-              A(e("input", {
-                "onUpdate:modelValue": a[0] || (a[0] = (s) => t.value.people = s),
+              o[12] || (o[12] = k("Persone", -1)),
+              x(e("input", {
+                "onUpdate:modelValue": o[0] || (o[0] = (i) => l.value.people = i),
                 class: "input",
                 type: "number",
                 min: "1",
                 required: ""
               }, null, 512), [
-                [N, t.value.people]
+                [M, l.value.people]
               ])
             ]),
             e("label", sl, [
-              a[13] || (a[13] = k("Data", -1)),
-              A(e("input", {
-                "onUpdate:modelValue": a[1] || (a[1] = (s) => t.value.date = s),
+              o[13] || (o[13] = k("Data", -1)),
+              x(e("input", {
+                "onUpdate:modelValue": o[1] || (o[1] = (i) => l.value.date = i),
                 class: "input",
                 type: "date",
                 required: ""
               }, null, 512), [
-                [N, t.value.date]
+                [M, l.value.date]
               ])
             ]),
-            B(je, {
-              modelValue: t.value.time,
-              "onUpdate:modelValue": a[2] || (a[2] = (s) => t.value.time = s),
-              date: t.value.date,
-              people: Number(t.value.people),
-              onInfo: a[3] || (a[3] = (s) => b.value = s)
+            O(je, {
+              modelValue: l.value.time,
+              "onUpdate:modelValue": o[2] || (o[2] = (i) => l.value.time = i),
+              date: l.value.date,
+              people: Number(l.value.people),
+              onInfo: o[3] || (o[3] = (i) => y.value = i)
             }, null, 8, ["modelValue", "date", "people"])
           ]),
-          b.value ? (l(), o("p", il, c(b.value), 1)) : w("", !0),
+          y.value ? (t(), s("p", il, b(y.value), 1)) : _("", !0),
           e("div", ul, [
             e("label", rl, [
-              a[14] || (a[14] = k("Nome", -1)),
-              A(e("input", {
-                "onUpdate:modelValue": a[4] || (a[4] = (s) => t.value.first_name = s),
+              o[14] || (o[14] = k("Nome", -1)),
+              x(e("input", {
+                "onUpdate:modelValue": o[4] || (o[4] = (i) => l.value.first_name = i),
                 class: "input",
                 autocomplete: "off",
                 required: ""
               }, null, 512), [
-                [N, t.value.first_name]
+                [M, l.value.first_name]
               ])
             ]),
             e("label", dl, [
-              a[15] || (a[15] = k("Cognome", -1)),
-              A(e("input", {
-                "onUpdate:modelValue": a[5] || (a[5] = (s) => t.value.last_name = s),
+              o[15] || (o[15] = k("Cognome", -1)),
+              x(e("input", {
+                "onUpdate:modelValue": o[5] || (o[5] = (i) => l.value.last_name = i),
                 class: "input",
                 autocomplete: "off"
               }, null, 512), [
-                [N, t.value.last_name]
+                [M, l.value.last_name]
               ])
             ]),
             e("label", pl, [
-              a[16] || (a[16] = k("Telefono", -1)),
-              A(e("input", {
-                "onUpdate:modelValue": a[6] || (a[6] = (s) => t.value.phone = s),
+              o[16] || (o[16] = k("Telefono", -1)),
+              x(e("input", {
+                "onUpdate:modelValue": o[6] || (o[6] = (i) => l.value.phone = i),
                 class: "input",
                 type: "tel",
                 autocomplete: "off"
               }, null, 512), [
-                [N, t.value.phone]
+                [M, l.value.phone]
               ])
             ]),
             e("label", vl, [
-              a[17] || (a[17] = k("Email ", -1)),
-              a[18] || (a[18] = e("span", { class: "muted" }, "Facoltativa", -1)),
-              A(e("input", {
-                "onUpdate:modelValue": a[7] || (a[7] = (s) => t.value.email = s),
+              o[17] || (o[17] = k("Email ", -1)),
+              o[18] || (o[18] = e("span", { class: "muted" }, "Facoltativa", -1)),
+              x(e("input", {
+                "onUpdate:modelValue": o[7] || (o[7] = (i) => l.value.email = i),
                 class: "input",
                 type: "email",
                 autocomplete: "off"
               }, null, 512), [
-                [N, t.value.email]
+                [M, l.value.email]
               ])
             ])
           ]),
           e("label", ml, [
-            a[19] || (a[19] = k("Note", -1)),
-            A(e("textarea", {
-              "onUpdate:modelValue": a[8] || (a[8] = (s) => t.value.notes = s),
+            o[19] || (o[19] = k("Note", -1)),
+            x(e("textarea", {
+              "onUpdate:modelValue": o[8] || (o[8] = (i) => l.value.notes = i),
               class: "input",
               rows: "2"
             }, null, 512), [
-              [N, t.value.notes]
+              [M, l.value.notes]
             ])
           ]),
           e("label", cl, [
-            A(e("input", {
-              "onUpdate:modelValue": a[9] || (a[9] = (s) => t.value.send_email = s),
+            x(e("input", {
+              "onUpdate:modelValue": o[9] || (o[9] = (i) => l.value.send_email = i),
               type: "checkbox"
             }, null, 512), [
-              [Me, t.value.send_email]
+              [xe, l.value.send_email]
             ]),
-            a[20] || (a[20] = k()),
-            a[21] || (a[21] = e("span", null, "Invia la conferma per email, se c'è l'indirizzo", -1))
+            o[20] || (o[20] = k()),
+            o[21] || (o[21] = e("span", null, "Invia la conferma per email, se c'è l'indirizzo", -1))
           ])
         ], 32)
       ]),
@@ -764,87 +764,87 @@ const Ke = ["role", "aria-labelledby"], Ye = { class: "pz-dialog-in" }, We = { c
   __name: "ExportDialog",
   props: { date: { type: String, default: "" } },
   emits: ["close"],
-  setup(x, { emit: $ }) {
-    const g = x, _ = $, i = ae(), t = ye(g.date || re(/* @__PURE__ */ new Date())), b = L({
-      from: re(new Date(t.getFullYear(), t.getMonth(), 1)),
-      to: re(new Date(t.getFullYear(), t.getMonth() + 1, 0)),
+  setup(A, { emit: $ }) {
+    const z = A, w = $, u = ne(), l = ye(z.date || re(/* @__PURE__ */ new Date())), y = S({
+      from: re(new Date(l.getFullYear(), l.getMonth(), 1)),
+      to: re(new Date(l.getFullYear(), l.getMonth() + 1, 0)),
       status: "all"
-    }), v = L(!1);
-    async function u() {
-      if (b.value.to < b.value.from) return i.toast("La fine viene prima dell’inizio.");
-      v.value = !0;
+    }), m = S(!1);
+    async function d() {
+      if (y.value.to < y.value.from) return u.toast("La fine viene prima dell’inizio.");
+      m.value = !0;
       try {
-        const d = await R.get("bookings-export", b.value);
-        Ge(d.filename, d.csv), i.toast(`File ${d.filename} scaricato: ${d.count} ${d.count === 1 ? "prenotazione" : "prenotazioni"}.`), _("close");
-      } catch (d) {
-        i.toast(d.message);
+        const p = await T.get("bookings-export", y.value);
+        Ge(p.filename, p.csv), u.toast(`File ${p.filename} scaricato: ${p.count} ${p.count === 1 ? "prenotazione" : "prenotazioni"}.`), w("close");
+      } catch (p) {
+        u.toast(p.message);
       } finally {
-        v.value = !1;
+        m.value = !1;
       }
     }
-    return (d, a) => (l(), G(ee, {
+    return (p, o) => (t(), F(ee, {
       title: "Esporta CSV",
       width: "440px",
-      onClose: a[4] || (a[4] = (s) => _("close"))
+      onClose: o[4] || (o[4] = (i) => w("close"))
     }, {
-      foot: P(() => [
+      foot: E(() => [
         e("button", {
           type: "button",
           class: "btn btn-white",
-          onClick: a[3] || (a[3] = (s) => _("close"))
+          onClick: o[3] || (o[3] = (i) => w("close"))
         }, "Annulla"),
         e("button", {
           type: "button",
           class: "btn btn-primary",
-          disabled: v.value,
-          onClick: u
+          disabled: m.value,
+          onClick: d
         }, "Scarica il file", 8, $l)
       ]),
-      default: P(() => [
+      default: E(() => [
         e("div", fl, [
           e("label", gl, [
-            a[5] || (a[5] = k("Dal", -1)),
-            A(e("input", {
-              "onUpdate:modelValue": a[0] || (a[0] = (s) => b.value.from = s),
+            o[5] || (o[5] = k("Dal", -1)),
+            x(e("input", {
+              "onUpdate:modelValue": o[0] || (o[0] = (i) => y.value.from = i),
               class: "input",
               type: "date"
             }, null, 512), [
-              [N, b.value.from]
+              [M, y.value.from]
             ])
           ]),
           e("label", zl, [
-            a[6] || (a[6] = k("Al", -1)),
-            A(e("input", {
-              "onUpdate:modelValue": a[1] || (a[1] = (s) => b.value.to = s),
+            o[6] || (o[6] = k("Al", -1)),
+            x(e("input", {
+              "onUpdate:modelValue": o[1] || (o[1] = (i) => y.value.to = i),
               class: "input",
               type: "date"
             }, null, 512), [
-              [N, b.value.to]
+              [M, y.value.to]
             ])
           ])
         ]),
         e("label", kl, [
-          a[8] || (a[8] = k("Stato ", -1)),
-          A(e("select", {
-            "onUpdate:modelValue": a[2] || (a[2] = (s) => b.value.status = s),
+          o[8] || (o[8] = k("Stato ", -1)),
+          x(e("select", {
+            "onUpdate:modelValue": o[2] || (o[2] = (i) => y.value.status = i),
             class: "input"
-          }, [...a[7] || (a[7] = [
+          }, [...o[7] || (o[7] = [
             e("option", { value: "all" }, "Tutti gli stati", -1),
             e("option", { value: "active" }, "Solo confermate e arrivati", -1)
           ])], 512), [
-            [ge, b.value.status]
+            [ze, y.value.status]
           ])
         ]),
-        a[9] || (a[9] = e("p", { class: "muted pz-m0" }, "Il file si apre con Excel o Numbers.", -1))
+        o[9] || (o[9] = e("p", { class: "muted pz-m0" }, "Il file si apre con Excel o Numbers.", -1))
       ]),
       _: 1
     }));
   }
-}, wl = { class: "pz-body" }, hl = {
+}, wl = { class: "pz-body" }, Cl = {
   key: 0,
   class: "alert alert-error",
   role: "alert"
-}, Cl = { class: "pz-daybar" }, Vl = { class: "pz-h2" }, Ul = { class: "muted" }, Sl = { class: "pz-banner-text" }, Al = { class: "muted" }, xl = {
+}, hl = { class: "pz-daybar" }, Vl = { class: "pz-h2" }, Ul = { class: "muted" }, xl = { class: "pz-banner-text" }, Sl = { class: "muted" }, Al = {
   key: 1,
   class: "pz-note"
 }, Ll = {
@@ -868,107 +868,107 @@ const Ke = ["role", "aria-labelledby"], Ye = { class: "pz-dialog-in" }, We = { c
 }, Kl = {
   __name: "Bookings",
   props: { query: { type: Object, default: () => ({}) } },
-  setup(x) {
-    const $ = x, g = ae(), _ = ce("pz-go"), i = ce("pz-actions"), t = L(null), b = L(""), v = L($.query.new ? "new" : null), u = L(null), d = L(null), a = T(() => /^\d{4}-\d{2}-\d{2}$/.test($.query.date || "") ? $.query.date : ""), s = T(() => {
-      if (!t.value) return "";
-      const f = de(t.value.date);
-      return t.value.date === t.value.today ? `Oggi, ${f}` : f.charAt(0).toUpperCase() + f.slice(1);
+  setup(A) {
+    const $ = A, z = ne(), w = be("pz-go"), u = be("pz-actions"), l = S(null), y = S(""), m = S($.query.new ? "new" : null), d = S(null), p = S(null), o = I(() => /^\d{4}-\d{2}-\d{2}$/.test($.query.date || "") ? $.query.date : ""), i = I(() => {
+      if (!l.value) return "";
+      const D = pe(l.value.date);
+      return l.value.date === l.value.today ? `Oggi, ${D}` : D.charAt(0).toUpperCase() + D.slice(1);
     });
-    async function U() {
-      b.value = "";
+    async function V() {
+      y.value = "";
       try {
-        t.value = await R.get("bookings-day", a.value ? { date: a.value } : {});
-      } catch (f) {
-        b.value = f.message;
+        l.value = await T.get("bookings-day", o.value ? { date: o.value } : {});
+      } catch (D) {
+        y.value = D.message;
       }
     }
-    pe(a, U, { immediate: !0 }), i.value = [
-      { label: "Esporta CSV", run: () => v.value = "csv" },
-      { label: "Nuova prenotazione", icon: "plus", primary: !0, run: () => v.value = "new" }
-    ], Ue(() => i.value = []);
-    function I(f) {
-      _("", { date: Be(t.value.date, f) });
+    de(o, V, { immediate: !0 }), u.value = [
+      { label: "Esporta CSV", run: () => m.value = "csv" },
+      { label: "Nuova prenotazione", icon: "plus", primary: !0, run: () => m.value = "new" }
+    ], Ue(() => u.value = []);
+    function q(D) {
+      w("", { date: Be(l.value.date, D) });
     }
-    function j(f) {
-      u.value = f.id, v.value = "detail";
+    function L(D) {
+      d.value = D.id, m.value = "detail";
     }
-    async function M(f, C, D) {
-      d.value = f.id;
+    async function H(D, g, a) {
+      p.value = D.id;
       try {
-        const z = await R.post("bookings-status", { id: f.id, status: C });
-        g.toast(D + (z.email === !1 ? " L’email non è partita: riprova dal dettaglio." : "")), await U();
-      } catch (z) {
-        g.toast(z.message);
+        const r = await T.post("bookings-status", { id: D.id, status: g });
+        z.toast(a + (r.email === !1 ? " L’email non è partita: riprova dal dettaglio." : "")), await V();
+      } catch (r) {
+        z.toast(r.message);
       } finally {
-        d.value = null;
+        p.value = null;
       }
     }
-    function r(f) {
-      f && g.toast(f), U();
+    function G(D) {
+      D && z.toast(D), V();
     }
-    return (f, C) => {
-      var D, z;
-      return l(), o("div", wl, [
-        b.value ? (l(), o("div", hl, [
-          B(V(W), { name: "warning" }),
-          e("p", null, c(b.value), 1)
-        ])) : w("", !0),
-        t.value ? (l(), o(S, { key: 1 }, [
-          e("div", Cl, [
+    return (D, g) => {
+      var a, r;
+      return t(), s("div", wl, [
+        y.value ? (t(), s("div", Cl, [
+          O(h(Y), { name: "warning" }),
+          e("p", null, b(y.value), 1)
+        ])) : _("", !0),
+        l.value ? (t(), s(U, { key: 1 }, [
+          e("div", hl, [
             e("button", {
               type: "button",
               class: "pz-icon-btn",
               "aria-label": "Giorno precedente",
-              onClick: C[0] || (C[0] = (y) => I(-1))
+              onClick: g[0] || (g[0] = (f) => q(-1))
             }, [
-              B(V(W), { name: "back" })
+              O(h(Y), { name: "back" })
             ]),
-            e("h2", Vl, c(s.value), 1),
+            e("h2", Vl, b(i.value), 1),
             e("button", {
               type: "button",
               class: "pz-icon-btn pz-flip",
               "aria-label": "Giorno successivo",
-              onClick: C[1] || (C[1] = (y) => I(1))
+              onClick: g[1] || (g[1] = (f) => q(1))
             }, [
-              B(V(W), { name: "back" })
+              O(h(Y), { name: "back" })
             ]),
-            e("span", Ul, c(V(J)(t.value.count, "prenotazione", "prenotazioni")) + " · " + c(V(J)(t.value.people, "persona", "persone")), 1),
-            C[11] || (C[11] = e("span", { class: "pz-spacer" }, null, -1)),
-            t.value.date !== t.value.today ? (l(), o("button", {
+            e("span", Ul, b(h(J)(l.value.count, "prenotazione", "prenotazioni")) + " · " + b(h(J)(l.value.people, "persona", "persone")), 1),
+            g[11] || (g[11] = e("span", { class: "pz-spacer" }, null, -1)),
+            l.value.date !== l.value.today ? (t(), s("button", {
               key: 0,
               type: "button",
               class: "btn btn-white btn-small",
-              onClick: C[2] || (C[2] = (y) => V(_)(""))
-            }, "Oggi")) : w("", !0),
+              onClick: g[2] || (g[2] = (f) => h(w)(""))
+            }, "Oggi")) : _("", !0),
             e("button", {
               type: "button",
               class: "btn btn-white",
-              onClick: C[3] || (C[3] = (y) => V(_)("calendario", { month: t.value.date.slice(0, 7) }))
+              onClick: g[3] || (g[3] = (f) => h(w)("calendario", { month: l.value.date.slice(0, 7) }))
             }, [
-              B(V(W), { name: "calendar" }),
-              C[10] || (C[10] = k("Calendario", -1))
+              O(h(Y), { name: "calendar" }),
+              g[10] || (g[10] = k("Calendario", -1))
             ])
           ]),
-          t.value.pending.count ? (l(), o("button", {
+          l.value.pending.count ? (t(), s("button", {
             key: 0,
             type: "button",
             class: "pz-banner",
-            onClick: C[4] || (C[4] = (y) => v.value = "review")
+            onClick: g[4] || (g[4] = (f) => m.value = "review")
           }, [
-            C[12] || (C[12] = e("span", {
+            g[12] || (g[12] = e("span", {
               class: "pz-dot",
               "aria-hidden": "true"
             }, null, -1)),
-            e("span", Sl, [
-              e("strong", null, c(V(J)(t.value.pending.count, "richiesta da approvare", "richieste da approvare")), 1),
-              e("span", Al, " · la prima per " + c(t.value.pending.first), 1)
+            e("span", xl, [
+              e("strong", null, b(h(J)(l.value.pending.count, "richiesta da approvare", "richieste da approvare")), 1),
+              e("span", Sl, " · la prima per " + b(l.value.pending.first), 1)
             ]),
-            C[13] || (C[13] = e("span", { class: "pz-banner-cta" }, "Rivedi", -1))
-          ])) : w("", !0),
-          t.value.day.open ? w("", !0) : (l(), o("p", xl, c(t.value.day.reason === "rest" ? "Giorno di riposo." : t.value.day.reason === "manual" ? "Giorno chiuso da te." : "Giorno in chiusura.") + " " + c(t.value.day.message) + " Le prenotazioni già fatte restano qui sotto. ", 1)),
+            g[13] || (g[13] = e("span", { class: "pz-banner-cta" }, "Rivedi", -1))
+          ])) : _("", !0),
+          l.value.day.open ? _("", !0) : (t(), s("p", Al, b(l.value.day.reason === "rest" ? "Giorno di riposo." : l.value.day.reason === "manual" ? "Giorno chiuso da te." : "Giorno in chiusura.") + " " + b(l.value.day.message) + " Le prenotazioni già fatte restano qui sotto. ", 1)),
           e("section", Ll, [
-            t.value.rows.length ? (l(), o("table", Nl, [
-              C[15] || (C[15] = e("thead", null, [
+            l.value.rows.length ? (t(), s("table", Nl, [
+              g[15] || (g[15] = e("thead", null, [
                 e("tr", null, [
                   e("th", { class: "pz-c-time" }, "Ora"),
                   e("th", null, "Nome"),
@@ -981,87 +981,87 @@ const Ke = ["role", "aria-labelledby"], Ye = { class: "pz-dialog-in" }, We = { c
                 ])
               ], -1)),
               e("tbody", null, [
-                (l(!0), o(S, null, E(t.value.rows, (y) => {
-                  var X, se;
-                  return l(), o("tr", {
-                    key: y.id,
-                    class: Z({ "is-dim": y.status === "cancelled" || y.status === "rejected" })
+                (t(!0), s(U, null, j(l.value.rows, (f) => {
+                  var Q, se;
+                  return t(), s("tr", {
+                    key: f.id,
+                    class: Z({ "is-dim": f.status === "cancelled" || f.status === "rejected" })
                   }, [
-                    e("td", ql, c(y.time), 1),
+                    e("td", ql, b(f.time), 1),
                     e("td", null, [
                       e("button", {
                         type: "button",
                         class: "pz-link",
-                        onClick: (ie) => j(y)
-                      }, c(y.name), 9, Dl),
-                      y.email_failed ? (l(), o("span", Il, [
-                        B(V(W), { name: "warning" }),
-                        C[14] || (C[14] = k("Email non partita", -1))
-                      ])) : w("", !0),
-                      y.notes ? (l(), o("span", jl, c(y.notes), 1)) : w("", !0)
+                        onClick: (ie) => L(f)
+                      }, b(f.name), 9, Dl),
+                      f.email_failed ? (t(), s("span", Il, [
+                        O(h(Y), { name: "warning" }),
+                        g[14] || (g[14] = k("Email non partita", -1))
+                      ])) : _("", !0),
+                      f.notes ? (t(), s("span", jl, b(f.notes), 1)) : _("", !0)
                     ]),
-                    e("td", Tl, c(y.people), 1),
+                    e("td", Tl, b(f.people), 1),
                     e("td", El, [
-                      y.phone ? (l(), o("a", {
+                      f.phone ? (t(), s("a", {
                         key: 0,
-                        href: `tel:${y.phone.replace(/\s/g, "")}`
-                      }, c(y.phone), 9, Rl)) : w("", !0)
+                        href: `tel:${f.phone.replace(/\s/g, "")}`
+                      }, b(f.phone), 9, Rl)) : _("", !0)
                     ]),
                     e("td", null, [
                       e("span", {
-                        class: Z(["pz-status", `is-${(X = V(Ce)[y.status]) == null ? void 0 : X.tone}`])
-                      }, c((se = V(Ce)[y.status]) == null ? void 0 : se.label), 3)
+                        class: Z(["pz-status", `is-${(Q = h(he)[f.status]) == null ? void 0 : Q.tone}`])
+                      }, b((se = h(he)[f.status]) == null ? void 0 : se.label), 3)
                     ]),
                     e("td", Pl, [
-                      y.status === "confirmed" ? (l(), o("button", {
+                      f.status === "confirmed" ? (t(), s("button", {
                         key: 0,
                         type: "button",
                         class: "btn btn-white btn-small",
-                        disabled: d.value === y.id,
-                        onClick: (ie) => M(y, "arrived", `${y.name}: arrivati.`)
-                      }, "Arrivati", 8, Ol)) : y.status === "pending" ? (l(), o("button", {
+                        disabled: p.value === f.id,
+                        onClick: (ie) => H(f, "arrived", `${f.name}: arrivati.`)
+                      }, "Arrivati", 8, Ol)) : f.status === "pending" ? (t(), s("button", {
                         key: 1,
                         type: "button",
                         class: "btn btn-primary btn-small",
-                        disabled: d.value === y.id,
-                        onClick: (ie) => M(y, "confirmed", `${y.name}: prenotazione confermata.`)
-                      }, "Accetta", 8, Fl)) : y.status === "arrived" || y.status === "noshow" ? (l(), o("button", {
+                        disabled: p.value === f.id,
+                        onClick: (ie) => H(f, "confirmed", `${f.name}: prenotazione confermata.`)
+                      }, "Accetta", 8, Fl)) : f.status === "arrived" || f.status === "noshow" ? (t(), s("button", {
                         key: 2,
                         type: "button",
                         class: "btn pz-ghost btn-small",
-                        disabled: d.value === y.id,
-                        onClick: (ie) => M(y, "confirmed", `${y.name}: di nuovo confermata.`)
-                      }, "Annulla", 8, Bl)) : w("", !0)
+                        disabled: p.value === f.id,
+                        onClick: (ie) => H(f, "confirmed", `${f.name}: di nuovo confermata.`)
+                      }, "Annulla", 8, Bl)) : _("", !0)
                     ])
                   ], 2);
                 }), 128))
               ])
-            ])) : (l(), o("p", Ml, "Nessuna prenotazione in questo giorno."))
+            ])) : (t(), s("p", Ml, "Nessuna prenotazione in questo giorno."))
           ])
-        ], 64)) : b.value ? w("", !0) : (l(), o("p", Gl, "Carico…")),
-        v.value === "review" ? (l(), G(nl, {
+        ], 64)) : y.value ? _("", !0) : (t(), s("p", Gl, "Carico…")),
+        m.value === "review" ? (t(), F(al, {
           key: 3,
-          onClose: C[5] || (C[5] = (y) => v.value = null),
-          onChanged: U
-        })) : w("", !0),
-        v.value === "detail" ? (l(), G(qt, {
+          onClose: g[5] || (g[5] = (f) => m.value = null),
+          onChanged: V
+        })) : _("", !0),
+        m.value === "detail" ? (t(), F(qt, {
           key: 4,
-          id: u.value,
-          onClose: C[6] || (C[6] = (y) => v.value = null),
-          onChanged: r,
-          onReview: C[7] || (C[7] = (y) => v.value = "review")
-        }, null, 8, ["id"])) : w("", !0),
-        v.value === "new" ? (l(), G(yl, {
+          id: d.value,
+          onClose: g[6] || (g[6] = (f) => m.value = null),
+          onChanged: G,
+          onReview: g[7] || (g[7] = (f) => m.value = "review")
+        }, null, 8, ["id"])) : _("", !0),
+        m.value === "new" ? (t(), F(yl, {
           key: 5,
-          date: (D = t.value) == null ? void 0 : D.date,
-          onClose: C[8] || (C[8] = (y) => v.value = null),
-          onSaved: r
-        }, null, 8, ["date"])) : w("", !0),
-        v.value === "csv" ? (l(), G(_l, {
+          date: (a = l.value) == null ? void 0 : a.date,
+          onClose: g[8] || (g[8] = (f) => m.value = null),
+          onSaved: G
+        }, null, 8, ["date"])) : _("", !0),
+        m.value === "csv" ? (t(), F(_l, {
           key: 6,
-          date: (z = t.value) == null ? void 0 : z.date,
-          onClose: C[9] || (C[9] = (y) => v.value = null)
-        }, null, 8, ["date"])) : w("", !0)
+          date: (r = l.value) == null ? void 0 : r.date,
+          onClose: g[9] || (g[9] = (f) => m.value = null)
+        }, null, 8, ["date"])) : _("", !0)
       ]);
     };
   }
@@ -1072,92 +1072,92 @@ const Ke = ["role", "aria-labelledby"], Ye = { class: "pz-dialog-in" }, We = { c
 }, Hl = { class: "pz-daybar" }, Ql = { class: "pz-h2" }, Xl = { class: "muted" }, Jl = ["aria-label"], Zl = {
   key: 0,
   class: "pz-month-empty"
-}, en = ["href", "aria-label", "onClick"], tn = { class: "pz-month-n" }, ln = {
+}, ea = ["href", "aria-label", "onClick"], ta = { class: "pz-month-n" }, la = {
   key: 1,
   class: "pz-tag is-quiet"
-}, nn = {
+}, aa = {
   __name: "MonthCalendar",
   props: { query: { type: Object, default: () => ({}) } },
-  setup(x) {
-    const $ = x, g = ce("pz-go"), _ = ce("pz-actions"), i = L(null), t = L(""), b = T(() => /^\d{4}-\d{2}$/.test($.query.month || "") ? $.query.month : "");
-    pe(
-      b,
+  setup(A) {
+    const $ = A, z = be("pz-go"), w = be("pz-actions"), u = S(null), l = S(""), y = I(() => /^\d{4}-\d{2}$/.test($.query.month || "") ? $.query.month : "");
+    de(
+      y,
       async () => {
         try {
-          i.value = await R.get("bookings-month", b.value ? { month: b.value } : {});
-        } catch (d) {
-          t.value = d.message;
+          u.value = await T.get("bookings-month", y.value ? { month: y.value } : {});
+        } catch (p) {
+          l.value = p.message;
         }
       },
       { immediate: !0 }
-    ), _.value = [{ label: "Nuova prenotazione", icon: "plus", primary: !0, run: () => g("", { new: "1" }) }], Ue(() => _.value = []);
-    const v = T(() => {
-      if (!i.value) return [];
-      const d = i.value.days[0].weekday - 1;
-      return [...Array.from({ length: d }, () => null), ...i.value.days];
-    }), u = (d) => g("calendario", { month: De(i.value.month, d) });
-    return (d, a) => (l(), o("div", Yl, [
-      t.value ? (l(), o("div", Wl, [
-        B(V(W), { name: "warning" }),
-        e("p", null, c(t.value), 1)
-      ])) : w("", !0),
-      i.value ? (l(), o(S, { key: 1 }, [
+    ), w.value = [{ label: "Nuova prenotazione", icon: "plus", primary: !0, run: () => z("", { new: "1" }) }], Ue(() => w.value = []);
+    const m = I(() => {
+      if (!u.value) return [];
+      const p = u.value.days[0].weekday - 1;
+      return [...Array.from({ length: p }, () => null), ...u.value.days];
+    }), d = (p) => z("calendario", { month: De(u.value.month, p) });
+    return (p, o) => (t(), s("div", Yl, [
+      l.value ? (t(), s("div", Wl, [
+        O(h(Y), { name: "warning" }),
+        e("p", null, b(l.value), 1)
+      ])) : _("", !0),
+      u.value ? (t(), s(U, { key: 1 }, [
         e("div", Hl, [
           e("button", {
             type: "button",
             class: "pz-icon-btn",
             "aria-label": "Mese precedente",
-            onClick: a[0] || (a[0] = (s) => u(-1))
+            onClick: o[0] || (o[0] = (i) => d(-1))
           }, [
-            B(V(W), { name: "back" })
+            O(h(Y), { name: "back" })
           ]),
-          e("h2", Ql, c(V(Ve)(i.value.month)), 1),
+          e("h2", Ql, b(h(Ve)(u.value.month)), 1),
           e("button", {
             type: "button",
             class: "pz-icon-btn pz-flip",
             "aria-label": "Mese successivo",
-            onClick: a[1] || (a[1] = (s) => u(1))
+            onClick: o[1] || (o[1] = (i) => d(1))
           }, [
-            B(V(W), { name: "back" })
+            O(h(Y), { name: "back" })
           ]),
-          e("span", Xl, c(V(J)(i.value.total, "prenotazione", "prenotazioni")) + " nel mese", 1),
-          a[3] || (a[3] = e("span", { class: "pz-spacer" }, null, -1)),
+          e("span", Xl, b(h(J)(u.value.total, "prenotazione", "prenotazioni")) + " nel mese", 1),
+          o[3] || (o[3] = e("span", { class: "pz-spacer" }, null, -1)),
           e("button", {
             type: "button",
             class: "btn btn-white",
-            onClick: a[2] || (a[2] = (s) => V(g)(""))
+            onClick: o[2] || (o[2] = (i) => h(z)(""))
           }, "Torna all'elenco di oggi")
         ]),
         e("section", {
           class: "pz-card pz-month",
-          "aria-label": V(Ve)(i.value.month)
+          "aria-label": h(Ve)(u.value.month)
         }, [
-          (l(!0), o(S, null, E(V(qe), (s) => (l(), o("span", {
-            key: s,
+          (t(!0), s(U, null, j(h(qe), (i) => (t(), s("span", {
+            key: i,
             class: "pz-month-wd",
             "aria-hidden": "true"
-          }, c(s), 1))), 128)),
-          (l(!0), o(S, null, E(v.value, (s, U) => (l(), o(S, { key: U }, [
-            s ? (l(), o("a", {
+          }, b(i), 1))), 128)),
+          (t(!0), s(U, null, j(m.value, (i, V) => (t(), s(U, { key: V }, [
+            i ? (t(), s("a", {
               key: 1,
-              class: Z(["pz-month-day", { "is-today": s.date === i.value.today, "is-past": s.past, "is-closed": s.reason }]),
-              href: `#/app/prenotazioni?date=${s.date}`,
-              "aria-label": `${s.day}${s.count ? ", " + V(J)(s.count, "prenotazione", "prenotazioni") : ""}${s.label ? ", " + s.label : ""}`,
-              onClick: be((I) => V(g)("", { date: s.date }), ["prevent"])
+              class: Z(["pz-month-day", { "is-today": i.date === u.value.today, "is-past": i.past, "is-closed": i.reason }]),
+              href: `#/app/prenotazioni?date=${i.date}`,
+              "aria-label": `${i.day}${i.count ? ", " + h(J)(i.count, "prenotazione", "prenotazioni") : ""}${i.label ? ", " + i.label : ""}`,
+              onClick: me((q) => h(z)("", { date: i.date }), ["prevent"])
             }, [
-              e("span", tn, c(s.day), 1),
-              s.count ? (l(), o("span", {
+              e("span", ta, b(i.day), 1),
+              i.count ? (t(), s("span", {
                 key: 0,
-                class: Z(["pz-tag", { "is-dark": s.date === i.value.today }])
-              }, c(V(J)(s.count, "prenotazione", "prenotazioni")), 3)) : s.label ? (l(), o("span", ln, c(s.label), 1)) : w("", !0)
-            ], 10, en)) : (l(), o("span", Zl))
+                class: Z(["pz-tag", { "is-dark": i.date === u.value.today }])
+              }, b(h(J)(i.count, "prenotazione", "prenotazioni")), 3)) : i.label ? (t(), s("span", la, b(i.label), 1)) : _("", !0)
+            ], 10, ea)) : (t(), s("span", Zl))
           ], 64))), 128))
         ], 8, Jl),
-        a[4] || (a[4] = e("p", { class: "muted pz-small" }, "Tocca un giorno per vedere le sue prenotazioni.", -1))
-      ], 64)) : w("", !0)
+        o[4] || (o[4] = e("p", { class: "muted pz-small" }, "Tocca un giorno per vedere le sue prenotazioni.", -1))
+      ], 64)) : _("", !0)
     ]));
   }
-}, an = { class: "pz-list-box" }, on = { class: "mono pz-small pz-w-when" }, sn = { class: "pz-grow" }, un = { class: "muted" }, rn = { class: "field-label" }, dn = ["disabled"], pn = {
+}, na = { class: "pz-list-box" }, oa = { class: "mono pz-small pz-w-when" }, sa = { class: "pz-grow" }, ia = { class: "muted" }, ua = { class: "field-label" }, ra = ["disabled"], da = {
   __name: "CancelMany",
   props: {
     list: { type: Array, required: !0 },
@@ -1165,917 +1165,917 @@ const Ke = ["role", "aria-labelledby"], Ye = { class: "pz-dialog-in" }, We = { c
     reason: { type: String, default: "" }
   },
   emits: ["close", "done"],
-  setup(x, { emit: $ }) {
-    const g = x, _ = $, i = ae(), t = L(g.reason), b = L(!1), v = g.list.length;
-    async function u() {
-      b.value = !0;
+  setup(A, { emit: $ }) {
+    const z = A, w = $, u = ne(), l = S(z.reason), y = S(!1), m = z.list.length;
+    async function d() {
+      y.value = !0;
       try {
-        const d = await R.post("bookings-cancel-many", { ids: g.list.map((s) => s.id), reason: t.value, send_email: !0 });
-        let a = `${d.cancelled} ${d.cancelled === 1 ? "prenotazione annullata" : "prenotazioni annullate"}, email inviate.`;
-        d.failed && (a = `${d.cancelled} annullate; ${d.failed} email non sono partite: le trovi segnate nell'elenco.`), _("done", a);
-      } catch (d) {
-        i.toast(d.message);
+        const p = await T.post("bookings-cancel-many", { ids: z.list.map((i) => i.id), reason: l.value, send_email: !0 });
+        let o = `${p.cancelled} ${p.cancelled === 1 ? "prenotazione annullata" : "prenotazioni annullate"}, email inviate.`;
+        p.failed && (o = `${p.cancelled} annullate; ${p.failed} email non sono partite: le trovi segnate nell'elenco.`), w("done", o);
+      } catch (p) {
+        u.toast(p.message);
       } finally {
-        b.value = !1;
+        y.value = !1;
       }
     }
-    return (d, a) => (l(), G(ee, {
-      title: `Annullare ${V(v) === 1 ? "una prenotazione" : V(v) + " prenotazioni"} e avvisare i clienti?`,
+    return (p, o) => (t(), F(ee, {
+      title: `Annullare ${h(m) === 1 ? "una prenotazione" : h(m) + " prenotazioni"} e avvisare i clienti?`,
       alert: "",
       width: "480px",
-      onClose: a[2] || (a[2] = (s) => _("close"))
+      onClose: o[2] || (o[2] = (i) => w("close"))
     }, {
-      foot: P(() => [
+      foot: E(() => [
         e("button", {
           type: "button",
           class: "btn btn-white",
-          onClick: a[1] || (a[1] = (s) => _("close"))
+          onClick: o[1] || (o[1] = (i) => w("close"))
         }, "Non annullare"),
         e("button", {
           type: "button",
           class: "btn btn-danger",
-          disabled: b.value,
-          onClick: u
-        }, "Annulla e invia le email", 8, dn)
+          disabled: y.value,
+          onClick: d
+        }, "Annulla e invia le email", 8, ra)
       ]),
-      default: P(() => [
-        e("div", an, [
-          (l(!0), o(S, null, E(g.list, (s) => (l(), o("div", {
-            key: s.id,
+      default: E(() => [
+        e("div", na, [
+          (t(!0), s(U, null, j(z.list, (i) => (t(), s("div", {
+            key: i.id,
             class: "pz-list-row"
           }, [
-            e("span", on, c(s.when), 1),
-            e("span", sn, c(s.name), 1),
-            e("span", un, c(s.people) + " pers.", 1)
+            e("span", oa, b(i.when), 1),
+            e("span", sa, b(i.name), 1),
+            e("span", ia, b(i.people) + " pers.", 1)
           ]))), 128))
         ]),
-        a[5] || (a[5] = e("p", { class: "pz-m0" }, "Ognuno riceve l'email «Annullata». Non si può tornare indietro.", -1)),
-        e("label", rn, [
-          a[3] || (a[3] = k("Motivo ", -1)),
-          a[4] || (a[4] = e("span", { class: "muted" }, "Facoltativo, compare nell'email", -1)),
-          A(e("input", {
-            "onUpdate:modelValue": a[0] || (a[0] = (s) => t.value = s),
+        o[5] || (o[5] = e("p", { class: "pz-m0" }, "Ognuno riceve l'email «Annullata». Non si può tornare indietro.", -1)),
+        e("label", ua, [
+          o[3] || (o[3] = k("Motivo ", -1)),
+          o[4] || (o[4] = e("span", { class: "muted" }, "Facoltativo, compare nell'email", -1)),
+          x(e("input", {
+            "onUpdate:modelValue": o[0] || (o[0] = (i) => l.value = i),
             class: "input"
           }, null, 512), [
-            [N, t.value]
+            [M, l.value]
           ])
         ])
       ]),
       _: 1
     }, 8, ["title"]));
   }
-}, vn = { class: "pz-body pz-narrow" }, mn = {
+}, pa = { class: "pz-body pz-narrow" }, va = {
   key: 0,
   class: "pz-card pz-daygrid"
-}, cn = { class: "pz-mini" }, bn = { class: "pz-mini-head" }, yn = { class: "pz-strong pz-small" }, fn = { class: "pz-mini-grid" }, gn = { key: 0 }, zn = ["aria-pressed", "aria-label", "onClick"], kn = { class: "pz-dayslots" }, $n = { class: "pz-row-btns" }, _n = { class: "pz-h3 pz-grow" }, wn = { class: "muted pz-small" }, hn = { class: "pz-slots" }, Cn = ["aria-pressed", "aria-label", "disabled", "onClick"], Vn = { class: "mono" }, Un = { class: "pz-slot-sub" }, Sn = {
+}, ma = { class: "pz-mini" }, ca = { class: "pz-mini-head" }, ba = { class: "pz-strong pz-small" }, ya = { class: "pz-mini-grid" }, fa = { key: 0 }, ga = ["aria-pressed", "aria-label", "onClick"], za = { class: "pz-dayslots" }, ka = { class: "pz-row-btns" }, $a = { class: "pz-h3 pz-grow" }, _a = { class: "muted pz-small" }, wa = { class: "pz-slots" }, Ca = ["aria-pressed", "aria-label", "disabled", "onClick"], ha = { class: "mono" }, Va = { class: "pz-slot-sub" }, Ua = {
   key: 0,
   class: "pz-alert pz-alert-warn"
-}, An = { class: "pz-grow" }, xn = {
+}, xa = { class: "pz-grow" }, Sa = {
   key: 1,
   class: "pz-note"
-}, Ln = {
+}, Aa = {
   key: 1,
   class: "pz-card pz-rows"
-}, Mn = {
+}, La = {
   key: 0,
   class: "muted pz-small"
-}, Nn = ["aria-label", "onClick"], qn = { class: "muted pz-small pz-foot-note" }, Dn = {
+}, Ma = ["aria-label", "onClick"], Na = { class: "muted pz-small pz-foot-note" }, qa = {
   key: 2,
   class: "pz-card pz-rows"
-}, In = { class: "pz-grow" }, jn = { class: "pz-strong" }, Tn = ["aria-label", "onClick"], En = { class: "pz-section-head" }, Rn = { class: "pz-card pz-rows" }, Pn = {
+}, Da = { class: "pz-grow" }, Ia = { class: "pz-strong" }, ja = ["aria-label", "onClick"], Ta = { class: "pz-section-head" }, Ea = { class: "pz-card pz-rows" }, Ra = {
   key: 0,
   class: "pz-empty"
-}, On = { class: "pz-grow" }, Fn = { class: "pz-strong" }, Bn = { class: "muted pz-small" }, Gn = ["onClick"], Kn = {
+}, Pa = { class: "pz-grow" }, Oa = { class: "pz-strong" }, Fa = { class: "muted pz-small" }, Ba = ["onClick"], Ga = {
   key: 0,
   class: "pz-alert pz-alert-warn pz-full"
-}, Yn = { class: "pz-grow" }, Wn = ["onClick"], Hn = ["onClick"], Qn = { class: "field-label" }, Xn = ["onUpdate:modelValue"], Jn = { class: "field-label" }, Zn = ["onUpdate:modelValue"], ea = ["disabled", "onClick"], ta = { class: "muted pz-small pz-m0" }, la = ["disabled"], na = {
+}, Ka = { class: "pz-grow" }, Ya = ["onClick"], Wa = ["onClick"], Ha = { class: "field-label" }, Qa = ["onUpdate:modelValue"], Xa = { class: "field-label" }, Ja = ["onUpdate:modelValue"], Za = ["disabled", "onClick"], en = { class: "muted pz-small pz-m0" }, tn = ["disabled"], ln = {
   key: 0,
   class: "pz-grid2"
-}, aa = { class: "field-label" }, oa = { class: "field-label" }, sa = {
+}, an = { class: "field-label" }, nn = { class: "field-label" }, on = {
   key: 1,
   class: "field-label"
-}, ia = ["value"], ua = {
+}, sn = ["value"], un = {
   key: 2,
   class: "field-label"
-}, ra = { class: "pz-inline" }, da = { class: "muted" }, pa = { class: "muted pz-small pz-m0" }, va = ["disabled"], ma = { class: "pz-grid2" }, ca = { class: "field-label" }, ba = { class: "field-label" }, ya = { class: "field-label" }, fa = { class: "field-label" }, ga = ["disabled"], za = { class: "pz-m0" }, ka = {
+}, rn = { class: "pz-inline" }, dn = { class: "muted" }, pn = { class: "muted pz-small pz-m0" }, vn = ["disabled"], mn = { class: "pz-grid2" }, cn = { class: "field-label" }, bn = { class: "field-label" }, yn = { class: "field-label" }, fn = { class: "field-label" }, gn = ["disabled"], zn = { class: "pz-m0" }, kn = {
   key: 0,
   class: "pz-fieldset"
-}, $a = { class: "pz-radio" }, _a = { class: "pz-radio" }, wa = {
+}, $n = { class: "pz-radio" }, _n = { class: "pz-radio" }, wn = {
   key: 1,
   class: "field-label"
-}, ha = { class: "field-label" }, Ca = ["disabled"], Va = {
+}, Cn = { class: "field-label" }, hn = ["disabled"], Vn = {
   __name: "Availability",
-  setup(x) {
-    const $ = ae(), g = L(null), _ = L([]), i = L(re(/* @__PURE__ */ new Date())), t = L(null), b = L(!1), v = L({}), u = L(null);
-    async function d() {
+  setup(A) {
+    const $ = ne(), z = S(null), w = S([]), u = S(re(/* @__PURE__ */ new Date())), l = S(null), y = S(!1), m = S({}), d = S(null);
+    async function p() {
       try {
-        const p = await R.get("availability-get");
-        g.value = p.rules, _.value = p.closures, await a(i.value);
-      } catch (p) {
-        $.toast(p.message);
+        const v = await T.get("availability-get");
+        z.value = v.rules, w.value = v.closures, await o(u.value);
+      } catch (v) {
+        $.toast(v.message);
       }
     }
-    ve(d);
-    async function a(p) {
-      i.value = p, t.value = await R.get("day-get", { date: p });
+    ve(p);
+    async function o(v) {
+      u.value = v, l.value = await T.get("day-get", { date: v });
     }
-    const s = T(() => i.value.slice(0, 7)), U = T(() => {
+    const i = I(() => u.value.slice(0, 7)), V = I(() => {
       var n;
-      const p = ((n = t.value) == null ? void 0 : n.month) || [];
-      return p.length ? [...Array.from({ length: p[0].weekday - 1 }, () => null), ...p] : [];
+      const v = ((n = l.value) == null ? void 0 : n.month) || [];
+      return v.length ? [...Array.from({ length: v[0].weekday - 1 }, () => null), ...v] : [];
     });
-    async function I(p) {
-      await a(`${De(s.value, p)}-01`);
+    async function q(v) {
+      await o(`${De(i.value, v)}-01`);
     }
-    const j = T(() => {
-      var p;
-      return (p = t.value) == null ? void 0 : p.day;
-    }), M = (p, n, F) => F.length === 2 ? n === 0 ? "Pranzo" : "Cena" : `${p.from}–${p.to}`;
-    async function r(p) {
-      b.value = !0;
+    const L = I(() => {
+      var v;
+      return (v = l.value) == null ? void 0 : v.day;
+    }), H = (v, n, P) => P.length === 2 ? n === 0 ? "Pranzo" : "Cena" : `${v.from}–${v.to}`;
+    async function G(v) {
+      y.value = !0;
       try {
-        t.value = await R.post("day-toggle", { date: i.value, time: p.time }), $.toast(p.off ? `Le ${p.time} di nuovo prenotabili.` : `Le ${p.time} disattivate solo ${de(i.value)}.`);
+        l.value = await T.post("day-toggle", { date: u.value, time: v.time }), $.toast(v.off ? `Le ${v.time} di nuovo prenotabili.` : `Le ${v.time} disattivate solo ${pe(u.value)}.`);
       } catch (n) {
         $.toast(n.message);
       } finally {
-        b.value = !1;
+        y.value = !1;
       }
     }
-    const f = T(() => {
-      var F;
-      const p = ((F = j.value) == null ? void 0 : F.affected_off) || [], n = "off:" + i.value + ":" + p.map((H) => H.id).join(",");
-      return !p.length || v.value[n] ? null : { key: n, list: p, people: p.reduce((H, te) => H + te.people, 0) };
-    }), C = T(() => {
-      const p = j.value;
-      return !p || p.open ? "" : p.reason === "rest" ? `${Ae[p.weekday - 1]} è giorno di riposo. Lo cambi in «Orari della settimana».` : p.reason === "closure" ? `Questo giorno è nella chiusura «${p.closure.note || p.closure.message || "senza nome"}». La cambi in «Chiusure».` : "Hai chiuso questo giorno." + (p.message ? ` Sul sito: «${p.message}».` : "");
+    const D = I(() => {
+      var P;
+      const v = ((P = L.value) == null ? void 0 : P.affected_off) || [], n = "off:" + u.value + ":" + v.map((W) => W.id).join(",");
+      return !v.length || m.value[n] ? null : { key: n, list: v, people: v.reduce((W, te) => W + te.people, 0) };
+    }), g = I(() => {
+      const v = L.value;
+      return !v || v.open ? "" : v.reason === "rest" ? `${Ae[v.weekday - 1]} è giorno di riposo. Lo cambi in «Orari della settimana».` : v.reason === "closure" ? `Questo giorno è nella chiusura «${v.closure.note || v.closure.message || "senza nome"}». La cambi in «Chiusure».` : "Hai chiuso questo giorno." + (v.message ? ` Sul sito: «${v.message}».` : "");
     });
-    function D() {
-      u.value = { kind: "closeDay", cancel: !0, message: "", reason: "" };
+    function a() {
+      d.value = { kind: "closeDay", cancel: !0, message: "", reason: "" };
     }
-    async function z() {
-      const p = u.value;
-      b.value = !0;
+    async function r() {
+      const v = d.value;
+      y.value = !0;
       try {
-        const n = await R.post("day-close", { date: i.value, message: p.message, cancel: p.cancel && t.value.booked > 0, reason: p.reason });
-        t.value = n, u.value = null, $.toast(`${de(i.value)} chiuso.` + (n.cancelled ? ` ${J(n.cancelled, "prenotazione annullata", "prenotazioni annullate")}.` : ""));
+        const n = await T.post("day-close", { date: u.value, message: v.message, cancel: v.cancel && l.value.booked > 0, reason: v.reason });
+        l.value = n, d.value = null, $.toast(`${pe(u.value)} chiuso.` + (n.cancelled ? ` ${J(n.cancelled, "prenotazione annullata", "prenotazioni annullate")}.` : ""));
       } catch (n) {
         $.toast(n.message);
       } finally {
-        b.value = !1;
+        y.value = !1;
       }
     }
-    async function y() {
+    async function f() {
       try {
-        t.value = await R.post("day-reopen", { date: i.value }), $.toast(`${de(i.value)} di nuovo aperto.`);
-      } catch (p) {
-        $.toast(p.message);
+        l.value = await T.post("day-reopen", { date: u.value }), $.toast(`${pe(u.value)} di nuovo aperto.`);
+      } catch (v) {
+        $.toast(v.message);
       }
     }
-    const X = T(
-      () => Ae.map((p, n) => {
+    const Q = I(
+      () => Ae.map((v, n) => {
         var te, oe;
-        const F = ((oe = (te = g.value) == null ? void 0 : te.week) == null ? void 0 : oe[String(n + 1)]) || [], H = F.reduce((Q, m) => Q + se(m[0], m[1]).length, 0);
-        return { key: String(n + 1), name: p, bands: F, label: F.length ? F.map((Q) => `${Q[0]}–${Q[1]}`).join(" · ") : "Chiuso", count: H };
+        const P = ((oe = (te = z.value) == null ? void 0 : te.week) == null ? void 0 : oe[String(n + 1)]) || [], W = P.reduce((X, c) => X + se(c[0], c[1]).length, 0);
+        return { key: String(n + 1), name: v, bands: P, label: P.length ? P.map((X) => `${X[0]}–${X[1]}`).join(" · ") : "Chiuso", count: W };
       })
     );
-    function se(p, n) {
+    function se(v, n) {
       var oe;
-      const F = Number(((oe = g.value) == null ? void 0 : oe.cadence) || 30), H = (Q) => /^\d{2}:\d{2}$/.test(Q || "") ? Number(Q.slice(0, 2)) * 60 + Number(Q.slice(3)) : NaN, te = [];
-      for (let Q = H(p); Q <= H(n) && te.length < 96; Q += F) te.push(`${String(Math.floor(Q / 60)).padStart(2, "0")}:${String(Q % 60).padStart(2, "0")}`);
+      const P = Number(((oe = z.value) == null ? void 0 : oe.cadence) || 30), W = (X) => /^\d{2}:\d{2}$/.test(X || "") ? Number(X.slice(0, 2)) * 60 + Number(X.slice(3)) : NaN, te = [];
+      for (let X = W(v); X <= W(n) && te.length < 96; X += P) te.push(`${String(Math.floor(X / 60)).padStart(2, "0")}:${String(X % 60).padStart(2, "0")}`);
       return te;
     }
-    function ie(p) {
-      u.value = { kind: "week", day: p.key, name: p.name, open: p.bands.length > 0, bands: (p.bands.length ? p.bands : [["19:00", "22:00"]]).map((n) => [...n]) };
+    function ie(v) {
+      d.value = { kind: "week", day: v.key, name: v.name, open: v.bands.length > 0, bands: (v.bands.length ? v.bands : [["19:00", "22:00"]]).map((n) => [...n]) };
     }
-    const ze = T(() => {
-      const p = u.value;
-      if ((p == null ? void 0 : p.kind) !== "week" || !p.open) return "";
-      const n = p.bands.flatMap((F) => se(F[0], F[1]));
+    const ke = I(() => {
+      const v = d.value;
+      if ((v == null ? void 0 : v.kind) !== "week" || !v.open) return "";
+      const n = v.bands.flatMap((P) => se(P[0], P[1]));
       return n.length ? `${J(n.length, "orario", "orari")}: ${n.join(", ")}` : "Nessun orario: controlla primo e ultimo arrivo.";
     });
-    async function fe(p, n) {
-      b.value = !0;
+    async function fe(v, n) {
+      y.value = !0;
       try {
-        g.value = (await R.post("availability-update", { rules: p })).rules, u.value = null, $.toast(n), await a(i.value);
-      } catch (F) {
-        $.toast(F.message);
+        z.value = (await T.post("availability-update", { rules: v })).rules, d.value = null, $.toast(n), await o(u.value);
+      } catch (P) {
+        $.toast(P.message);
       } finally {
-        b.value = !1;
+        y.value = !1;
       }
     }
-    function ke() {
-      const p = u.value;
-      fe({ week: { [p.day]: p.open ? p.bands : [] } }, `Orari di ${p.name.toLowerCase()} salvati. Valgono per le nuove prenotazioni.`);
+    function $e() {
+      const v = d.value;
+      fe({ week: { [v.day]: v.open ? v.bands : [] } }, `Orari di ${v.name.toLowerCase()} salvati. Valgono per le nuove prenotazioni.`);
     }
-    const $e = [
-      { key: "cadence", label: "Un orario ogni", unit: "minuti", value: (p) => `${p.cadence} minuti`, hint: "Gli orari di arrivo: ogni mezz'ora o ogni ora.", choices: [30, 60] },
-      { key: "capacity", label: "Posti per orario", unit: "persone", value: (p) => `${p.capacity} persone`, hint: "Quante persone possono arrivare nello stesso orario." },
-      { key: "people", label: "Persone per prenotazione", value: (p) => `da ${p.min_people} a ${p.max_people}`, hint: "Il cliente sceglie in questo intervallo. Per gruppi più grandi ti chiama." },
-      { key: "notice_hours", label: "Preavviso minimo", unit: "ore prima", value: (p) => `${p.notice_hours} ore`, hint: "Entro questo tempo dall'orario non si prenota più online." },
-      { key: "horizon_days", label: "Prenotabile fino a", unit: "giorni in avanti", value: (p) => `${p.horizon_days} giorni in avanti`, hint: "Oltre, i giorni nel calendario del sito sono chiusi." },
-      { key: "cancel_hours", label: "Annullamento online fino a", unit: "ore prima", value: (p) => p.cancel_hours ? `${p.cancel_hours} ore prima` : "fino all'orario", hint: "Dopo, la pagina del link invita a telefonare. 0 = fino all'orario." }
+    const _e = [
+      { key: "cadence", label: "Un orario ogni", unit: "minuti", value: (v) => `${v.cadence} minuti`, hint: "Gli orari di arrivo: ogni mezz'ora o ogni ora.", choices: [30, 60] },
+      { key: "capacity", label: "Posti per orario", unit: "persone", value: (v) => `${v.capacity} persone`, hint: "Quante persone possono arrivare nello stesso orario." },
+      { key: "people", label: "Persone per prenotazione", value: (v) => `da ${v.min_people} a ${v.max_people}`, hint: "Il cliente sceglie in questo intervallo. Per gruppi più grandi ti chiama." },
+      { key: "notice_hours", label: "Preavviso minimo", unit: "ore prima", value: (v) => `${v.notice_hours} ore`, hint: "Entro questo tempo dall'orario non si prenota più online." },
+      { key: "horizon_days", label: "Prenotabile fino a", unit: "giorni in avanti", value: (v) => `${v.horizon_days} giorni in avanti`, hint: "Oltre, i giorni nel calendario del sito sono chiusi." },
+      { key: "cancel_hours", label: "Annullamento online fino a", unit: "ore prima", value: (v) => v.cancel_hours ? `${v.cancel_hours} ore prima` : "fino all'orario", hint: "Dopo, la pagina del link invita a telefonare. 0 = fino all'orario." }
     ];
-    function O(p) {
-      const n = g.value;
-      u.value = { kind: "rule", rule: p, num: p.key === "people" ? null : n[p.key], min: n.min_people, max: n.max_people };
+    function R(v) {
+      const n = z.value;
+      d.value = { kind: "rule", rule: v, num: v.key === "people" ? null : n[v.key], min: n.min_people, max: n.max_people };
     }
-    function h() {
-      const p = u.value, n = p.rule.key === "people" ? { min_people: Number(p.min), max_people: Number(p.max) } : { [p.rule.key]: Number(p.num) };
-      fe(n, `${p.rule.label}: salvato.`);
+    function C() {
+      const v = d.value, n = v.rule.key === "people" ? { min_people: Number(v.min), max_people: Number(v.max) } : { [v.rule.key]: Number(v.num) };
+      fe(n, `${v.rule.label}: salvato.`);
     }
-    function Y(p) {
-      u.value = p ? { kind: "closure", id: p.id, from: p.from, to: p.to === p.from ? "" : p.to, note: p.note, message: p.message } : { kind: "closure", id: null, from: i.value, to: "", note: "", message: "" };
+    function K(v) {
+      d.value = v ? { kind: "closure", id: v.id, from: v.from, to: v.to === v.from ? "" : v.to, note: v.note, message: v.message } : { kind: "closure", id: null, from: u.value, to: "", note: "", message: "" };
     }
-    async function q() {
-      var n, F;
-      const p = u.value;
-      b.value = !0;
+    async function N() {
+      var n, P;
+      const v = d.value;
+      y.value = !0;
       try {
-        const H = await R.post("closures-save", { id: p.id, from: p.from, to: p.to, note: p.note, message: p.message });
-        _.value = H.closures, u.value = null, $.toast("Chiusura salvata." + ((F = (n = H.closure) == null ? void 0 : n.affected) != null && F.length ? ` Ci sono ${J(H.closure.affected.length, "prenotazione", "prenotazioni")} in questi giorni.` : "")), await a(i.value);
-      } catch (H) {
-        $.toast(H.message);
+        const W = await T.post("closures-save", { id: v.id, from: v.from, to: v.to, note: v.note, message: v.message });
+        w.value = W.closures, d.value = null, $.toast("Chiusura salvata." + ((P = (n = W.closure) == null ? void 0 : n.affected) != null && P.length ? ` Ci sono ${J(W.closure.affected.length, "prenotazione", "prenotazioni")} in questi giorni.` : "")), await o(u.value);
+      } catch (W) {
+        $.toast(W.message);
       } finally {
-        b.value = !1;
+        y.value = !1;
       }
     }
-    async function ne() {
-      const p = u.value;
+    async function ae() {
+      const v = d.value;
       if (await $.confirm({ title: "Eliminare questa chiusura?", text: "I giorni tornano prenotabili sul sito secondo gli orari della settimana.", confirmLabel: "Elimina chiusura" }))
         try {
-          _.value = (await R.post("closures-delete", { id: p.id })).closures, u.value = null, $.toast("Chiusura eliminata."), await a(i.value);
-        } catch (F) {
-          $.toast(F.message);
+          w.value = (await T.post("closures-delete", { id: v.id })).closures, d.value = null, $.toast("Chiusura eliminata."), await o(u.value);
+        } catch (P) {
+          $.toast(P.message);
         }
     }
-    function ue(p, n = "") {
-      u.value = { kind: "cancel", list: p, reason: n };
+    function ue(v, n = "") {
+      d.value = { kind: "cancel", list: v, reason: n };
     }
-    async function _e(p) {
-      u.value = null, $.toast(p), await d();
+    async function we(v) {
+      d.value = null, $.toast(v), await p();
     }
-    return (p, n) => {
-      var F, H, te, oe, Q;
-      return l(), o("div", vn, [
+    return (v, n) => {
+      var P, W, te, oe, X;
+      return t(), s("div", pa, [
         n[53] || (n[53] = e("h2", { class: "pz-section" }, "Orari di un giorno", -1)),
-        t.value ? (l(), o("section", mn, [
-          e("div", cn, [
-            e("div", bn, [
+        l.value ? (t(), s("section", va, [
+          e("div", ma, [
+            e("div", ca, [
               e("button", {
                 type: "button",
                 class: "pz-icon-btn",
                 "aria-label": "Mese precedente",
-                onClick: n[0] || (n[0] = (m) => I(-1))
+                onClick: n[0] || (n[0] = (c) => q(-1))
               }, [
-                B(V(W), { name: "back" })
+                O(h(Y), { name: "back" })
               ]),
-              e("span", yn, c(V(Ve)(s.value)), 1),
+              e("span", ba, b(h(Ve)(i.value)), 1),
               e("button", {
                 type: "button",
                 class: "pz-icon-btn pz-flip",
                 "aria-label": "Mese successivo",
-                onClick: n[1] || (n[1] = (m) => I(1))
+                onClick: n[1] || (n[1] = (c) => q(1))
               }, [
-                B(V(W), { name: "back" })
+                O(h(Y), { name: "back" })
               ])
             ]),
-            e("div", fn, [
-              (l(!0), o(S, null, E(V(qe), (m) => (l(), o("span", {
-                key: m,
+            e("div", ya, [
+              (t(!0), s(U, null, j(h(qe), (c) => (t(), s("span", {
+                key: c,
                 class: "pz-mini-wd",
                 "aria-hidden": "true"
-              }, c(m.slice(0, 1)), 1))), 128)),
-              (l(!0), o(S, null, E(U.value, (m, le) => (l(), o(S, { key: le }, [
-                m ? (l(), o("button", {
+              }, b(c.slice(0, 1)), 1))), 128)),
+              (t(!0), s(U, null, j(V.value, (c, le) => (t(), s(U, { key: le }, [
+                c ? (t(), s("button", {
                   key: 1,
                   type: "button",
-                  class: Z(["pz-mini-day", { "is-closed": m.reason, "has-off": m.has_off, "is-today": m.date === V(re)(/* @__PURE__ */ new Date()) }]),
-                  "aria-pressed": m.date === i.value ? "true" : "false",
-                  "aria-label": `${m.day}${m.label ? ", " + m.label : ""}${m.has_off ? ", con orari disattivati" : ""}`,
-                  onClick: (K) => a(m.date)
-                }, c(m.day), 11, zn)) : (l(), o("span", gn))
+                  class: Z(["pz-mini-day", { "is-closed": c.reason, "has-off": c.has_off, "is-today": c.date === h(re)(/* @__PURE__ */ new Date()) }]),
+                  "aria-pressed": c.date === u.value ? "true" : "false",
+                  "aria-label": `${c.day}${c.label ? ", " + c.label : ""}${c.has_off ? ", con orari disattivati" : ""}`,
+                  onClick: (B) => o(c.date)
+                }, b(c.day), 11, ga)) : (t(), s("span", fa))
               ], 64))), 128))
             ])
           ]),
-          e("div", kn, [
-            e("div", $n, [
-              e("h3", _n, c(j.value.label.charAt(0).toUpperCase() + j.value.label.slice(1)), 1),
-              j.value.open ? (l(), o("button", {
+          e("div", za, [
+            e("div", ka, [
+              e("h3", $a, b(L.value.label.charAt(0).toUpperCase() + L.value.label.slice(1)), 1),
+              L.value.open ? (t(), s("button", {
                 key: 0,
                 type: "button",
                 class: "btn pz-ghost pz-muted-btn",
-                onClick: D
-              }, "Chiudi tutto il giorno")) : j.value.reason === "manual" ? (l(), o("button", {
+                onClick: a
+              }, "Chiudi tutto il giorno")) : L.value.reason === "manual" ? (t(), s("button", {
                 key: 1,
                 type: "button",
                 class: "btn btn-white",
-                onClick: y
-              }, "Riapri il giorno")) : w("", !0)
+                onClick: f
+              }, "Riapri il giorno")) : _("", !0)
             ]),
-            j.value.open ? (l(), o(S, { key: 0 }, [
+            L.value.open ? (t(), s(U, { key: 0 }, [
               n[28] || (n[28] = e("p", { class: "muted pz-small pz-m0" }, "Tocca un orario per disattivarlo solo in questo giorno.", -1)),
-              (l(!0), o(S, null, E(j.value.bands, (m, le) => (l(), o("div", {
-                key: m.from,
+              (t(!0), s(U, null, j(L.value.bands, (c, le) => (t(), s("div", {
+                key: c.from,
                 class: "pz-band"
               }, [
-                e("span", wn, c(M(m, le, j.value.bands)), 1),
-                e("div", hn, [
-                  (l(!0), o(S, null, E(m.slots, (K) => (l(), o("button", {
-                    key: K.time,
+                e("span", _a, b(H(c, le, L.value.bands)), 1),
+                e("div", wa, [
+                  (t(!0), s(U, null, j(c.slots, (B) => (t(), s("button", {
+                    key: B.time,
                     type: "button",
-                    class: Z(["pz-slot", { "is-off": K.off, "is-busy": K.booked }]),
-                    "aria-pressed": K.off ? "true" : "false",
-                    "aria-label": `${K.time}, ${K.off ? "disattivato" : K.booked ? K.booked + " persone" : "libero"}`,
-                    disabled: b.value,
-                    onClick: (Ho) => r(K)
+                    class: Z(["pz-slot", { "is-off": B.off, "is-busy": B.booked }]),
+                    "aria-pressed": B.off ? "true" : "false",
+                    "aria-label": `${B.time}, ${B.off ? "disattivato" : B.booked ? B.booked + " persone" : "libero"}`,
+                    disabled: y.value,
+                    onClick: (ls) => G(B)
                   }, [
-                    e("span", Vn, c(K.time), 1),
-                    e("span", Un, c(K.off ? "Disattivato" : K.booked ? `${K.booked} persone` : "Libero"), 1)
-                  ], 10, Cn))), 128))
+                    e("span", ha, b(B.time), 1),
+                    e("span", Va, b(B.off ? "Disattivato" : B.booked ? `${B.booked} persone` : "Libero"), 1)
+                  ], 10, Ca))), 128))
                 ])
               ]))), 128)),
-              f.value ? (l(), o("div", Sn, [
-                e("span", An, "Negli orari che hai disattivato ci sono già " + c(V(J)(f.value.people, "persona prenotata", "persone prenotate")) + ".", 1),
+              D.value ? (t(), s("div", Ua, [
+                e("span", xa, "Negli orari che hai disattivato ci sono già " + b(h(J)(D.value.people, "persona prenotata", "persone prenotate")) + ".", 1),
                 e("button", {
                   type: "button",
                   class: "btn btn-primary btn-small",
-                  onClick: n[2] || (n[2] = (m) => ue(f.value.list))
+                  onClick: n[2] || (n[2] = (c) => ue(D.value.list))
                 }, "Annulla e avvisa i clienti"),
                 e("button", {
                   type: "button",
                   class: "btn btn-white btn-small",
-                  onClick: n[3] || (n[3] = (m) => v.value[f.value.key] = !0)
+                  onClick: n[3] || (n[3] = (c) => m.value[D.value.key] = !0)
                 }, "Lasciale")
-              ])) : w("", !0)
-            ], 64)) : (l(), o("p", xn, c(C.value), 1))
+              ])) : _("", !0)
+            ], 64)) : (t(), s("p", Sa, b(g.value), 1))
           ])
-        ])) : w("", !0),
+        ])) : _("", !0),
         n[54] || (n[54] = e("h2", { class: "pz-section" }, "Orari della settimana", -1)),
-        g.value ? (l(), o("section", Ln, [
-          (l(!0), o(S, null, E(X.value, (m) => (l(), o("div", {
-            key: m.key,
+        z.value ? (t(), s("section", Aa, [
+          (t(!0), s(U, null, j(Q.value, (c) => (t(), s("div", {
+            key: c.key,
             class: "pz-setrow"
           }, [
             e("span", {
-              class: Z(["pz-strong pz-w-day", { "is-muted": !m.bands.length }])
-            }, c(m.name), 3),
+              class: Z(["pz-strong pz-w-day", { "is-muted": !c.bands.length }])
+            }, b(c.name), 3),
             e("span", {
-              class: Z(["mono pz-grow pz-small", { "is-muted": !m.bands.length }])
-            }, c(m.label), 3),
-            m.count ? (l(), o("span", Mn, c(V(J)(m.count, "orario", "orari")), 1)) : w("", !0),
+              class: Z(["mono pz-grow pz-small", { "is-muted": !c.bands.length }])
+            }, b(c.label), 3),
+            c.count ? (t(), s("span", La, b(h(J)(c.count, "orario", "orari")), 1)) : _("", !0),
             e("button", {
               type: "button",
               class: "btn pz-ghost",
-              "aria-label": `Modifica ${m.name}`,
-              onClick: (le) => ie(m)
-            }, "Modifica", 8, Nn)
+              "aria-label": `Modifica ${c.name}`,
+              onClick: (le) => ie(c)
+            }, "Modifica", 8, Ma)
           ]))), 128)),
-          e("p", qn, "Un orario ogni " + c(g.value.cadence) + " minuti, " + c(g.value.capacity) + " posti ciascuno. Le modifiche non toccano le prenotazioni già fatte.", 1)
-        ])) : w("", !0),
+          e("p", Na, "Un orario ogni " + b(z.value.cadence) + " minuti, " + b(z.value.capacity) + " posti ciascuno. Le modifiche non toccano le prenotazioni già fatte.", 1)
+        ])) : _("", !0),
         n[55] || (n[55] = e("h2", { class: "pz-section" }, "Regole", -1)),
-        g.value ? (l(), o("section", Dn, [
-          (l(), o(S, null, E($e, (m) => e("div", {
-            key: m.key,
+        z.value ? (t(), s("section", qa, [
+          (t(), s(U, null, j(_e, (c) => e("div", {
+            key: c.key,
             class: "pz-setrow"
           }, [
-            e("span", In, c(m.label), 1),
-            e("span", jn, c(m.value(g.value)), 1),
+            e("span", Da, b(c.label), 1),
+            e("span", Ia, b(c.value(z.value)), 1),
             e("button", {
               type: "button",
               class: "btn pz-ghost",
-              "aria-label": `Modifica ${m.label}`,
-              onClick: (le) => O(m)
-            }, "Modifica", 8, Tn)
+              "aria-label": `Modifica ${c.label}`,
+              onClick: (le) => R(c)
+            }, "Modifica", 8, ja)
           ])), 64))
-        ])) : w("", !0),
-        e("div", En, [
+        ])) : _("", !0),
+        e("div", Ta, [
           n[30] || (n[30] = e("h2", { class: "pz-section pz-grow" }, "Chiusure", -1)),
           e("button", {
             type: "button",
             class: "btn btn-primary",
-            onClick: n[4] || (n[4] = (m) => Y(null))
+            onClick: n[4] || (n[4] = (c) => K(null))
           }, [
-            B(V(W), { name: "plus" }),
+            O(h(Y), { name: "plus" }),
             n[29] || (n[29] = k("Nuova chiusura", -1))
           ])
         ]),
-        e("section", Rn, [
-          _.value.length ? w("", !0) : (l(), o("p", Pn, "Nessuna chiusura. Aggiungi ferie e festività: in quei giorni il sito non accetta prenotazioni.")),
-          (l(!0), o(S, null, E(_.value, (m) => (l(), o("div", {
-            key: m.id,
+        e("section", Ea, [
+          w.value.length ? _("", !0) : (t(), s("p", Ra, "Nessuna chiusura. Aggiungi ferie e festività: in quei giorni il sito non accetta prenotazioni.")),
+          (t(!0), s(U, null, j(w.value, (c) => (t(), s("div", {
+            key: c.id,
             class: "pz-setrow pz-wrap"
           }, [
-            e("div", On, [
-              e("div", Fn, c(m.label), 1),
-              e("div", Bn, c(m.note ? m.note + " · " : "") + c(m.message ? `Sul sito: «${m.message}»` : "Nessun messaggio sul sito"), 1)
+            e("div", Pa, [
+              e("div", Oa, b(c.label), 1),
+              e("div", Fa, b(c.note ? c.note + " · " : "") + b(c.message ? `Sul sito: «${c.message}»` : "Nessun messaggio sul sito"), 1)
             ]),
             e("button", {
               type: "button",
               class: "btn pz-ghost",
-              onClick: (le) => Y(m)
-            }, "Modifica", 8, Gn),
-            m.affected.length && !v.value["cl:" + m.id + ":" + m.affected.length] ? (l(), o("div", Kn, [
-              e("span", Yn, "Ci sono " + c(V(J)(m.affected.length, "prenotazione", "prenotazioni")) + " in questi giorni.", 1),
+              onClick: (le) => K(c)
+            }, "Modifica", 8, Ba),
+            c.affected.length && !m.value["cl:" + c.id + ":" + c.affected.length] ? (t(), s("div", Ga, [
+              e("span", Ka, "Ci sono " + b(h(J)(c.affected.length, "prenotazione", "prenotazioni")) + " in questi giorni.", 1),
               e("button", {
                 type: "button",
                 class: "btn btn-primary btn-small",
-                onClick: (le) => ue(m.affected, m.message)
-              }, "Annulla e avvisa i clienti", 8, Wn),
+                onClick: (le) => ue(c.affected, c.message)
+              }, "Annulla e avvisa i clienti", 8, Ya),
               e("button", {
                 type: "button",
                 class: "btn btn-white btn-small",
-                onClick: (le) => v.value["cl:" + m.id + ":" + m.affected.length] = !0
-              }, "Lasciale", 8, Hn)
-            ])) : w("", !0)
+                onClick: (le) => m.value["cl:" + c.id + ":" + c.affected.length] = !0
+              }, "Lasciale", 8, Wa)
+            ])) : _("", !0)
           ]))), 128))
         ]),
-        ((F = u.value) == null ? void 0 : F.kind) === "week" ? (l(), G(ee, {
+        ((P = d.value) == null ? void 0 : P.kind) === "week" ? (t(), F(ee, {
           key: 3,
-          title: `Orari di ${u.value.name.toLowerCase()}`,
-          onClose: n[8] || (n[8] = (m) => u.value = null)
+          title: `Orari di ${d.value.name.toLowerCase()}`,
+          onClose: n[8] || (n[8] = (c) => d.value = null)
         }, {
-          foot: P(() => [
+          foot: E(() => [
             e("button", {
               type: "button",
               class: "btn btn-white",
-              onClick: n[7] || (n[7] = (m) => u.value = null)
+              onClick: n[7] || (n[7] = (c) => d.value = null)
             }, "Annulla"),
             e("button", {
               type: "button",
               class: "btn btn-primary",
-              disabled: b.value,
-              onClick: ke
-            }, "Salva gli orari", 8, la)
+              disabled: y.value,
+              onClick: $e
+            }, "Salva gli orari", 8, tn)
           ]),
-          default: P(() => [
-            B(V(he), {
-              modelValue: u.value.open,
-              "onUpdate:modelValue": n[5] || (n[5] = (m) => u.value.open = m),
+          default: E(() => [
+            O(h(ge), {
+              modelValue: d.value.open,
+              "onUpdate:modelValue": n[5] || (n[5] = (c) => d.value.open = c),
               label: "Aperto",
-              text: u.value.open ? "Aperto" : "Chiuso tutto il giorno"
+              text: d.value.open ? "Aperto" : "Chiuso tutto il giorno"
             }, null, 8, ["modelValue", "text"]),
-            u.value.open ? (l(), o(S, { key: 0 }, [
-              (l(!0), o(S, null, E(u.value.bands, (m, le) => (l(), o("div", {
+            d.value.open ? (t(), s(U, { key: 0 }, [
+              (t(!0), s(U, null, j(d.value.bands, (c, le) => (t(), s("div", {
                 key: le,
                 class: "pz-band-edit"
               }, [
-                e("label", Qn, [
+                e("label", Ha, [
                   n[31] || (n[31] = k("Primo arrivo", -1)),
-                  A(e("input", {
-                    "onUpdate:modelValue": (K) => m[0] = K,
+                  x(e("input", {
+                    "onUpdate:modelValue": (B) => c[0] = B,
                     class: "input mono",
                     type: "time",
                     step: "1800"
-                  }, null, 8, Xn), [
-                    [N, m[0]]
+                  }, null, 8, Qa), [
+                    [M, c[0]]
                   ])
                 ]),
-                e("label", Jn, [
+                e("label", Xa, [
                   n[32] || (n[32] = k("Ultimo arrivo", -1)),
-                  A(e("input", {
-                    "onUpdate:modelValue": (K) => m[1] = K,
+                  x(e("input", {
+                    "onUpdate:modelValue": (B) => c[1] = B,
                     class: "input mono",
                     type: "time",
                     step: "1800"
-                  }, null, 8, Zn), [
-                    [N, m[1]]
+                  }, null, 8, Ja), [
+                    [M, c[1]]
                   ])
                 ]),
                 e("button", {
                   type: "button",
                   class: "pz-icon-btn",
                   "aria-label": "Togli questa fascia",
-                  disabled: u.value.bands.length === 1,
-                  onClick: (K) => u.value.bands.splice(le, 1)
+                  disabled: d.value.bands.length === 1,
+                  onClick: (B) => d.value.bands.splice(le, 1)
                 }, [
-                  B(V(W), { name: "trash" })
-                ], 8, ea)
+                  O(h(Y), { name: "trash" })
+                ], 8, Za)
               ]))), 128)),
               e("button", {
                 type: "button",
                 class: "btn btn-white btn-small pz-dashed",
-                onClick: n[6] || (n[6] = (m) => u.value.bands.push(["19:00", "22:00"]))
+                onClick: n[6] || (n[6] = (c) => d.value.bands.push(["19:00", "22:00"]))
               }, [
-                B(V(W), { name: "plus" }),
+                O(h(Y), { name: "plus" }),
                 n[33] || (n[33] = k("Aggiungi fascia", -1))
               ]),
-              e("p", ta, c(ze.value), 1)
-            ], 64)) : w("", !0),
+              e("p", en, b(ke.value), 1)
+            ], 64)) : _("", !0),
             n[34] || (n[34] = e("p", { class: "muted pz-small pz-m0" }, "Le modifiche valgono per le nuove prenotazioni.", -1))
           ]),
           _: 1
-        }, 8, ["title"])) : w("", !0),
-        ((H = u.value) == null ? void 0 : H.kind) === "rule" ? (l(), G(ee, {
+        }, 8, ["title"])) : _("", !0),
+        ((W = d.value) == null ? void 0 : W.kind) === "rule" ? (t(), F(ee, {
           key: 4,
-          title: u.value.rule.label,
+          title: d.value.rule.label,
           width: "440px",
-          onClose: n[14] || (n[14] = (m) => u.value = null)
+          onClose: n[14] || (n[14] = (c) => d.value = null)
         }, {
-          foot: P(() => [
+          foot: E(() => [
             e("button", {
               type: "button",
               class: "btn btn-white",
-              onClick: n[13] || (n[13] = (m) => u.value = null)
+              onClick: n[13] || (n[13] = (c) => d.value = null)
             }, "Annulla"),
             e("button", {
               type: "button",
               class: "btn btn-primary",
-              disabled: b.value,
-              onClick: h
-            }, "Salva", 8, va)
+              disabled: y.value,
+              onClick: C
+            }, "Salva", 8, vn)
           ]),
-          default: P(() => [
-            u.value.rule.key === "people" ? (l(), o("div", na, [
-              e("label", aa, [
+          default: E(() => [
+            d.value.rule.key === "people" ? (t(), s("div", ln, [
+              e("label", an, [
                 n[35] || (n[35] = k("Minimo", -1)),
-                A(e("input", {
-                  "onUpdate:modelValue": n[9] || (n[9] = (m) => u.value.min = m),
+                x(e("input", {
+                  "onUpdate:modelValue": n[9] || (n[9] = (c) => d.value.min = c),
                   class: "input",
                   type: "number",
                   min: "1"
                 }, null, 512), [
-                  [N, u.value.min]
+                  [M, d.value.min]
                 ])
               ]),
-              e("label", oa, [
+              e("label", nn, [
                 n[36] || (n[36] = k("Massimo", -1)),
-                A(e("input", {
-                  "onUpdate:modelValue": n[10] || (n[10] = (m) => u.value.max = m),
+                x(e("input", {
+                  "onUpdate:modelValue": n[10] || (n[10] = (c) => d.value.max = c),
                   class: "input",
                   type: "number",
                   min: "1"
                 }, null, 512), [
-                  [N, u.value.max]
+                  [M, d.value.max]
                 ])
               ])
-            ])) : u.value.rule.choices ? (l(), o("label", sa, [
-              k(c(u.value.rule.label) + " ", 1),
-              A(e("select", {
-                "onUpdate:modelValue": n[11] || (n[11] = (m) => u.value.num = m),
+            ])) : d.value.rule.choices ? (t(), s("label", on, [
+              k(b(d.value.rule.label) + " ", 1),
+              x(e("select", {
+                "onUpdate:modelValue": n[11] || (n[11] = (c) => d.value.num = c),
                 class: "input"
               }, [
-                (l(!0), o(S, null, E(u.value.rule.choices, (m) => (l(), o("option", {
-                  key: m,
-                  value: m
-                }, c(m) + " minuti", 9, ia))), 128))
+                (t(!0), s(U, null, j(d.value.rule.choices, (c) => (t(), s("option", {
+                  key: c,
+                  value: c
+                }, b(c) + " minuti", 9, sn))), 128))
               ], 512), [
-                [ge, u.value.num]
+                [ze, d.value.num]
               ])
-            ])) : (l(), o("label", ua, [
-              k(c(u.value.rule.label) + " ", 1),
-              e("span", ra, [
-                A(e("input", {
-                  "onUpdate:modelValue": n[12] || (n[12] = (m) => u.value.num = m),
+            ])) : (t(), s("label", un, [
+              k(b(d.value.rule.label) + " ", 1),
+              e("span", rn, [
+                x(e("input", {
+                  "onUpdate:modelValue": n[12] || (n[12] = (c) => d.value.num = c),
                   class: "input pz-num",
                   type: "number",
                   min: "0"
                 }, null, 512), [
-                  [N, u.value.num]
+                  [M, d.value.num]
                 ]),
-                e("span", da, c(u.value.rule.unit), 1)
+                e("span", dn, b(d.value.rule.unit), 1)
               ])
             ])),
-            e("p", pa, c(u.value.rule.hint), 1)
+            e("p", pn, b(d.value.rule.hint), 1)
           ]),
           _: 1
-        }, 8, ["title"])) : w("", !0),
-        ((te = u.value) == null ? void 0 : te.kind) === "closure" ? (l(), G(ee, {
+        }, 8, ["title"])) : _("", !0),
+        ((te = d.value) == null ? void 0 : te.kind) === "closure" ? (t(), F(ee, {
           key: 5,
-          title: u.value.id === null ? "Nuova chiusura" : "Modifica chiusura",
-          onClose: n[20] || (n[20] = (m) => u.value = null)
+          title: d.value.id === null ? "Nuova chiusura" : "Modifica chiusura",
+          onClose: n[20] || (n[20] = (c) => d.value = null)
         }, {
-          foot: P(() => [
-            u.value.id !== null ? (l(), o("button", {
+          foot: E(() => [
+            d.value.id !== null ? (t(), s("button", {
               key: 0,
               type: "button",
               class: "btn pz-ghost pz-danger",
-              onClick: ne
-            }, "Elimina chiusura")) : w("", !0),
+              onClick: ae
+            }, "Elimina chiusura")) : _("", !0),
             n[44] || (n[44] = e("span", { class: "pz-spacer" }, null, -1)),
             e("button", {
               type: "button",
               class: "btn btn-white",
-              onClick: n[19] || (n[19] = (m) => u.value = null)
+              onClick: n[19] || (n[19] = (c) => d.value = null)
             }, "Annulla"),
             e("button", {
               type: "button",
               class: "btn btn-primary",
-              disabled: b.value || !u.value.from,
-              onClick: q
-            }, "Salva chiusura", 8, ga)
+              disabled: y.value || !d.value.from,
+              onClick: N
+            }, "Salva chiusura", 8, gn)
           ]),
-          default: P(() => [
-            e("div", ma, [
-              e("label", ca, [
+          default: E(() => [
+            e("div", mn, [
+              e("label", cn, [
                 n[37] || (n[37] = k("Dal", -1)),
-                A(e("input", {
-                  "onUpdate:modelValue": n[15] || (n[15] = (m) => u.value.from = m),
+                x(e("input", {
+                  "onUpdate:modelValue": n[15] || (n[15] = (c) => d.value.from = c),
                   class: "input",
                   type: "date"
                 }, null, 512), [
-                  [N, u.value.from]
+                  [M, d.value.from]
                 ])
               ]),
-              e("label", ba, [
+              e("label", bn, [
                 n[38] || (n[38] = k("Al ", -1)),
                 n[39] || (n[39] = e("span", { class: "muted" }, "Vuoto per un giorno solo", -1)),
-                A(e("input", {
-                  "onUpdate:modelValue": n[16] || (n[16] = (m) => u.value.to = m),
+                x(e("input", {
+                  "onUpdate:modelValue": n[16] || (n[16] = (c) => d.value.to = c),
                   class: "input",
                   type: "date"
                 }, null, 512), [
-                  [N, u.value.to]
+                  [M, d.value.to]
                 ])
               ])
             ]),
-            e("label", ya, [
+            e("label", yn, [
               n[40] || (n[40] = k("Motivo ", -1)),
               n[41] || (n[41] = e("span", { class: "muted" }, "Lo vedi solo tu", -1)),
-              A(e("input", {
-                "onUpdate:modelValue": n[17] || (n[17] = (m) => u.value.note = m),
+              x(e("input", {
+                "onUpdate:modelValue": n[17] || (n[17] = (c) => d.value.note = c),
                 class: "input",
                 placeholder: "Per esempio: ferie di Natale"
               }, null, 512), [
-                [N, u.value.note]
+                [M, d.value.note]
               ])
             ]),
-            e("label", fa, [
+            e("label", fn, [
               n[42] || (n[42] = k("Messaggio sul sito ", -1)),
               n[43] || (n[43] = e("span", { class: "muted" }, "Facoltativo. Compare nel calendario del modulo.", -1)),
-              A(e("input", {
-                "onUpdate:modelValue": n[18] || (n[18] = (m) => u.value.message = m),
+              x(e("input", {
+                "onUpdate:modelValue": n[18] || (n[18] = (c) => d.value.message = c),
                 class: "input"
               }, null, 512), [
-                [N, u.value.message]
+                [M, d.value.message]
               ])
             ])
           ]),
           _: 1
-        }, 8, ["title"])) : w("", !0),
-        ((oe = u.value) == null ? void 0 : oe.kind) === "closeDay" ? (l(), G(ee, {
+        }, 8, ["title"])) : _("", !0),
+        ((oe = d.value) == null ? void 0 : oe.kind) === "closeDay" ? (t(), F(ee, {
           key: 6,
-          title: `Chiudere ${V(de)(i.value)}?`,
+          title: `Chiudere ${h(pe)(u.value)}?`,
           alert: "",
           width: "480px",
-          onClose: n[26] || (n[26] = (m) => u.value = null)
+          onClose: n[26] || (n[26] = (c) => d.value = null)
         }, {
-          foot: P(() => [
+          foot: E(() => [
             e("button", {
               type: "button",
               class: "btn btn-white",
-              onClick: n[25] || (n[25] = (m) => u.value = null)
+              onClick: n[25] || (n[25] = (c) => d.value = null)
             }, "Lascia aperto"),
             e("button", {
               type: "button",
               class: "btn btn-danger",
-              disabled: b.value,
-              onClick: z
-            }, "Chiudi il giorno", 8, Ca)
+              disabled: y.value,
+              onClick: r
+            }, "Chiudi il giorno", 8, hn)
           ]),
-          default: P(() => [
-            e("p", za, [
+          default: E(() => [
+            e("p", zn, [
               n[45] || (n[45] = k(" Il sito non accetta più prenotazioni per questo giorno. ", -1)),
-              t.value.booked ? (l(), o(S, { key: 0 }, [
-                k("Ci sono già " + c(V(J)(t.value.booked, "persona prenotata", "persone prenotate")) + ".", 1)
-              ], 64)) : w("", !0)
+              l.value.booked ? (t(), s(U, { key: 0 }, [
+                k("Ci sono già " + b(h(J)(l.value.booked, "persona prenotata", "persone prenotate")) + ".", 1)
+              ], 64)) : _("", !0)
             ]),
-            t.value.booked ? (l(), o("fieldset", ka, [
+            l.value.booked ? (t(), s("fieldset", kn, [
               n[48] || (n[48] = e("legend", { class: "pz-strong" }, "E le prenotazioni di quel giorno?", -1)),
-              e("label", $a, [
-                A(e("input", {
-                  "onUpdate:modelValue": n[21] || (n[21] = (m) => u.value.cancel = m),
+              e("label", $n, [
+                x(e("input", {
+                  "onUpdate:modelValue": n[21] || (n[21] = (c) => d.value.cancel = c),
                   type: "radio",
                   value: !0,
                   name: "pz-cd"
                 }, null, 512), [
-                  [me, u.value.cancel]
+                  [ce, d.value.cancel]
                 ]),
                 n[46] || (n[46] = k("Annullale e scrivi ai clienti", -1))
               ]),
-              e("label", _a, [
-                A(e("input", {
-                  "onUpdate:modelValue": n[22] || (n[22] = (m) => u.value.cancel = m),
+              e("label", _n, [
+                x(e("input", {
+                  "onUpdate:modelValue": n[22] || (n[22] = (c) => d.value.cancel = c),
                   type: "radio",
                   value: !1,
                   name: "pz-cd"
                 }, null, 512), [
-                  [me, u.value.cancel]
+                  [ce, d.value.cancel]
                 ]),
                 n[47] || (n[47] = k("Lasciale, li avviso io", -1))
               ])
-            ])) : w("", !0),
-            t.value.booked && u.value.cancel ? (l(), o("label", wa, [
+            ])) : _("", !0),
+            l.value.booked && d.value.cancel ? (t(), s("label", wn, [
               n[49] || (n[49] = k("Motivo nell'email ", -1)),
               n[50] || (n[50] = e("span", { class: "muted" }, "Facoltativo", -1)),
-              A(e("input", {
-                "onUpdate:modelValue": n[23] || (n[23] = (m) => u.value.reason = m),
+              x(e("input", {
+                "onUpdate:modelValue": n[23] || (n[23] = (c) => d.value.reason = c),
                 class: "input"
               }, null, 512), [
-                [N, u.value.reason]
+                [M, d.value.reason]
               ])
-            ])) : w("", !0),
-            e("label", ha, [
+            ])) : _("", !0),
+            e("label", Cn, [
               n[51] || (n[51] = k("Messaggio sul sito ", -1)),
               n[52] || (n[52] = e("span", { class: "muted" }, "Facoltativo", -1)),
-              A(e("input", {
-                "onUpdate:modelValue": n[24] || (n[24] = (m) => u.value.message = m),
+              x(e("input", {
+                "onUpdate:modelValue": n[24] || (n[24] = (c) => d.value.message = c),
                 class: "input",
                 placeholder: "Per esempio: chiusi per un evento privato"
               }, null, 512), [
-                [N, u.value.message]
+                [M, d.value.message]
               ])
             ])
           ]),
           _: 1
-        }, 8, ["title"])) : w("", !0),
-        ((Q = u.value) == null ? void 0 : Q.kind) === "cancel" ? (l(), G(pn, {
+        }, 8, ["title"])) : _("", !0),
+        ((X = d.value) == null ? void 0 : X.kind) === "cancel" ? (t(), F(da, {
           key: 7,
-          list: u.value.list,
-          reason: u.value.reason,
-          onClose: n[27] || (n[27] = (m) => u.value = null),
-          onDone: _e
-        }, null, 8, ["list", "reason"])) : w("", !0)
+          list: d.value.list,
+          reason: d.value.reason,
+          onClose: n[27] || (n[27] = (c) => d.value = null),
+          onDone: we
+        }, null, 8, ["list", "reason"])) : _("", !0)
       ]);
     };
   }
-}, Ua = { class: "pz-body" }, Sa = {
+}, Un = { class: "pz-body" }, xn = {
   key: 0,
   class: "pz-email"
-}, Aa = {
+}, Sn = {
   class: "pz-tpl-list",
   "aria-label": "Modelli"
-}, xa = ["aria-current", "onClick"], La = { class: "pz-strong" }, Ma = { class: "muted pz-small" }, Na = { class: "pz-card pz-tpl-edit" }, qa = { class: "pz-row-btns" }, Da = { class: "pz-h3 pz-grow" }, Ia = {
+}, An = ["aria-current", "onClick"], Ln = { class: "pz-strong" }, Mn = { class: "muted pz-small" }, Nn = { class: "pz-card pz-tpl-edit" }, qn = { class: "pz-row-btns" }, Dn = { class: "pz-h3 pz-grow" }, In = {
   key: 0,
   class: "seg",
   role: "group",
   "aria-label": "Lingua"
-}, ja = ["aria-pressed", "onClick"], Ta = {
+}, jn = ["aria-pressed", "onClick"], Tn = {
   key: 1,
   class: "muted pz-small"
-}, Ea = { class: "field-label" }, Ra = { class: "pz-body-field" }, Pa = { class: "pz-row-btns" }, Oa = ["aria-expanded"], Fa = {
+}, En = { class: "field-label" }, Rn = { class: "pz-body-field" }, Pn = { class: "pz-row-btns" }, On = ["aria-expanded"], Fn = {
   key: 0,
   class: "pz-menu",
   role: "menu"
-}, Ba = ["onClick"], Ga = { class: "pz-ph" }, Ka = { class: "muted pz-small" }, Ya = { class: "pz-tpl-foot" }, Wa = ["disabled"], Ha = {
+}, Bn = ["onClick"], Gn = { class: "pz-ph" }, Kn = { class: "muted pz-small" }, Yn = { class: "pz-tpl-foot" }, Wn = ["disabled"], Hn = {
   key: 1,
   class: "muted"
-}, Qa = { class: "pz-mail" }, Xa = { class: "pz-mail-head" }, Ja = ["innerHTML"], Za = { class: "field-label" }, eo = { class: "muted pz-m0" }, to = ["disabled"], lo = {
+}, Qn = { class: "pz-mail" }, Xn = { class: "pz-mail-head" }, Jn = ["innerHTML"], Zn = { class: "field-label" }, eo = { class: "muted pz-m0" }, to = ["disabled"], lo = {
   __name: "Emails",
-  setup(x) {
-    const $ = ae(), g = [
+  setup(A) {
+    const $ = ne(), z = [
       { key: "confirm", name: "Conferma", to: "Al cliente" },
       { key: "received", name: "Richiesta ricevuta", to: "Al cliente, solo su approvazione" },
       { key: "rejected", name: "Rifiutata", to: "Al cliente" },
       { key: "cancelled", name: "Annullata", to: "Al cliente" },
       { key: "admin", name: "Nuova prenotazione", to: "A te" }
-    ], _ = { it: "Italiano", en: "English" }, i = L(null), t = L("confirm"), b = L("it"), v = L({ subject: "", body: "" }), u = L(0), d = L(!1), a = L("body"), s = L(null), U = L(null), I = L(null), j = L(""), M = L(!1), r = T(() => g.find((O) => O.key === t.value)), f = T(() => t.value === "admin" ? ["it"] : ["it", "en"]), C = T(() => {
-      var O, h, Y;
-      return (Y = (h = (O = i.value) == null ? void 0 : O.templates) == null ? void 0 : h[t.value]) == null ? void 0 : Y[b.value];
-    }), D = T(() => C.value && (v.value.subject !== C.value.subject || v.value.body !== C.value.body)), z = T(() => {
-      var h;
-      const O = ((h = i.value) == null ? void 0 : h.placeholders) || {};
-      return Object.keys(O).filter((Y) => Y !== "motivo" || t.value === "rejected" || t.value === "cancelled").map((Y) => ({ key: Y, example: Y === "link_gestione" ? "link per annullare" : O[Y] }));
+    ], w = { it: "Italiano", en: "English" }, u = S(null), l = S("confirm"), y = S("it"), m = S({ subject: "", body: "" }), d = S(0), p = S(!1), o = S("body"), i = S(null), V = S(null), q = S(null), L = S(""), H = S(!1), G = I(() => z.find((R) => R.key === l.value)), D = I(() => l.value === "admin" ? ["it"] : ["it", "en"]), g = I(() => {
+      var R, C, K;
+      return (K = (C = (R = u.value) == null ? void 0 : R.templates) == null ? void 0 : C[l.value]) == null ? void 0 : K[y.value];
+    }), a = I(() => g.value && (m.value.subject !== g.value.subject || m.value.body !== g.value.body)), r = I(() => {
+      var C;
+      const R = ((C = u.value) == null ? void 0 : C.placeholders) || {};
+      return Object.keys(R).filter((K) => K !== "motivo" || l.value === "rejected" || l.value === "cancelled").map((K) => ({ key: K, example: K === "link_gestione" ? "link per annullare" : R[K] }));
     });
-    function y() {
-      C.value && (v.value = { subject: C.value.subject, body: C.value.body }, u.value++);
+    function f() {
+      g.value && (m.value = { subject: g.value.subject, body: g.value.body }, d.value++);
     }
     ve(async () => {
       try {
-        i.value = await R.get("emails-get"), j.value = i.value.notify_email || "", y();
-      } catch (O) {
-        $.toast(O.message);
+        u.value = await T.get("emails-get"), L.value = u.value.notify_email || "", f();
+      } catch (R) {
+        $.toast(R.message);
       }
     });
-    async function X(O) {
-      D.value && !await $.confirm({ title: "Lasciare le modifiche?", text: "Le modifiche a questo modello non sono salvate.", confirmLabel: "Lascia le modifiche" }) || (t.value = O, f.value.includes(b.value) || (b.value = "it"), d.value = !1, y());
+    async function Q(R) {
+      a.value && !await $.confirm({ title: "Lasciare le modifiche?", text: "Le modifiche a questo modello non sono salvate.", confirmLabel: "Lascia le modifiche" }) || (l.value = R, D.value.includes(y.value) || (y.value = "it"), p.value = !1, f());
     }
-    async function se(O) {
-      O !== b.value && (D.value && !await $.confirm({ title: "Lasciare le modifiche?", text: "Le modifiche in questa lingua non sono salvate.", confirmLabel: "Lascia le modifiche" }) || (b.value = O, y()));
+    async function se(R) {
+      R !== y.value && (a.value && !await $.confirm({ title: "Lasciare le modifiche?", text: "Le modifiche in questa lingua non sono salvate.", confirmLabel: "Lascia le modifiche" }) || (y.value = R, f()));
     }
-    pe(t, () => d.value = !1);
-    function ie(O) {
-      var q;
-      const h = `{{${O}}}`;
-      if (d.value = !1, a.value === "subject" && s.value) {
-        const ne = s.value, ue = ne.selectionStart ?? v.value.subject.length, _e = ne.selectionEnd ?? ue;
-        v.value.subject = v.value.subject.slice(0, ue) + h + v.value.subject.slice(_e), requestAnimationFrame(() => {
-          ne.focus(), ne.setSelectionRange(ue + h.length, ue + h.length);
+    de(l, () => p.value = !1);
+    function ie(R) {
+      var N;
+      const C = `{{${R}}}`;
+      if (p.value = !1, o.value === "subject" && i.value) {
+        const ae = i.value, ue = ae.selectionStart ?? m.value.subject.length, we = ae.selectionEnd ?? ue;
+        m.value.subject = m.value.subject.slice(0, ue) + C + m.value.subject.slice(we), requestAnimationFrame(() => {
+          ae.focus(), ae.setSelectionRange(ue + C.length, ue + C.length);
         });
         return;
       }
-      const Y = (q = window.tinymce) == null ? void 0 : q.get("pz-email-body");
-      Y ? (Y.focus(), Y.insertContent(h)) : v.value.body += h;
+      const K = (N = window.tinymce) == null ? void 0 : N.get("pz-email-body");
+      K ? (K.focus(), K.insertContent(C)) : m.value.body += C;
     }
-    async function ze() {
-      M.value = !0;
+    async function ke() {
+      H.value = !0;
       try {
-        i.value = await R.post("emails-save", { type: t.value, lang: b.value, ...v.value }), y(), $.toast(`Modello «${r.value.name}» salvato.`);
-      } catch (O) {
-        $.toast(O.message);
+        u.value = await T.post("emails-save", { type: l.value, lang: y.value, ...m.value }), f(), $.toast(`Modello «${G.value.name}» salvato.`);
+      } catch (R) {
+        $.toast(R.message);
       } finally {
-        M.value = !1;
+        H.value = !1;
       }
     }
     async function fe() {
-      if (await $.confirm({ title: "Ripristinare il testo predefinito?", text: `Il modello «${r.value.name}» in ${_[b.value].toLowerCase()} torna quello di partenza.`, confirmLabel: "Ripristina" }))
+      if (await $.confirm({ title: "Ripristinare il testo predefinito?", text: `Il modello «${G.value.name}» in ${w[y.value].toLowerCase()} torna quello di partenza.`, confirmLabel: "Ripristina" }))
         try {
-          i.value = await R.post("emails-reset", { type: t.value, lang: b.value }), y(), $.toast("Testo predefinito ripristinato.");
-        } catch (h) {
-          $.toast(h.message);
+          u.value = await T.post("emails-reset", { type: l.value, lang: y.value }), f(), $.toast("Testo predefinito ripristinato.");
+        } catch (C) {
+          $.toast(C.message);
         }
     }
-    async function ke() {
-      d.value = !1;
-      try {
-        I.value = await R.post("emails-preview", { type: t.value, lang: b.value, ...v.value }), U.value = "preview";
-      } catch (O) {
-        $.toast(O.message);
-      }
-    }
     async function $e() {
-      M.value = !0;
+      p.value = !1;
       try {
-        await R.post("emails-test", { type: t.value, lang: b.value, to: j.value, ...v.value }), U.value = null, $.toast(`Email di prova inviata a ${j.value}.`);
-      } catch (O) {
-        $.toast(O.message);
-      } finally {
-        M.value = !1;
+        q.value = await T.post("emails-preview", { type: l.value, lang: y.value, ...m.value }), V.value = "preview";
+      } catch (R) {
+        $.toast(R.message);
       }
     }
-    return (O, h) => {
-      var Y;
-      return l(), o("div", Ua, [
-        i.value ? (l(), o("div", Sa, [
-          e("nav", Aa, [
-            (l(), o(S, null, E(g, (q) => e("button", {
-              key: q.key,
+    async function _e() {
+      H.value = !0;
+      try {
+        await T.post("emails-test", { type: l.value, lang: y.value, to: L.value, ...m.value }), V.value = null, $.toast(`Email di prova inviata a ${L.value}.`);
+      } catch (R) {
+        $.toast(R.message);
+      } finally {
+        H.value = !1;
+      }
+    }
+    return (R, C) => {
+      var K;
+      return t(), s("div", Un, [
+        u.value ? (t(), s("div", xn, [
+          e("nav", Sn, [
+            (t(), s(U, null, j(z, (N) => e("button", {
+              key: N.key,
               type: "button",
               class: "pz-tpl",
-              "aria-current": q.key === t.value ? "true" : void 0,
-              onClick: (ne) => X(q.key)
+              "aria-current": N.key === l.value ? "true" : void 0,
+              onClick: (ae) => Q(N.key)
             }, [
-              e("span", La, c(q.name), 1),
-              e("span", Ma, c(q.to), 1)
-            ], 8, xa)), 64))
+              e("span", Ln, b(N.name), 1),
+              e("span", Mn, b(N.to), 1)
+            ], 8, An)), 64))
           ]),
-          e("section", Na, [
-            e("div", qa, [
-              e("h2", Da, c(r.value.name), 1),
-              f.value.length > 1 ? (l(), o("div", Ia, [
-                (l(!0), o(S, null, E(f.value, (q) => (l(), o("button", {
-                  key: q,
+          e("section", Nn, [
+            e("div", qn, [
+              e("h2", Dn, b(G.value.name), 1),
+              D.value.length > 1 ? (t(), s("div", In, [
+                (t(!0), s(U, null, j(D.value, (N) => (t(), s("button", {
+                  key: N,
                   type: "button",
-                  "aria-pressed": q === b.value ? "true" : "false",
-                  onClick: (ne) => se(q)
-                }, c(_[q]), 9, ja))), 128))
-              ])) : (l(), o("span", Ta, "Solo italiano"))
+                  "aria-pressed": N === y.value ? "true" : "false",
+                  onClick: (ae) => se(N)
+                }, b(w[N]), 9, jn))), 128))
+              ])) : (t(), s("span", Tn, "Solo italiano"))
             ]),
-            e("label", Ea, [
-              h[12] || (h[12] = k("Oggetto", -1)),
-              A(e("input", {
+            e("label", En, [
+              C[12] || (C[12] = k("Oggetto", -1)),
+              x(e("input", {
                 ref_key: "subjectEl",
-                ref: s,
-                "onUpdate:modelValue": h[0] || (h[0] = (q) => v.value.subject = q),
+                ref: i,
+                "onUpdate:modelValue": C[0] || (C[0] = (N) => m.value.subject = N),
                 class: "input",
-                onFocus: h[1] || (h[1] = (q) => a.value = "subject")
+                onFocus: C[1] || (C[1] = (N) => o.value = "subject")
               }, null, 544), [
-                [N, v.value.subject]
+                [M, m.value.subject]
               ])
             ]),
-            e("div", Ra, [
-              e("div", Pa, [
-                h[13] || (h[13] = e("span", { class: "pz-strong pz-small pz-grow" }, "Testo", -1)),
+            e("div", Rn, [
+              e("div", Pn, [
+                C[13] || (C[13] = e("span", { class: "pz-strong pz-small pz-grow" }, "Testo", -1)),
                 e("button", {
                   type: "button",
                   class: "btn pz-ghost btn-small",
-                  "aria-expanded": d.value ? "true" : "false",
-                  onClick: h[2] || (h[2] = (q) => d.value = !d.value)
-                }, "Inserisci un segnaposto", 8, Oa)
+                  "aria-expanded": p.value ? "true" : "false",
+                  onClick: C[2] || (C[2] = (N) => p.value = !p.value)
+                }, "Inserisci un segnaposto", 8, On)
               ]),
-              d.value ? (l(), o("div", Fa, [
-                (l(!0), o(S, null, E(z.value, (q) => (l(), o("button", {
-                  key: q.key,
+              p.value ? (t(), s("div", Fn, [
+                (t(!0), s(U, null, j(r.value, (N) => (t(), s("button", {
+                  key: N.key,
                   type: "button",
                   role: "menuitem",
                   class: "pz-menu-item",
-                  onClick: (ne) => ie(q.key)
+                  onClick: (ae) => ie(N.key)
                 }, [
-                  e("span", Ga, c(q.key), 1),
-                  e("span", Ka, c(q.example), 1)
-                ], 8, Ba))), 128))
-              ])) : w("", !0),
+                  e("span", Gn, b(N.key), 1),
+                  e("span", Kn, b(N.example), 1)
+                ], 8, Bn))), 128))
+              ])) : _("", !0),
               e("div", {
-                onFocusin: h[4] || (h[4] = (q) => a.value = "body")
+                onFocusin: C[4] || (C[4] = (N) => o.value = "body")
               }, [
-                (l(), G(V(Ne), {
+                (t(), F(h(Ne), {
                   id: "pz-email-body",
-                  key: u.value,
-                  modelValue: v.value.body,
-                  "onUpdate:modelValue": h[3] || (h[3] = (q) => v.value.body = q),
+                  key: d.value,
+                  modelValue: m.value.body,
+                  "onUpdate:modelValue": C[3] || (C[3] = (N) => m.value.body = N),
                   label: "Testo dell'email"
                 }, null, 8, ["modelValue"]))
               ], 32),
-              h[14] || (h[14] = e("p", { class: "muted pz-small pz-m0" }, [
+              C[14] || (C[14] = e("p", { class: "muted pz-small pz-m0" }, [
                 k("I segnaposto fra doppie graffe, come "),
                 e("span", { class: "pz-ph" }, "nome"),
                 k(", diventano i dati della prenotazione. Con "),
@@ -2083,212 +2083,232 @@ const Ke = ["role", "aria-labelledby"], Ye = { class: "pz-dialog-in" }, We = { c
                 k(" una frase compare solo se c'è il motivo.")
               ], -1))
             ]),
-            e("div", Ya, [
+            e("div", Yn, [
               e("button", {
                 type: "button",
                 class: "btn pz-ghost",
-                onClick: ke
+                onClick: $e
               }, "Anteprima"),
               e("button", {
                 type: "button",
                 class: "btn pz-ghost",
-                onClick: h[5] || (h[5] = (q) => U.value = "test")
+                onClick: C[5] || (C[5] = (N) => V.value = "test")
               }, "Invia una prova"),
-              h[15] || (h[15] = e("span", { class: "pz-spacer" }, null, -1)),
-              (Y = C.value) != null && Y.custom ? (l(), o("button", {
+              C[15] || (C[15] = e("span", { class: "pz-spacer" }, null, -1)),
+              (K = g.value) != null && K.custom ? (t(), s("button", {
                 key: 0,
                 type: "button",
                 class: "btn pz-ghost pz-muted-btn",
                 onClick: fe
-              }, "Ripristina il testo predefinito")) : w("", !0),
+              }, "Ripristina il testo predefinito")) : _("", !0),
               e("button", {
                 type: "button",
                 class: "btn btn-primary",
-                disabled: M.value || !D.value,
-                onClick: ze
-              }, "Salva il modello", 8, Wa)
+                disabled: H.value || !a.value,
+                onClick: ke
+              }, "Salva il modello", 8, Wn)
             ])
           ])
-        ])) : (l(), o("p", Ha, "Carico…")),
-        U.value === "preview" && I.value ? (l(), G(ee, {
+        ])) : (t(), s("p", Hn, "Carico…")),
+        V.value === "preview" && q.value ? (t(), F(ee, {
           key: 2,
-          title: `Anteprima · ${r.value.name}`,
+          title: `Anteprima · ${G.value.name}`,
           width: "640px",
-          onClose: h[8] || (h[8] = (q) => U.value = null)
+          onClose: C[8] || (C[8] = (N) => V.value = null)
         }, {
-          foot: P(() => [
+          foot: E(() => [
             e("button", {
               type: "button",
               class: "btn btn-white",
-              onClick: h[6] || (h[6] = (q) => U.value = "test")
+              onClick: C[6] || (C[6] = (N) => V.value = "test")
             }, "Invia una prova"),
             e("button", {
               type: "button",
               class: "btn btn-primary",
-              onClick: h[7] || (h[7] = (q) => U.value = null)
+              onClick: C[7] || (C[7] = (N) => V.value = null)
             }, "Chiudi")
           ]),
-          default: P(() => [
-            h[18] || (h[18] = e("p", { class: "muted pz-m0" }, "Con una prenotazione di esempio. Così la vede il cliente.", -1)),
-            e("div", Qa, [
-              e("div", Xa, [
+          default: E(() => [
+            C[18] || (C[18] = e("p", { class: "muted pz-m0" }, "Con una prenotazione di esempio. Così la vede il cliente.", -1)),
+            e("div", Qn, [
+              e("div", Xn, [
                 e("span", null, [
-                  h[16] || (h[16] = e("strong", null, "Da:", -1)),
-                  k(" " + c(I.value.from), 1)
+                  C[16] || (C[16] = e("strong", null, "Da:", -1)),
+                  k(" " + b(q.value.from), 1)
                 ]),
                 e("span", null, [
-                  h[17] || (h[17] = e("strong", null, "Oggetto:", -1)),
-                  k(" " + c(I.value.subject), 1)
+                  C[17] || (C[17] = e("strong", null, "Oggetto:", -1)),
+                  k(" " + b(q.value.subject), 1)
                 ])
               ]),
               e("div", {
                 class: "pz-mail-body",
-                innerHTML: I.value.html
-              }, null, 8, Ja)
+                innerHTML: q.value.html
+              }, null, 8, Jn)
             ])
           ]),
           _: 1
-        }, 8, ["title"])) : w("", !0),
-        U.value === "test" ? (l(), G(ee, {
+        }, 8, ["title"])) : _("", !0),
+        V.value === "test" ? (t(), F(ee, {
           key: 3,
           title: "Invia una prova",
           width: "440px",
-          onClose: h[11] || (h[11] = (q) => U.value = null)
+          onClose: C[11] || (C[11] = (N) => V.value = null)
         }, {
-          foot: P(() => [
+          foot: E(() => [
             e("button", {
               type: "button",
               class: "btn btn-white",
-              onClick: h[10] || (h[10] = (q) => U.value = null)
+              onClick: C[10] || (C[10] = (N) => V.value = null)
             }, "Annulla"),
             e("button", {
               type: "button",
               class: "btn btn-primary",
-              disabled: M.value || !j.value,
-              onClick: $e
+              disabled: H.value || !L.value,
+              onClick: _e
             }, "Invia la prova", 8, to)
           ]),
-          default: P(() => [
-            e("label", Za, [
-              h[19] || (h[19] = k("Invia a", -1)),
-              A(e("input", {
-                "onUpdate:modelValue": h[9] || (h[9] = (q) => j.value = q),
+          default: E(() => [
+            e("label", Zn, [
+              C[19] || (C[19] = k("Invia a", -1)),
+              x(e("input", {
+                "onUpdate:modelValue": C[9] || (C[9] = (N) => L.value = N),
                 class: "input",
                 type: "email"
               }, null, 512), [
-                [N, j.value]
+                [M, L.value]
               ])
             ]),
-            e("p", eo, " Ricevi l'email «" + c(r.value.name) + "» in " + c(_[b.value].toLowerCase()) + ", con una prenotazione di esempio e il testo che vedi ora, anche se non l'hai salvato. Se non arriva entro qualche minuto, controlla lo spam: alcuni hosting non consegnano bene la posta. ", 1)
+            e("p", eo, " Ricevi l'email «" + b(G.value.name) + "» in " + b(w[y.value].toLowerCase()) + ", con una prenotazione di esempio e il testo che vedi ora, anche se non l'hai salvato. Se non arriva entro qualche minuto, controlla lo spam: alcuni hosting non consegnano bene la posta. ", 1)
           ]),
           _: 1
-        })) : w("", !0)
+        })) : _("", !0)
       ]);
     };
   }
-}, no = { class: "pz-body pz-narrow" }, ao = {
+}, ao = { class: "pz-body pz-narrow" }, no = {
   key: 0,
   class: "pz-alert pz-alert-warn"
 }, oo = { class: "pz-grow" }, so = { class: "pz-card" }, io = {
   class: "pz-modes",
   role: "radiogroup",
   "aria-label": "Conferma delle prenotazioni"
-}, uo = ["aria-checked"], ro = ["aria-checked"], po = { class: "pz-card pz-rows" }, vo = { class: "pz-grow" }, mo = { class: "pz-value" }, co = ["aria-label", "onClick"], bo = { class: "pz-section-head" }, yo = { class: "pz-card pz-rows" }, fo = { class: "pz-card pz-rows" }, go = { class: "pz-setrow" }, zo = { class: "pz-value" }, ko = {
+}, uo = ["aria-checked"], ro = ["aria-checked"], po = { class: "pz-check" }, vo = ["disabled"], mo = { class: "pz-row-btns" }, co = ["disabled"], bo = {
+  key: 0,
+  class: "muted pz-small pz-m0"
+}, yo = {
+  key: 1,
+  class: "muted pz-small pz-m0"
+}, fo = { class: "pz-card pz-rows" }, go = { class: "pz-grow" }, zo = { class: "pz-value" }, ko = ["aria-label", "onClick"], $o = { class: "pz-section-head" }, _o = { class: "pz-card pz-rows" }, wo = { class: "pz-card pz-rows" }, Co = { class: "pz-setrow" }, ho = { class: "pz-value" }, Vo = {
   key: 1,
   class: "muted"
-}, $o = { class: "field-label" }, _o = { class: "field-label" }, wo = { class: "field-label" }, ho = ["placeholder"], Co = { class: "field-label" }, Vo = { class: "field-label" }, Uo = {
+}, Uo = { class: "field-label" }, xo = { class: "field-label" }, So = { class: "field-label" }, Ao = ["placeholder"], Lo = { class: "field-label" }, Mo = { class: "field-label" }, No = { class: "field-label" }, qo = {
   key: 0,
-  class: "field-label"
-}, So = {
+  class: "muted pz-small pz-m0"
+}, Do = {
   class: "seg pz-self-start",
   role: "group",
   "aria-label": "Lingua"
-}, Ao = ["aria-pressed", "onClick"], xo = { class: "field-label" }, Lo = { class: "field-label" }, Mo = { class: "muted pz-small pz-m0" }, No = { class: "field-label" }, qo = ["value"], Do = {
+}, Io = ["aria-pressed", "onClick"], jo = { class: "field-label" }, To = { class: "field-label" }, Eo = { class: "muted pz-small pz-m0" }, Ro = { class: "field-label" }, Po = ["value"], Oo = {
   class: "seg pz-self-start",
   role: "group",
   "aria-label": "Lingua"
-}, Io = ["aria-pressed", "onClick"], jo = { class: "field-label" }, To = { class: "field-label" }, Eo = ["disabled"], Ro = {
+}, Fo = ["aria-pressed", "onClick"], Bo = { class: "field-label" }, Go = { class: "field-label" }, Ko = ["disabled"], Yo = {
   __name: "Settings",
-  setup(x) {
-    const $ = ae(), g = Fe(), _ = L(null), i = L(null), t = L(!1), b = { it: "Italiano", en: "English" };
+  setup(A) {
+    const $ = ne(), z = Fe(), w = S(null), u = S(null), l = S(!1), y = { it: "Italiano", en: "English" };
     ve(async () => {
       try {
-        _.value = await R.get("settings-get");
-      } catch (M) {
-        $.toast(M.message);
+        w.value = await T.get("settings-get");
+      } catch (g) {
+        $.toast(g.message);
       }
     });
-    const v = T(() => {
-      var M;
-      return ((M = _.value) == null ? void 0 : M.settings) || {};
-    }), u = T(() => {
-      var M;
-      return Object.keys(((M = g.schema) == null ? void 0 : M.pages) || {}).filter((r) => r !== "404");
-    }), d = T(() => {
-      var M, r;
+    const m = I(() => {
+      var g;
+      return ((g = w.value) == null ? void 0 : g.settings) || {};
+    }), d = I(() => {
+      var g;
+      return Object.keys(((g = z.schema) == null ? void 0 : g.pages) || {}).filter((a) => a !== "404");
+    }), p = I(() => {
+      var g, a;
       return [
-        { key: "name", label: "Nome dell’attività", value: v.value.business_name || "Da compilare" },
-        { key: "phone", label: "Telefono", value: v.value.business_phone || "Da compilare" },
-        { key: "sender", label: "Email inviate da", value: v.value.sender_email ? `${v.value.sender_name || v.value.business_name} · ${v.value.sender_email}` : "Indirizzo del sito" },
-        { key: "notify", label: "Avvisami delle nuove prenotazioni", value: v.value.notify ? v.value.notify_email : "Spento" },
-        { key: "notes", label: "Campo note nel modulo", value: v.value.notes_field ? "Attivo" : "Spento" },
-        { key: "terms", label: "Condizioni da accettare", value: `Versione ${((r = (M = _.value) == null ? void 0 : M.terms) == null ? void 0 : r.version) || 1}` },
-        { key: "page", label: "Pagina per annullare", value: v.value.manage_page ? `/${v.value.manage_page}` : "Da scegliere" }
+        { key: "name", label: "Nome dell’attività", value: m.value.business_name || "Da compilare" },
+        { key: "phone", label: "Telefono", value: m.value.business_phone || "Da compilare" },
+        { key: "sender", label: "Email inviate da", value: m.value.sender_email ? `${m.value.sender_name || m.value.business_name} · ${m.value.sender_email}` : "Indirizzo del sito" },
+        { key: "notify", label: "Avvisami delle nuove prenotazioni", value: m.value.notify ? m.value.notify_email + (m.value.notify_decide ? " · approvano dall’email" : "") : "Spento" },
+        { key: "notes", label: "Campo note nel modulo", value: m.value.notes_field ? "Attivo" : "Spento" },
+        { key: "terms", label: "Condizioni da accettare", value: `Versione ${((a = (g = w.value) == null ? void 0 : g.terms) == null ? void 0 : a.version) || 1}` },
+        { key: "page", label: "Pagina per annullare", value: m.value.manage_page ? `/${m.value.manage_page}` : "Da scegliere" }
       ];
-    }), a = { name: "Nome dell’attività", phone: "Telefono dell’attività", sender: "Mittente delle email", notify: "Avvisi per te", notes: "Campo note", terms: "Condizioni da accettare", page: "Pagina per annullare", reasons: "Motivi di rifiuto", keep: "Conservazione dei dati" };
-    function s(M) {
-      const r = _.value;
-      i.value = {
-        key: M,
-        settings: { ...r.settings },
+    }), o = { name: "Nome dell’attività", phone: "Telefono dell’attività", sender: "Mittente delle email", notify: "Avvisi per te", notes: "Campo note", terms: "Condizioni da accettare", page: "Pagina per annullare", reasons: "Motivi di rifiuto", keep: "Conservazione dei dati" };
+    function i(g) {
+      const a = w.value;
+      u.value = {
+        key: g,
+        settings: { ...a.settings, notify_email: a.settings.notify_email.replaceAll(", ", `
+`) },
         lang: "it",
-        terms: { it: { ...r.terms.it }, en: { ...r.terms.en } },
-        reasons: { it: (r.reasons.it || []).join(`
-`), en: (r.reasons.en || []).join(`
+        terms: { it: { ...a.terms.it }, en: { ...a.terms.en } },
+        reasons: { it: (a.reasons.it || []).join(`
+`), en: (a.reasons.en || []).join(`
 `) },
         termsKey: 0
       };
     }
-    async function U(M, r = "Impostazione salvata.") {
-      t.value = !0;
+    async function V(g, a = "Impostazione salvata.") {
+      l.value = !0;
       try {
-        _.value = await R.post("settings-save", M), i.value = null, $.toast(r);
-      } catch (f) {
-        $.toast(f.message);
+        w.value = await T.post("settings-save", g), u.value = null, $.toast(a);
+      } catch (r) {
+        $.toast(r.message);
       } finally {
-        t.value = !1;
+        l.value = !1;
       }
     }
-    function I() {
-      const M = i.value;
-      return M.key === "terms" ? U({ terms: M.terms }, "Condizioni salvate. Le prenotazioni già fatte restano legate alla versione accettata.") : M.key === "reasons" ? U({ reasons: M.reasons }, "Motivi salvati.") : U({ settings: M.settings });
+    function q() {
+      const g = u.value;
+      return g.key === "terms" ? V({ terms: g.terms }, "Condizioni salvate. Le prenotazioni già fatte restano legate alla versione accettata.") : g.key === "reasons" ? V({ reasons: g.reasons }, "Motivi salvati.") : V({ settings: g.settings });
     }
-    function j(M) {
-      M !== v.value.mode && U({ settings: { mode: M } }, M === "auto" ? "Da ora le prenotazioni sono confermate subito." : "Da ora le nuove prenotazioni aspettano la tua approvazione.");
+    const L = S({ on: !1, people: "" });
+    de(
+      () => m.value.auto_max_people,
+      (g) => L.value = { on: g > 0, people: g || "" }
+    );
+    function H() {
+      !L.value.on && m.value.auto_max_people && V({ settings: { auto_max_people: 0 } }, "Da ora tutte le prenotazioni sono confermate subito.");
     }
-    return (M, r) => (l(), o("div", no, [
-      _.value ? (l(), o(S, { key: 0 }, [
-        !v.value.manage_page || !v.value.business_name ? (l(), o("div", ao, [
-          B(V(W), { name: "warning" }),
+    function G() {
+      const g = Number(L.value.people);
+      if (!Number.isInteger(g) || g < 1) return $.toast("Scrivi un numero di persone, da 1 in su.");
+      V({ settings: { auto_max_people: g } }, `Da ora le prenotazioni per più di ${g} ${g === 1 ? "persona" : "persone"} aspettano la tua approvazione.`);
+    }
+    function D(g) {
+      g !== m.value.mode && V({ settings: { mode: g } }, g === "auto" ? m.value.auto_max_people ? `Da ora le prenotazioni fino a ${m.value.auto_max_people} persone sono confermate subito.` : "Da ora le prenotazioni sono confermate subito." : "Da ora le nuove prenotazioni aspettano la tua approvazione.");
+    }
+    return (g, a) => (t(), s("div", ao, [
+      w.value ? (t(), s(U, { key: 0 }, [
+        !m.value.manage_page || !m.value.business_name ? (t(), s("div", no, [
+          O(h(Y), { name: "warning" }),
           e("span", oo, [
-            v.value.manage_page ? w("", !0) : (l(), o(S, { key: 0 }, [
+            m.value.manage_page ? _("", !0) : (t(), s(U, { key: 0 }, [
               k("Scegli la pagina per annullare: senza, le email non hanno il link per disdire. ")
             ], 64)),
-            v.value.business_name ? w("", !0) : (l(), o(S, { key: 1 }, [
+            m.value.business_name ? _("", !0) : (t(), s(U, { key: 1 }, [
               k("Scrivi il nome dell'attività: compare nelle email.")
             ], 64))
           ])
-        ])) : w("", !0),
-        r[24] || (r[24] = e("h2", { class: "pz-section" }, "Come arrivano le prenotazioni", -1)),
+        ])) : _("", !0),
+        a[31] || (a[31] = e("h2", { class: "pz-section" }, "Come arrivano le prenotazioni", -1)),
         e("section", so, [
           e("div", io, [
             e("button", {
               type: "button",
               role: "radio",
               class: "pz-mode",
-              "aria-checked": v.value.mode !== "manual" ? "true" : "false",
-              onClick: r[0] || (r[0] = (f) => j("auto"))
-            }, [...r[19] || (r[19] = [
+              "aria-checked": m.value.mode !== "manual" ? "true" : "false",
+              onClick: a[0] || (a[0] = (r) => D("auto"))
+            }, [...a[22] || (a[22] = [
               e("span", { class: "pz-strong" }, "Confermate subito", -1),
               e("span", { class: "muted pz-small" }, "Il cliente riceve la conferma appena prenota.", -1)
             ])], 8, uo),
@@ -2296,271 +2316,322 @@ const Ke = ["role", "aria-labelledby"], Ye = { class: "pz-dialog-in" }, We = { c
               type: "button",
               role: "radio",
               class: "pz-mode",
-              "aria-checked": v.value.mode === "manual" ? "true" : "false",
-              onClick: r[1] || (r[1] = (f) => j("manual"))
-            }, [...r[20] || (r[20] = [
+              "aria-checked": m.value.mode === "manual" ? "true" : "false",
+              onClick: a[1] || (a[1] = (r) => D("manual"))
+            }, [...a[23] || (a[23] = [
               e("span", { class: "pz-strong" }, "Le approvi tu", -1),
               e("span", { class: "muted pz-small" }, "Il cliente riceve «richiesta ricevuta», poi la tua risposta.", -1)
             ])], 8, ro)
-          ])
+          ]),
+          m.value.mode !== "manual" ? (t(), s("form", {
+            key: 0,
+            class: "pz-limit",
+            onSubmit: me(G, ["prevent"])
+          }, [
+            e("label", po, [
+              x(e("input", {
+                "onUpdate:modelValue": a[2] || (a[2] = (r) => L.value.on = r),
+                type: "checkbox",
+                disabled: l.value,
+                onChange: H
+              }, null, 40, vo), [
+                [xe, L.value.on]
+              ]),
+              a[24] || (a[24] = k()),
+              a[25] || (a[25] = e("span", null, "Chiedi la mia approvazione per i gruppi numerosi", -1))
+            ]),
+            L.value.on ? (t(), s(U, { key: 0 }, [
+              e("div", mo, [
+                a[26] || (a[26] = e("label", { for: "pz-limit" }, "Conferma subito fino a", -1)),
+                x(e("input", {
+                  id: "pz-limit",
+                  "onUpdate:modelValue": a[3] || (a[3] = (r) => L.value.people = r),
+                  class: "input pz-limit-n",
+                  type: "number",
+                  min: "1",
+                  max: "500",
+                  step: "1",
+                  required: ""
+                }, null, 512), [
+                  [M, L.value.people]
+                ]),
+                a[27] || (a[27] = e("span", null, "persone", -1)),
+                e("button", {
+                  type: "submit",
+                  class: "btn btn-primary btn-small",
+                  disabled: l.value || Number(L.value.people) === m.value.auto_max_people
+                }, "Salva", 8, co)
+              ]),
+              Number(L.value.people) >= w.value.max_people ? (t(), s("p", bo, "Dal sito si prenota al massimo per " + b(w.value.max_people) + " persone: con questo limite nessuna richiesta aspetta l'approvazione. Il massimo si cambia in Disponibilità.", 1)) : (t(), s("p", yo, "Sopra questo numero il cliente riceve «richiesta ricevuta» e decidi tu."))
+            ], 64)) : _("", !0)
+          ], 32)) : _("", !0)
         ]),
-        r[25] || (r[25] = e("h2", { class: "pz-section" }, "Attività e modulo", -1)),
-        e("section", po, [
-          (l(!0), o(S, null, E(d.value, (f) => (l(), o("div", {
-            key: f.key,
+        a[32] || (a[32] = e("h2", { class: "pz-section" }, "Attività e modulo", -1)),
+        e("section", fo, [
+          (t(!0), s(U, null, j(p.value, (r) => (t(), s("div", {
+            key: r.key,
             class: "pz-setrow"
           }, [
-            e("span", vo, c(f.label), 1),
-            e("span", mo, c(f.value), 1),
+            e("span", go, b(r.label), 1),
+            e("span", zo, b(r.value), 1),
             e("button", {
               type: "button",
               class: "btn pz-ghost",
-              "aria-label": `Modifica ${f.label}`,
-              onClick: (C) => s(f.key)
-            }, "Modifica", 8, co)
+              "aria-label": `Modifica ${r.label}`,
+              onClick: (f) => i(r.key)
+            }, "Modifica", 8, ko)
           ]))), 128))
         ]),
-        e("div", bo, [
-          r[21] || (r[21] = e("div", { class: "pz-grow" }, [
+        e("div", $o, [
+          a[28] || (a[28] = e("div", { class: "pz-grow" }, [
             e("h2", { class: "pz-section" }, "Motivi di rifiuto"),
             e("p", { class: "muted pz-small pz-m0" }, "Li scegli quando rifiuti una richiesta. Finiscono nell'email al cliente.")
           ], -1)),
           e("button", {
             type: "button",
             class: "btn btn-white",
-            onClick: r[2] || (r[2] = (f) => s("reasons"))
+            onClick: a[4] || (a[4] = (r) => i("reasons"))
           }, "Modifica i motivi")
         ]),
-        e("section", yo, [
-          (l(!0), o(S, null, E(_.value.reasons.it, (f) => (l(), o("div", {
-            key: f,
+        e("section", _o, [
+          (t(!0), s(U, null, j(w.value.reasons.it, (r) => (t(), s("div", {
+            key: r,
             class: "pz-setrow"
-          }, c(f), 1))), 128)),
-          r[22] || (r[22] = e("div", { class: "pz-setrow muted" }, [
+          }, b(r), 1))), 128)),
+          a[29] || (a[29] = e("div", { class: "pz-setrow muted" }, [
             k("Nessun motivo · Altro motivo… "),
             e("span", { class: "pz-small" }, "sempre disponibili")
           ], -1))
         ]),
-        r[26] || (r[26] = e("h2", { class: "pz-section" }, "Dati dei clienti", -1)),
-        e("section", fo, [
-          e("div", go, [
-            r[23] || (r[23] = e("span", { class: "pz-grow" }, [
+        a[33] || (a[33] = e("h2", { class: "pz-section" }, "Dati dei clienti", -1)),
+        e("section", wo, [
+          e("div", Co, [
+            a[30] || (a[30] = e("span", { class: "pz-grow" }, [
               k("Anonimizza le prenotazioni dopo"),
               e("span", { class: "muted pz-small pz-block" }, "Nome, telefono, email e note vengono tolti; restano data e persone.")
             ], -1)),
-            e("span", zo, c(v.value.retention_months) + " mesi", 1),
+            e("span", ho, b(m.value.retention_months) + " mesi", 1),
             e("button", {
               type: "button",
               class: "btn pz-ghost",
               "aria-label": "Modifica conservazione",
-              onClick: r[3] || (r[3] = (f) => s("keep"))
+              onClick: a[5] || (a[5] = (r) => i("keep"))
             }, "Modifica")
           ])
         ])
-      ], 64)) : (l(), o("p", ko, "Carico…")),
-      i.value ? (l(), G(ee, {
+      ], 64)) : (t(), s("p", Vo, "Carico…")),
+      u.value ? (t(), F(ee, {
         key: 2,
-        title: a[i.value.key],
-        width: i.value.key === "terms" ? "640px" : "480px",
-        onClose: r[18] || (r[18] = (f) => i.value = null)
+        title: o[u.value.key],
+        width: u.value.key === "terms" ? "640px" : "480px",
+        onClose: a[21] || (a[21] = (r) => u.value = null)
       }, {
-        foot: P(() => [
+        foot: E(() => [
           e("button", {
             type: "button",
             class: "btn btn-white",
-            onClick: r[17] || (r[17] = (f) => i.value = null)
+            onClick: a[20] || (a[20] = (r) => u.value = null)
           }, "Annulla"),
           e("button", {
             type: "button",
             class: "btn btn-primary",
-            disabled: t.value,
-            onClick: I
-          }, "Salva", 8, Eo)
+            disabled: l.value,
+            onClick: q
+          }, "Salva", 8, Ko)
         ]),
-        default: P(() => [
-          i.value.key === "name" ? (l(), o(S, { key: 0 }, [
-            e("label", $o, [
-              r[27] || (r[27] = k("Nome dell'attività", -1)),
-              A(e("input", {
-                "onUpdate:modelValue": r[4] || (r[4] = (f) => i.value.settings.business_name = f),
+        default: E(() => [
+          u.value.key === "name" ? (t(), s(U, { key: 0 }, [
+            e("label", Uo, [
+              a[34] || (a[34] = k("Nome dell'attività", -1)),
+              x(e("input", {
+                "onUpdate:modelValue": a[6] || (a[6] = (r) => u.value.settings.business_name = r),
                 class: "input"
               }, null, 512), [
-                [N, i.value.settings.business_name]
+                [M, u.value.settings.business_name]
               ])
             ]),
-            r[28] || (r[28] = e("p", { class: "muted pz-small pz-m0" }, "Compare nelle email e nella pagina per annullare.", -1))
-          ], 64)) : i.value.key === "phone" ? (l(), o(S, { key: 1 }, [
-            e("label", _o, [
-              r[29] || (r[29] = k("Telefono", -1)),
-              A(e("input", {
-                "onUpdate:modelValue": r[5] || (r[5] = (f) => i.value.settings.business_phone = f),
+            a[35] || (a[35] = e("p", { class: "muted pz-small pz-m0" }, "Compare nelle email e nella pagina per annullare.", -1))
+          ], 64)) : u.value.key === "phone" ? (t(), s(U, { key: 1 }, [
+            e("label", xo, [
+              a[36] || (a[36] = k("Telefono", -1)),
+              x(e("input", {
+                "onUpdate:modelValue": a[7] || (a[7] = (r) => u.value.settings.business_phone = r),
                 class: "input",
                 type: "tel"
               }, null, 512), [
-                [N, i.value.settings.business_phone]
+                [M, u.value.settings.business_phone]
               ])
             ]),
-            r[30] || (r[30] = e("p", { class: "muted pz-small pz-m0" }, "Lo mostriamo a chi non può più prenotare o annullare online.", -1))
-          ], 64)) : i.value.key === "sender" ? (l(), o(S, { key: 2 }, [
-            e("label", wo, [
-              r[31] || (r[31] = k("Nome del mittente", -1)),
-              A(e("input", {
-                "onUpdate:modelValue": r[6] || (r[6] = (f) => i.value.settings.sender_name = f),
+            a[37] || (a[37] = e("p", { class: "muted pz-small pz-m0" }, "Lo mostriamo a chi non può più prenotare o annullare online.", -1))
+          ], 64)) : u.value.key === "sender" ? (t(), s(U, { key: 2 }, [
+            e("label", So, [
+              a[38] || (a[38] = k("Nome del mittente", -1)),
+              x(e("input", {
+                "onUpdate:modelValue": a[8] || (a[8] = (r) => u.value.settings.sender_name = r),
                 class: "input",
-                placeholder: i.value.settings.business_name
-              }, null, 8, ho), [
-                [N, i.value.settings.sender_name]
+                placeholder: u.value.settings.business_name
+              }, null, 8, Ao), [
+                [M, u.value.settings.sender_name]
               ])
             ]),
-            e("label", Co, [
-              r[32] || (r[32] = k("Indirizzo del mittente", -1)),
-              A(e("input", {
-                "onUpdate:modelValue": r[7] || (r[7] = (f) => i.value.settings.sender_email = f),
-                class: "input",
-                type: "email"
-              }, null, 512), [
-                [N, i.value.settings.sender_email]
-              ])
-            ]),
-            r[34] || (r[34] = e("p", { class: "muted pz-small pz-m0" }, "Usa un indirizzo del dominio del sito: le email finiscono meno spesso nello spam. Vuoto: noreply@ del sito.", -1)),
-            e("label", Vo, [
-              r[33] || (r[33] = k("Le risposte dei clienti arrivano a", -1)),
-              A(e("input", {
-                "onUpdate:modelValue": r[8] || (r[8] = (f) => i.value.settings.reply_to = f),
+            e("label", Lo, [
+              a[39] || (a[39] = k("Indirizzo del mittente", -1)),
+              x(e("input", {
+                "onUpdate:modelValue": a[9] || (a[9] = (r) => u.value.settings.sender_email = r),
                 class: "input",
                 type: "email"
               }, null, 512), [
-                [N, i.value.settings.reply_to]
+                [M, u.value.settings.sender_email]
+              ])
+            ]),
+            a[41] || (a[41] = e("p", { class: "muted pz-small pz-m0" }, "Usa un indirizzo del dominio del sito: le email finiscono meno spesso nello spam. Vuoto: noreply@ del sito.", -1)),
+            e("label", Mo, [
+              a[40] || (a[40] = k("Le risposte dei clienti arrivano a", -1)),
+              x(e("input", {
+                "onUpdate:modelValue": a[10] || (a[10] = (r) => u.value.settings.reply_to = r),
+                class: "input",
+                type: "email"
+              }, null, 512), [
+                [M, u.value.settings.reply_to]
               ])
             ])
-          ], 64)) : i.value.key === "notify" ? (l(), o(S, { key: 3 }, [
-            B(V(he), {
-              modelValue: i.value.settings.notify,
-              "onUpdate:modelValue": r[9] || (r[9] = (f) => i.value.settings.notify = f),
+          ], 64)) : u.value.key === "notify" ? (t(), s(U, { key: 3 }, [
+            O(h(ge), {
+              modelValue: u.value.settings.notify,
+              "onUpdate:modelValue": a[11] || (a[11] = (r) => u.value.settings.notify = r),
               label: "Avvisi",
               text: "Avvisami a ogni nuova prenotazione e annullamento"
             }, null, 8, ["modelValue"]),
-            i.value.settings.notify ? (l(), o("label", Uo, [
-              r[35] || (r[35] = k("Indirizzo", -1)),
-              A(e("input", {
-                "onUpdate:modelValue": r[10] || (r[10] = (f) => i.value.settings.notify_email = f),
-                class: "input",
-                type: "email"
-              }, null, 512), [
-                [N, i.value.settings.notify_email]
-              ])
-            ])) : w("", !0)
-          ], 64)) : i.value.key === "notes" ? (l(), o(S, { key: 4 }, [
-            B(V(he), {
-              modelValue: i.value.settings.notes_field,
-              "onUpdate:modelValue": r[11] || (r[11] = (f) => i.value.settings.notes_field = f),
+            u.value.settings.notify ? (t(), s(U, { key: 0 }, [
+              e("label", No, [
+                a[42] || (a[42] = k("Un indirizzo per riga", -1)),
+                x(e("textarea", {
+                  "onUpdate:modelValue": a[12] || (a[12] = (r) => u.value.settings.notify_email = r),
+                  class: "input",
+                  rows: "3"
+                }, null, 512), [
+                  [M, u.value.settings.notify_email]
+                ])
+              ]),
+              O(h(ge), {
+                modelValue: u.value.settings.notify_decide,
+                "onUpdate:modelValue": a[13] || (a[13] = (r) => u.value.settings.notify_decide = r),
+                label: "Approvazione dall'email",
+                text: "Possono accettare o rifiutare dall'email, senza accesso all'editor"
+              }, null, 8, ["modelValue"]),
+              u.value.settings.notify_decide ? (t(), s("p", qo, "Ogni link vale per una sola richiesta e scade dopo 7 giorni. Chi legge l'email può decidere: metti solo indirizzi di persone fidate. Se togli un indirizzo, i suoi link smettono di funzionare.")) : _("", !0)
+            ], 64)) : _("", !0)
+          ], 64)) : u.value.key === "notes" ? (t(), s(U, { key: 4 }, [
+            O(h(ge), {
+              modelValue: u.value.settings.notes_field,
+              "onUpdate:modelValue": a[14] || (a[14] = (r) => u.value.settings.notes_field = r),
               label: "Campo note",
               text: "Mostra il campo note nel modulo"
             }, null, 8, ["modelValue"]),
-            r[36] || (r[36] = e("p", { class: "muted pz-small pz-m0" }, "Il cliente può scrivere allergie, seggiolone, occasioni. Lo vedi nell'elenco sotto il nome.", -1))
-          ], 64)) : i.value.key === "terms" ? (l(), o(S, { key: 5 }, [
-            e("div", So, [
-              (l(), o(S, null, E(b, (f, C) => e("button", {
-                key: C,
+            a[43] || (a[43] = e("p", { class: "muted pz-small pz-m0" }, "Il cliente può scrivere allergie, seggiolone, occasioni. Lo vedi nell'elenco sotto il nome.", -1))
+          ], 64)) : u.value.key === "terms" ? (t(), s(U, { key: 5 }, [
+            e("div", Do, [
+              (t(), s(U, null, j(y, (r, f) => e("button", {
+                key: f,
                 type: "button",
-                "aria-pressed": i.value.lang === C ? "true" : "false",
-                onClick: (D) => (i.value.lang = C, i.value.termsKey++)
-              }, c(f), 9, Ao)), 64))
+                "aria-pressed": u.value.lang === f ? "true" : "false",
+                onClick: (Q) => (u.value.lang = f, u.value.termsKey++)
+              }, b(r), 9, Io)), 64))
             ]),
-            e("label", xo, [
-              r[37] || (r[37] = k("Testo della casella", -1)),
-              A(e("input", {
-                "onUpdate:modelValue": r[12] || (r[12] = (f) => i.value.terms[i.value.lang].label = f),
+            e("label", jo, [
+              a[44] || (a[44] = k("Testo della casella", -1)),
+              x(e("input", {
+                "onUpdate:modelValue": a[15] || (a[15] = (r) => u.value.terms[u.value.lang].label = r),
                 class: "input"
               }, null, 512), [
-                [N, i.value.terms[i.value.lang].label]
+                [M, u.value.terms[u.value.lang].label]
               ])
             ]),
-            e("div", Lo, [
-              r[38] || (r[38] = e("span", null, "Condizioni", -1)),
-              (l(), G(V(Ne), {
-                id: `pz-terms-${i.value.lang}`,
-                key: i.value.termsKey,
-                modelValue: i.value.terms[i.value.lang].text,
-                "onUpdate:modelValue": r[13] || (r[13] = (f) => i.value.terms[i.value.lang].text = f),
+            e("div", To, [
+              a[45] || (a[45] = e("span", null, "Condizioni", -1)),
+              (t(), F(h(Ne), {
+                id: `pz-terms-${u.value.lang}`,
+                key: u.value.termsKey,
+                modelValue: u.value.terms[u.value.lang].text,
+                "onUpdate:modelValue": a[16] || (a[16] = (r) => u.value.terms[u.value.lang].text = r),
                 label: "Condizioni"
               }, null, 8, ["id", "modelValue"]))
             ]),
-            e("p", Mo, "Il cliente le apre dal modulo prima di accettare. Se le cambi, le prenotazioni già fatte restano legate alla versione accettata (oggi la " + c(_.value.terms.version) + ").", 1)
-          ], 64)) : i.value.key === "page" ? (l(), o(S, { key: 6 }, [
-            e("label", No, [
-              r[40] || (r[40] = k("Pagina del sito ", -1)),
-              A(e("select", {
-                "onUpdate:modelValue": r[14] || (r[14] = (f) => i.value.settings.manage_page = f),
+            e("p", Eo, "Il cliente le apre dal modulo prima di accettare. Se le cambi, le prenotazioni già fatte restano legate alla versione accettata (oggi la " + b(w.value.terms.version) + ").", 1)
+          ], 64)) : u.value.key === "page" ? (t(), s(U, { key: 6 }, [
+            e("label", Ro, [
+              a[47] || (a[47] = k("Pagina del sito ", -1)),
+              x(e("select", {
+                "onUpdate:modelValue": a[17] || (a[17] = (r) => u.value.settings.manage_page = r),
                 class: "input"
               }, [
-                r[39] || (r[39] = e("option", { value: "" }, "Nessuna", -1)),
-                (l(!0), o(S, null, E(u.value, (f) => (l(), o("option", {
-                  key: f,
-                  value: f
-                }, "/" + c(f), 9, qo))), 128))
+                a[46] || (a[46] = e("option", { value: "" }, "Nessuna", -1)),
+                (t(!0), s(U, null, j(d.value, (r) => (t(), s("option", {
+                  key: r,
+                  value: r
+                }, "/" + b(r), 9, Po))), 128))
               ], 512), [
-                [ge, i.value.settings.manage_page]
+                [ze, u.value.settings.manage_page]
               ])
             ]),
-            r[41] || (r[41] = e("p", { class: "muted pz-small pz-m0" }, [
+            a[48] || (a[48] = e("p", { class: "muted pz-small pz-m0" }, [
               k("Il link nelle email porta qui. La pagina deve contenere il blocco «Gestione prenotazione»: "),
               e("code", null, '<div k-plugin="prenotazioni:gestione"></div>'),
               k(".")
             ], -1))
-          ], 64)) : i.value.key === "reasons" ? (l(), o(S, { key: 7 }, [
-            e("div", Do, [
-              (l(), o(S, null, E(b, (f, C) => e("button", {
-                key: C,
+          ], 64)) : u.value.key === "reasons" ? (t(), s(U, { key: 7 }, [
+            e("div", Oo, [
+              (t(), s(U, null, j(y, (r, f) => e("button", {
+                key: f,
                 type: "button",
-                "aria-pressed": i.value.lang === C ? "true" : "false",
-                onClick: (D) => i.value.lang = C
-              }, c(f), 9, Io)), 64))
+                "aria-pressed": u.value.lang === f ? "true" : "false",
+                onClick: (Q) => u.value.lang = f
+              }, b(r), 9, Fo)), 64))
             ]),
-            e("label", jo, [
-              r[42] || (r[42] = k("Un motivo per riga", -1)),
-              A(e("textarea", {
-                "onUpdate:modelValue": r[15] || (r[15] = (f) => i.value.reasons[i.value.lang] = f),
+            e("label", Bo, [
+              a[49] || (a[49] = k("Un motivo per riga", -1)),
+              x(e("textarea", {
+                "onUpdate:modelValue": a[18] || (a[18] = (r) => u.value.reasons[u.value.lang] = r),
                 class: "input",
                 rows: "7"
               }, null, 512), [
-                [N, i.value.reasons[i.value.lang]]
+                [M, u.value.reasons[u.value.lang]]
               ])
             ]),
-            r[43] || (r[43] = e("p", { class: "muted pz-small pz-m0" }, "L'ordine è quello che vedi quando rifiuti. «Nessun motivo» e «Altro motivo…» ci sono sempre.", -1))
-          ], 64)) : i.value.key === "keep" ? (l(), o(S, { key: 8 }, [
-            e("label", To, [
-              r[45] || (r[45] = k("Anonimizza dopo ", -1)),
-              A(e("select", {
-                "onUpdate:modelValue": r[16] || (r[16] = (f) => i.value.settings.retention_months = f),
+            a[50] || (a[50] = e("p", { class: "muted pz-small pz-m0" }, "L'ordine è quello che vedi quando rifiuti. «Nessun motivo» e «Altro motivo…» ci sono sempre.", -1))
+          ], 64)) : u.value.key === "keep" ? (t(), s(U, { key: 8 }, [
+            e("label", Go, [
+              a[52] || (a[52] = k("Anonimizza dopo ", -1)),
+              x(e("select", {
+                "onUpdate:modelValue": a[19] || (a[19] = (r) => u.value.settings.retention_months = r),
                 class: "input"
-              }, [...r[44] || (r[44] = [
+              }, [...a[51] || (a[51] = [
                 e("option", { value: 6 }, "6 mesi", -1),
                 e("option", { value: 12 }, "12 mesi", -1),
                 e("option", { value: 24 }, "24 mesi", -1)
               ])], 512), [
                 [
-                  ge,
-                  i.value.settings.retention_months,
+                  ze,
+                  u.value.settings.retention_months,
                   void 0,
                   { number: !0 }
                 ]
               ])
             ]),
-            r[46] || (r[46] = e("p", { class: "muted pz-small pz-m0" }, "Le prenotazioni più vecchie perdono nome, telefono, email e note. I numeri per giorno e orario restano. Indicalo nell'informativa privacy del sito.", -1))
-          ], 64)) : w("", !0)
+            a[53] || (a[53] = e("p", { class: "muted pz-small pz-m0" }, "Le prenotazioni più vecchie perdono nome, telefono, email e note. I numeri per giorno e orario restano. Indicalo nell'informativa privacy del sito.", -1))
+          ], 64)) : _("", !0)
         ]),
         _: 1
-      }, 8, ["title", "width"])) : w("", !0)
+      }, 8, ["title", "width"])) : _("", !0)
     ]));
   }
-}, Po = { class: "pz" }, Oo = { class: "pz-head" }, Fo = {
+}, Wo = { class: "pz" }, Ho = { class: "pz-head" }, Qo = {
   class: "btn btn-white",
   href: "#/"
-}, Bo = { class: "pz-head-actions" }, Go = ["onClick"], Ko = {
+}, Xo = { class: "pz-head-actions" }, Jo = ["onClick"], Zo = {
   class: "pz-tabs",
   "aria-label": "Sezioni"
-}, Yo = ["href", "aria-current", "onClick"], Wo = {
+}, es = ["href", "aria-current", "onClick"], ts = {
   __name: "Panel",
   props: {
     plugin: { type: Object, required: !0 },
@@ -2569,51 +2640,51 @@ const Ke = ["role", "aria-labelledby"], Ye = { class: "pz-dialog-in" }, We = { c
     query: { type: Object, default: () => ({}) },
     go: { type: Function, required: !0 }
   },
-  setup(x) {
-    const $ = x, g = [
+  setup(A) {
+    const $ = A, z = [
       { key: "", label: "Prenotazioni" },
       { key: "disponibilita", label: "Disponibilità" },
       { key: "email", label: "Email" },
       { key: "impostazioni", label: "Impostazioni" }
-    ], _ = T(() => $.path.split("/")[0] || ""), i = T(() => _.value === "calendario" ? "" : g.some((v) => v.key === _.value) ? _.value : ""), t = T(() => ({ "": _.value === "calendario" ? nn : Kl, disponibilita: Va, email: lo, impostazioni: Ro })[i.value]), b = Re([]);
-    return Se("pz-actions", b), Se("pz-go", (v, u) => $.go(v, u)), (v, u) => (l(), o("div", Po, [
-      e("header", Oo, [
-        e("a", Fo, [
-          B(V(W), { name: "back" }),
-          u[0] || (u[0] = k("Torna all'editor", -1))
+    ], w = I(() => $.path.split("/")[0] || ""), u = I(() => w.value === "calendario" ? "" : z.some((m) => m.key === w.value) ? w.value : ""), l = I(() => ({ "": w.value === "calendario" ? aa : Kl, disponibilita: Vn, email: lo, impostazioni: Yo })[u.value]), y = Re([]);
+    return Se("pz-actions", y), Se("pz-go", (m, d) => $.go(m, d)), (m, d) => (t(), s("div", Wo, [
+      e("header", Ho, [
+        e("a", Qo, [
+          O(h(Y), { name: "back" }),
+          d[0] || (d[0] = k("Torna all'editor", -1))
         ]),
-        u[1] || (u[1] = e("h1", { class: "pz-title" }, "Prenotazioni", -1)),
-        e("div", Bo, [
-          (l(!0), o(S, null, E(b.value, (d) => (l(), o("button", {
-            key: d.label,
+        d[1] || (d[1] = e("h1", { class: "pz-title" }, "Prenotazioni", -1)),
+        e("div", Xo, [
+          (t(!0), s(U, null, j(y.value, (p) => (t(), s("button", {
+            key: p.label,
             type: "button",
-            class: Z(["btn", d.primary ? "btn-primary" : "pz-ghost"]),
-            onClick: (a) => d.run()
+            class: Z(["btn", p.primary ? "btn-primary" : "pz-ghost"]),
+            onClick: (o) => p.run()
           }, [
-            d.icon ? (l(), G(V(W), {
+            p.icon ? (t(), F(h(Y), {
               key: 0,
-              name: d.icon
-            }, null, 8, ["name"])) : w("", !0),
-            k(c(d.label), 1)
-          ], 10, Go))), 128))
+              name: p.icon
+            }, null, 8, ["name"])) : _("", !0),
+            k(b(p.label), 1)
+          ], 10, Jo))), 128))
         ])
       ]),
-      e("nav", Ko, [
-        (l(), o(S, null, E(g, (d) => e("a", {
-          key: d.key,
-          href: `#/app/prenotazioni${d.key ? "/" + d.key : ""}`,
-          class: Z({ "is-on": i.value === d.key }),
-          "aria-current": i.value === d.key ? "page" : void 0,
-          onClick: be((a) => $.go(d.key), ["prevent"])
-        }, c(d.label), 11, Yo)), 64))
+      e("nav", Zo, [
+        (t(), s(U, null, j(z, (p) => e("a", {
+          key: p.key,
+          href: `#/app/prenotazioni${p.key ? "/" + p.key : ""}`,
+          class: Z({ "is-on": u.value === p.key }),
+          "aria-current": u.value === p.key ? "page" : void 0,
+          onClick: me((o) => $.go(p.key), ["prevent"])
+        }, b(p.label), 11, es)), 64))
       ]),
-      (l(), G(Pe(t.value), {
-        key: i.value,
+      (t(), F(Pe(l.value), {
+        key: u.value,
         query: $.query
       }, null, 8, ["query"]))
     ]));
   }
-}, Jo = { views: { pannello: Wo } };
+}, os = { views: { pannello: ts } };
 export {
-  Jo as default
+  os as default
 };

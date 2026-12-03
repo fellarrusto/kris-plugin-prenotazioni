@@ -3,7 +3,7 @@
 Prenotazione di un orario con numero di persone sul sito, email di conferma con link per annullare, pannello a schermo intero nell'editor per prenotazioni e disponibilità.
 
 - **Sito.** Il visitatore sceglie persone, giorno e orario fra quelli liberi, scrive nome, cognome, telefono ed email, accetta le condizioni e conferma. Riceve un'email con il codice e il link per annullare (fino a N ore prima).
-- **Pannello** (`/kris-admin/#/app/prenotazioni`, voce «Prenotazioni» nella barra laterale; un link diretto senza sessione passa dal login e torna lì): elenco del giorno e calendario del mese, richieste da approvare, nuova prenotazione telefonica, esportazione CSV; orari della settimana, regole, orari disattivati in un giorno, giorni e periodi chiusi; modelli delle email con segnaposto; impostazioni.
+- **Pannello** (`/kris-admin/#/app/prenotazioni`, voce «Prenotazioni» nella barra laterale; un link diretto senza sessione passa dal login e torna lì): elenco del giorno e calendario del mese, richieste da approvare, nuova prenotazione telefonica, esportazione CSV; orari della settimana, regole, orari disattivati in un giorno, giorni e periodi chiusi; modelli delle email con segnaposto; impostazioni (conferma automatica, anche solo fino a un numero di persone, o approvazione di ogni richiesta).
 - **Dati** nei tipi `plg_prenotazioni_*` dell'archivio di Kris (consigliato l'archivio nel database). Nessun cookie, nessun dominio esterno.
 
 Contratto dei plugin: `docs/2.0/plugin.md` in [kris-cms](https://github.com/fellarrusto/kris-cms). Richiede Kris 2.2.0 (schermata a schermo intero, template dei blocchi dal tema, `Context::renderString`).
@@ -84,11 +84,22 @@ const r = await kb.book({ persone: 2, data: '2026-12-12', ora: '20:30', nome, co
 | `prenota` | POST (gettone) | 5/10m | la prenotazione |
 | `dettaglio` | GET `t` | 20/10m | riepilogo dal gettone dell'email |
 | `annulla` | POST `t` | 10/10m | annulla entro la soglia |
+| `richiesta` | POST `t` | 30/10m | riepilogo di una richiesta dal link di approvazione |
+| `decidi` | POST `t`, `decisione` (`accetta`, `rifiuta`), `motivo` | 30/10m | accetta o rifiuta la richiesta |
 
 
 ## Email
 
 Modelli per tipo (conferma, richiesta ricevuta, rifiutata, annullata, avviso all'admin) e per lingua (italiano e inglese; l'avviso all'admin solo italiano), con i segnaposto `{{nome}}`, `{{cognome}}`, `{{persone}}`, `{{data}}`, `{{ora}}`, `{{codice}}`, `{{telefono}}`, `{{email}}`, `{{note}}`, `{{link_gestione}}`, `{{annullabile_fino}}`, `{{attivita}}`, `{{telefono_attivita}}`, `{{motivo}}` e le condizioni di Kris (`{{#if motivo}}…{{/if}}`). Partono con `mail()` di PHP: su alcuni hosting non arrivano o finiscono nello spam. Il pannello ha «Invia una prova» e segna nell'elenco le email non partite, con «Riprova l'invio».
+
+### Approvare dall'email
+
+Impostazioni › **Avvisami delle nuove prenotazioni**: uno o più indirizzi e, se attivo, i link «Accetta» e «Rifiuta» nelle email delle richieste da approvare. Chi li apre non ha bisogno di un account; la pagina è quella per annullare (`prenotazioni:gestione`).
+
+- Il link vale per una sola richiesta, finché è da approvare, al massimo 7 giorni e non oltre l'orario prenotato. Aprirlo non cambia niente: si decide con un pulsante nella pagina.
+- Ogni destinatario ha il suo gettone: la cronologia dice chi ha deciso. Togliere l'indirizzo o spegnere l'opzione annulla i link già mandati.
+- Nell'archivio c'è solo l'impronta del gettone; nell'indirizzo sta dopo `#`, quindi non finisce nei log del server.
+- Al cliente arrivano solo i motivi dell'elenco, mai testo libero.
 
 ## Limiti
 

@@ -84,6 +84,9 @@
   background: var(--kb-accent); color: var(--kb-on-accent); cursor: pointer; align-self: flex-start;
 }
 .kb-button:disabled { opacity: .6; cursor: progress; }
+.kb-button-plain { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px var(--kb-line); }
+.kb-review { display: flex; flex-direction: column; gap: 12px; }
+.kb-review-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .kb-button-danger { background: var(--kb-error); }
 .kb-done { padding: var(--kb-gap); border-radius: var(--kb-radius); background: var(--kb-soft); outline: none; }
 .kb-done-title, .kb-title { margin: 0 0 8px; }

@@ -123,9 +123,16 @@ final class PublicApi
         if (!Store::isDate($data['date']) || !Store::isTime($data['time'])) $errors['ora'] = Texts::msg('slot_invalid', $lang);
         if ($errors) return self::json(422, ['errors' => $errors]);
 
-        $mode = $config['settings']['mode'] === 'manual' ? 'pending' : 'confirmed';
+        $mode = Store::initialStatus($config['settings'], $data['people']);
         $tz = $this->store->timezone($config['settings']);
-        $result = $this->store->bookings()->atomic(function (Items $items) use ($data, $lang, $mode, $config, $tz): array {
+        // I link per approvare dall'email: nell'archivio resta solo l'impronta del gettone
+        $tokens = [];
+        $review = [];
+        foreach ($mode === 'pending' ? Mailer::reviewers($config['settings']) : [] as $to) {
+            [$tokens[$to], $hash] = Store::newToken();
+            $review[] = ['hash' => $hash, 'to' => $to];
+        }
+        $result = $this->store->bookings()->atomic(function (Items $items) use ($data, $lang, $mode, $config, $tz, $review): array {
             // Sotto il lock dell'archivio: la capienza si controlla sulle prenotazioni di adesso
             $all = $this->store->allBookings();
             $calendar = Calendar::fromStore($this->store, $all);
@@ -138,6 +145,7 @@ final class PublicApi
                 'internal_notes' => '', 'lang' => $lang, 'source' => 'site', 'status' => $mode, 'code' => $this->store->newCode($all),
                 'token_hash' => '', 'terms_version' => (int) $config['terms']['version'], 'reason' => '',
                 'created_at' => (new \DateTimeImmutable('now', $tz))->format('Y-m-d H:i'), 'history' => [], 'emails' => [], 'anonymized' => false,
+                'review' => $review,
             ];
             Store::log($b, 'Prenotata dal sito, condizioni accettate (versione ' . $b['terms_version'] . ')', '', $tz);
             return ['booking' => $this->store->saveBooking($b)];
@@ -150,7 +158,7 @@ final class PublicApi
         $b = $result['booking'];
         $this->mailer->sendBooking($mode === 'pending' ? 'received' : 'confirm', $b, $config);
         $this->store->saveBooking($b);
-        $this->mailer->notifyAdmin($b, $config, $mode === 'pending' ? 'Da approvare' : '');
+        $this->mailer->notifyAdmin($b, $config, $mode === 'pending' ? 'Da approvare' : '', $tokens);
         return self::json(200, [
             'status' => $mode, 'code' => $b['code'],
             'summary' => ['date' => $b['date'], 'date_label' => Texts::date($b['date'], $lang), 'time' => $b['time'], 'people' => $b['people']],
@@ -211,6 +219,86 @@ final class PublicApi
         $this->store->saveBooking($b);
         $this->mailer->notifyAdmin($b, $config, 'Annullata dal cliente');
         return self::json(200, $this->summary($b, $lang) + ['notice' => Texts::msg('cancelled', $lang)]);
+    }
+
+    // --- approvazione dall'email ---------------------------------------------------
+
+    /**
+     * La richiesta di un link di approvazione. Il gettone vale solo per quella prenotazione, finché
+     * è da approvare, non è passata e chi l'ha ricevuto è ancora fra gli indirizzi abilitati.
+     *
+     * @return array{state: string, booking?: array, by?: string} state: open | done | expired | invalid
+     */
+    private function reviewed(array $req): array
+    {
+        $t = $req['body']['t'] ?? null;
+        if (!is_string($t) || preg_match('/^[A-Za-z0-9_-]{32}$/', $t) !== 1) return ['state' => 'invalid'];
+        $found = $this->store->byReviewHash(hash('sha256', $t));
+        $settings = $this->store->config()['settings'];
+        if (!$found || !in_array($found[1], Mailer::reviewers($settings), true)) return ['state' => 'invalid'];
+        [$b, $by] = $found;
+        $now = new \DateTimeImmutable('now', $this->store->timezone($settings));
+        $state = $b['status'] !== 'pending' ? 'done'
+            : ($b['created_at'] < $now->modify('-' . Store::REVIEW_DAYS . ' days')->format('Y-m-d H:i') || "{$b['date']} {$b['time']}" < $now->format('Y-m-d H:i') ? 'expired' : 'open');
+        return ['state' => $state, 'booking' => $b, 'by' => $by];
+    }
+
+    private function reviewReasons(array $b): array
+    {
+        $reasons = $this->store->config()['reasons'];
+        return $reasons[$b['lang']] ?? $reasons[Texts::lang($b['lang'])] ?? [];
+    }
+
+    /** Quando non c'è più niente da decidere: nessun dato del cliente, solo il perché. */
+    private static function reviewClosed(array $r): array
+    {
+        return match ($r['state']) {
+            'done' => self::json(409, ['error' => match ($r['booking']['status']) {
+                'rejected' => 'Questa richiesta è già stata rifiutata.',
+                'cancelled' => 'Questa richiesta è stata annullata.',
+                default => 'Questa richiesta è già stata accettata.',
+            }]),
+            'expired' => self::json(410, ['error' => 'Il link è scaduto: la richiesta si gestisce dal pannello.']),
+            default => self::json(404, ['error' => 'Il link non è valido. Riaprilo dall\'email.']),
+        };
+    }
+
+    /** Il riepilogo per chi decide. È una lettura: aprire il link non cambia niente. */
+    public function review(array $req): array
+    {
+        $r = $this->reviewed($req);
+        if ($r['state'] !== 'open') return self::reviewClosed($r);
+        $b = $r['booking'];
+        return self::json(200, [
+            'name' => trim($b['first_name'] . ' ' . $b['last_name']), 'people' => (int) $b['people'], 'notes' => (string) $b['notes'],
+            'when' => Texts::date($b['date'], 'it') . ', ' . $b['time'], 'reasons' => $this->reviewReasons($b),
+        ]);
+    }
+
+    public function decide(array $req): array
+    {
+        $to = ['accetta' => 'confirmed', 'rifiuta' => 'rejected'][(string) ($req['body']['decisione'] ?? '')] ?? null;
+        if ($to === null) return self::json(400, ['error' => 'Decisione non valida.']);
+        $config = $this->store->config();
+        $tz = $this->store->timezone($config['settings']);
+        $reason = (string) ($req['body']['motivo'] ?? '');
+        // Sotto il lock: se due persone decidono insieme vale la prima
+        $r = $this->store->bookings()->atomic(function () use ($req, $to, $reason, $tz): array {
+            $r = $this->reviewed($req);
+            if ($r['state'] !== 'open') return $r;
+            $b = $r['booking'];
+            $b['status'] = $to;
+            // Solo i motivi dell'elenco: da qui non si scrive testo libero al cliente
+            $b['reason'] = $to === 'rejected' && in_array($reason, $this->reviewReasons($b), true) ? $reason : '';
+            Store::log($b, ($to === 'confirmed' ? 'Accettata' : 'Rifiutata') . " dall'email" . ($b['reason'] !== '' ? ": {$b['reason']}" : ''), $r['by'], $tz);
+            return ['booking' => $this->store->saveBooking($b)] + $r;
+        });
+        if ($r['state'] !== 'open') return self::reviewClosed($r);
+        $b = $r['booking'];
+        $sent = $this->mailer->sendBooking($to === 'confirmed' ? 'confirm' : 'rejected', $b, $config, $b['reason']);
+        $this->store->saveBooking($b);
+        return self::json(200, ['message' => ($to === 'confirmed' ? 'Prenotazione accettata.' : 'Richiesta rifiutata.')
+            . ($sent ? ' Abbiamo scritto al cliente.' : ' L\'email al cliente non è partita: avvisalo tu.')]);
     }
 
     // --- blocchi -------------------------------------------------------------------

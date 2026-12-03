@@ -36,9 +36,11 @@ final class Texts
     public static function defaultSettings(): array
     {
         return [
-            'mode' => 'auto', 'business_name' => '', 'business_phone' => '',
+            // auto_max_people: con mode auto, oltre queste persone serve l'approvazione (0: nessun limite)
+            'mode' => 'auto', 'auto_max_people' => 0, 'business_name' => '', 'business_phone' => '',
             'sender_name' => '', 'sender_email' => '', 'reply_to' => '',
-            'notify' => false, 'notify_email' => '', 'notes_field' => true,
+            // notify_email: uno o più indirizzi separati da virgola. notify_decide: possono approvare dall'email
+            'notify' => false, 'notify_email' => '', 'notify_decide' => false, 'site_url' => '', 'notes_field' => true,
             'manage_page' => '', 'retention_months' => 12, 'timezone' => 'Europe/Rome',
         ];
     }

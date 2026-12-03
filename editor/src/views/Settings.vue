@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { KIcon, KSwitch, RichText, useSiteStore, useUiStore } from '@kris/editor'
 import { api } from '../api'
 import Modal from '../components/Modal.vue'
@@ -26,7 +26,7 @@ const rows = computed(() => [
   { key: 'name', label: 'Nome dell’attività', value: s.value.business_name || 'Da compilare' },
   { key: 'phone', label: 'Telefono', value: s.value.business_phone || 'Da compilare' },
   { key: 'sender', label: 'Email inviate da', value: s.value.sender_email ? `${s.value.sender_name || s.value.business_name} · ${s.value.sender_email}` : 'Indirizzo del sito' },
-  { key: 'notify', label: 'Avvisami delle nuove prenotazioni', value: s.value.notify ? s.value.notify_email : 'Spento' },
+  { key: 'notify', label: 'Avvisami delle nuove prenotazioni', value: s.value.notify ? s.value.notify_email + (s.value.notify_decide ? ' · approvano dall’email' : '') : 'Spento' },
   { key: 'notes', label: 'Campo note nel modulo', value: s.value.notes_field ? 'Attivo' : 'Spento' },
   { key: 'terms', label: 'Condizioni da accettare', value: `Versione ${data.value?.terms?.version || 1}` },
   { key: 'page', label: 'Pagina per annullare', value: s.value.manage_page ? `/${s.value.manage_page}` : 'Da scegliere' },
@@ -37,7 +37,7 @@ function edit(key) {
   const v = data.value
   modal.value = {
     key,
-    settings: { ...v.settings },
+    settings: { ...v.settings, notify_email: v.settings.notify_email.replaceAll(', ', '\n') },
     lang: 'it',
     terms: { it: { ...v.terms.it }, en: { ...v.terms.en } },
     reasons: { it: (v.reasons.it || []).join('\n'), en: (v.reasons.en || []).join('\n') },
@@ -63,9 +63,23 @@ function saveModal() {
   if (m.key === 'reasons') return save({ reasons: m.reasons }, 'Motivi salvati.')
   return save({ settings: m.settings })
 }
+// Il limite per la conferma automatica: 0 sul server vuol dire nessun limite
+const limit = ref({ on: false, people: '' })
+watch(
+  () => s.value.auto_max_people,
+  (n) => (limit.value = { on: n > 0, people: n || '' }),
+)
+function toggleLimit() {
+  if (!limit.value.on && s.value.auto_max_people) save({ settings: { auto_max_people: 0 } }, 'Da ora tutte le prenotazioni sono confermate subito.')
+}
+function saveLimit() {
+  const n = Number(limit.value.people)
+  if (!Number.isInteger(n) || n < 1) return ui.toast('Scrivi un numero di persone, da 1 in su.')
+  save({ settings: { auto_max_people: n } }, `Da ora le prenotazioni per più di ${n} ${n === 1 ? 'persona' : 'persone'} aspettano la tua approvazione.`)
+}
 function setMode(mode) {
   if (mode === s.value.mode) return
-  save({ settings: { mode } }, mode === 'auto' ? 'Da ora le prenotazioni sono confermate subito.' : 'Da ora le nuove prenotazioni aspettano la tua approvazione.')
+  save({ settings: { mode } }, mode === 'auto' ? (s.value.auto_max_people ? `Da ora le prenotazioni fino a ${s.value.auto_max_people} persone sono confermate subito.` : 'Da ora le prenotazioni sono confermate subito.') : 'Da ora le nuove prenotazioni aspettano la tua approvazione.')
 }
 </script>
 
@@ -90,6 +104,19 @@ function setMode(mode) {
             <span class="pz-strong">Le approvi tu</span><span class="muted pz-small">Il cliente riceve «richiesta ricevuta», poi la tua risposta.</span>
           </button>
         </div>
+        <form v-if="s.mode !== 'manual'" class="pz-limit" @submit.prevent="saveLimit">
+          <label class="pz-check"><input v-model="limit.on" type="checkbox" :disabled="busy" @change="toggleLimit" /> <span>Chiedi la mia approvazione per i gruppi numerosi</span></label>
+          <template v-if="limit.on">
+            <div class="pz-row-btns">
+              <label for="pz-limit">Conferma subito fino a</label>
+              <input id="pz-limit" v-model="limit.people" class="input pz-limit-n" type="number" min="1" max="500" step="1" required />
+              <span>persone</span>
+              <button type="submit" class="btn btn-primary btn-small" :disabled="busy || Number(limit.people) === s.auto_max_people">Salva</button>
+            </div>
+            <p v-if="Number(limit.people) >= data.max_people" class="muted pz-small pz-m0">Dal sito si prenota al massimo per {{ data.max_people }} persone: con questo limite nessuna richiesta aspetta l'approvazione. Il massimo si cambia in Disponibilità.</p>
+            <p v-else class="muted pz-small pz-m0">Sopra questo numero il cliente riceve «richiesta ricevuta» e decidi tu.</p>
+          </template>
+        </form>
       </section>
 
       <h2 class="pz-section">Attività e modulo</h2>
@@ -141,7 +168,11 @@ function setMode(mode) {
       </template>
       <template v-else-if="modal.key === 'notify'">
         <KSwitch v-model="modal.settings.notify" label="Avvisi" text="Avvisami a ogni nuova prenotazione e annullamento" />
-        <label v-if="modal.settings.notify" class="field-label">Indirizzo<input v-model="modal.settings.notify_email" class="input" type="email" /></label>
+        <template v-if="modal.settings.notify">
+          <label class="field-label">Un indirizzo per riga<textarea v-model="modal.settings.notify_email" class="input" rows="3"></textarea></label>
+          <KSwitch v-model="modal.settings.notify_decide" label="Approvazione dall'email" text="Possono accettare o rifiutare dall'email, senza accesso all'editor" />
+          <p v-if="modal.settings.notify_decide" class="muted pz-small pz-m0">Ogni link vale per una sola richiesta e scade dopo 7 giorni. Chi legge l'email può decidere: metti solo indirizzi di persone fidate. Se togli un indirizzo, i suoi link smettono di funzionare.</p>
+        </template>
       </template>
       <template v-else-if="modal.key === 'notes'">
         <KSwitch v-model="modal.settings.notes_field" label="Campo note" text="Mostra il campo note nel modulo" />

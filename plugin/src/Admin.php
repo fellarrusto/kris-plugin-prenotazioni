@@ -101,6 +101,7 @@ final class Admin
     public function day(array $req): array
     {
         $this->store->cleanup();
+        $this->rememberSiteUrl();
         $all = $this->store->allBookings();
         $calendar = Calendar::fromStore($this->store, $all);
         $date = Store::isDate((string) self::arg($req, 'date', '')) ? (string) self::arg($req, 'date') : $calendar->today();
@@ -114,6 +115,14 @@ final class Admin
             'pending' => ['count' => count($pending), 'first' => $pending ? $pending[0]['when'] : ''],
             'day' => ['open' => $day['open'], 'reason' => $day['reason'], 'message' => $day['message']],
         ];
+    }
+
+    /** L'indirizzo del sito per i link di approvazione: si prende solo da qui, dove c'è la sessione di un admin. */
+    private function rememberSiteUrl(): void
+    {
+        $s = $this->store->config()['settings'];
+        $url = $this->kris->siteUrl();
+        if ($s['notify_decide'] === true && $s['site_url'] !== $url) $this->store->saveConfig(['settings' => ['site_url' => $url] + $s]);
     }
 
     private function pendingList(array $all, Calendar $calendar): array
@@ -569,7 +578,8 @@ final class Admin
     public function settings(array $req): array
     {
         $config = $this->store->config();
-        return ['settings' => $config['settings'], 'terms' => $config['terms'], 'reasons' => $config['reasons'], 'languages' => $this->emailLangs()];
+        return ['settings' => $config['settings'], 'terms' => $config['terms'], 'reasons' => $config['reasons'], 'languages' => $this->emailLangs(),
+            'max_people' => (int) $config['rules']['max_people']];
     }
 
     public function settingsSave(array $req): array
@@ -582,18 +592,31 @@ final class Admin
             foreach (['business_name' => 120, 'business_phone' => 40, 'sender_name' => 120, 'manage_page' => 60] as $k => $max) {
                 if (array_key_exists($k, $in)) $s[$k] = mb_substr(trim(str_replace(["\r", "\n"], ' ', (string) $in[$k])), 0, $max);
             }
-            foreach (['sender_email', 'reply_to', 'notify_email'] as $k) {
+            foreach (['sender_email', 'reply_to'] as $k) {
                 if (!array_key_exists($k, $in)) continue;
                 $v = trim((string) $in[$k]);
                 if ($v !== '' && !Mailer::validEmail($v)) throw new PluginException("L'indirizzo {$v} non è valido.");
                 $s[$k] = $v;
             }
-            foreach (['notify', 'notes_field'] as $k) if (array_key_exists($k, $in)) $s[$k] = filter_var($in[$k], FILTER_VALIDATE_BOOLEAN);
+            if (array_key_exists('notify_email', $in)) {
+                $list = Mailer::addresses((string) $in['notify_email']);
+                foreach ($list as $v) if (!Mailer::validEmail($v)) throw new PluginException("L'indirizzo {$v} non è valido.");
+                if (count($list) > 10) throw new PluginException('Gli indirizzi per gli avvisi sono al massimo 10.');
+                $s['notify_email'] = implode(', ', $list);
+            }
+            foreach (['notify', 'notify_decide', 'notes_field'] as $k) if (array_key_exists($k, $in)) $s[$k] = filter_var($in[$k], FILTER_VALIDATE_BOOLEAN);
             if (array_key_exists('mode', $in)) $s['mode'] = $in['mode'] === 'manual' ? 'manual' : 'auto';
+            if (array_key_exists('auto_max_people', $in)) {
+                $n = filter_var($in['auto_max_people'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 500]]);
+                if ($n === false) throw new PluginException('Scrivi un numero di persone valido.');
+                $s['auto_max_people'] = $n;
+            }
             if (array_key_exists('retention_months', $in)) $s['retention_months'] = in_array((int) $in['retention_months'], [6, 12, 24], true) ? (int) $in['retention_months'] : 12;
             if (array_key_exists('timezone', $in) && in_array((string) $in['timezone'], \DateTimeZone::listIdentifiers(), true)) $s['timezone'] = (string) $in['timezone'];
             if ($s['manage_page'] !== '' && preg_match('/^[a-z0-9_-]+$/i', $s['manage_page']) !== 1) throw new PluginException('Pagina non valida.');
             if ($s['notify'] && $s['notify_email'] === '') throw new PluginException('Scrivi l\'indirizzo a cui mandare gli avvisi.');
+            if ($s['notify'] && $s['notify_decide'] && $s['manage_page'] === '') throw new PluginException('Per approvare dall\'email serve la «Pagina per annullare»: sceglila prima nelle impostazioni.');
+            $s['site_url'] = $this->kris->siteUrl();
             $patch['settings'] = $s;
         }
         if (is_array($in = self::arg($req, 'terms'))) {
