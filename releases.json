@@ -2,6 +2,18 @@
     "format": 1,
     "releases": [
         {
+            "version": "1.1.2",
+            "zip": "https://github.com/fellarrusto/kris-plugin-prenotazioni/releases/download/v1.1.2/prenotazioni-1.1.2.zip",
+            "sha256": "925e34b491de8a0f03f06c7b5bfb79a432995850e988b3b7d308d5eb59cda4bf",
+            "size": 74145,
+            "requires": {
+                "kris": "2.2.0",
+                "php": "8.3"
+            },
+            "changelog_it": "Posti per turno, per esempio pranzo e cena. Chi gestisce le prenotazioni può annullarle anche dall'email. I link nelle email funzionano senza una pagina dedicata e il cliente conferma prima di annullare. Nella scheda di ogni prenotazione vedi chi l'ha annullata, quando, e le email inviate.",
+            "date": "2026-12-03"
+        },
+        {
             "version": "1.1.1",
             "zip": "https://github.com/fellarrusto/kris-plugin-prenotazioni/releases/download/v1.1.1/prenotazioni-1.1.1.zip",
             "sha256": "f9f8da5cdee1451301dda89846bdc02b6fe46a34deeaf44b548a4c1d1d909115",
