@@ -141,7 +141,7 @@ async function sendTest() {
 <template>
   <div class="pz-body">
     <div v-if="data" class="pz-email">
-      <nav class="pz-tpl-list" aria-label="Modelli">
+      <nav class="pz-card pz-tpl-list" aria-label="Modelli">
         <button v-for="t in TEMPLATES" :key="t.key" type="button" class="pz-tpl" :aria-current="t.key === type ? 'true' : undefined" @click="pick(t.key)">
           <span class="pz-strong">{{ t.name }}</span><span class="muted pz-small">{{ t.to }}</span>
         </button>
@@ -165,8 +165,9 @@ async function sendTest() {
               <span class="pz-ph">{{ p.key }}</span><span class="muted pz-small">{{ p.example }}</span>
             </button>
           </div>
-          <div @focusin="lastFocus = 'body'">
-            <RichText id="pz-email-body" :key="editorKey" v-model="form.body" label="Testo dell'email" />
+          <!-- La key sta sul contenitore: TinyMCE aggiunge il suo riquadro accanto al campo e Vue deve sostituirli insieme -->
+          <div :key="editorKey" @focusin="lastFocus = 'body'">
+            <RichText id="pz-email-body" v-model="form.body" label="Testo dell'email" />
           </div>
           <p class="muted pz-small pz-m0">I segnaposto fra doppie graffe, come <span class="pz-ph">nome</span>, diventano i dati della prenotazione. Con <code v-pre>{{#if motivo}}…{{/if}}</code> una frase compare solo se c'è il motivo.</p>
         </div>

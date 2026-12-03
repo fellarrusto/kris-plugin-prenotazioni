@@ -104,20 +104,25 @@ function setMode(mode) {
             <span class="pz-strong">Le approvi tu</span><span class="muted pz-small">Il cliente riceve «richiesta ricevuta», poi la tua risposta.</span>
           </button>
         </div>
-        <form v-if="s.mode !== 'manual'" class="pz-limit" @submit.prevent="saveLimit">
-          <label class="pz-check"><input v-model="limit.on" type="checkbox" :disabled="busy" @change="toggleLimit" /> <span>Chiedi la mia approvazione per i gruppi numerosi</span></label>
-          <template v-if="limit.on">
-            <div class="pz-row-btns">
-              <label for="pz-limit">Conferma subito fino a</label>
-              <input id="pz-limit" v-model="limit.people" class="input pz-limit-n" type="number" min="1" max="500" step="1" required />
-              <span>persone</span>
-              <button type="submit" class="btn btn-primary btn-small" :disabled="busy || Number(limit.people) === s.auto_max_people">Salva</button>
-            </div>
-            <p v-if="Number(limit.people) >= data.max_people" class="muted pz-small pz-m0">Dal sito si prenota al massimo per {{ data.max_people }} persone: con questo limite nessuna richiesta aspetta l'approvazione. Il massimo si cambia in Disponibilità.</p>
-            <p v-else class="muted pz-small pz-m0">Sopra questo numero il cliente riceve «richiesta ricevuta» e decidi tu.</p>
-          </template>
-        </form>
       </section>
+      <form v-if="s.mode !== 'manual'" class="pz-card pz-rows" @submit.prevent="saveLimit">
+        <label class="pz-setrow pz-limit-on">
+          <input v-model="limit.on" type="checkbox" :disabled="busy" @change="toggleLimit" />
+          <span class="pz-grow">Chiedi la mia approvazione per i gruppi numerosi<span class="muted pz-small pz-block">Sopra il limite il cliente riceve «richiesta ricevuta» e decidi tu.</span></span>
+        </label>
+        <div v-if="limit.on" class="pz-setrow pz-wrap">
+          <label for="pz-limit" class="pz-grow">Conferma subito fino a</label>
+          <span class="pz-row-btns">
+            <input id="pz-limit" v-model="limit.people" class="input pz-limit-n" type="number" min="1" max="500" step="1" required />
+            <span>persone</span>
+            <button type="submit" class="btn btn-primary" :disabled="busy || Number(limit.people) === s.auto_max_people">Salva</button>
+          </span>
+        </div>
+        <div v-if="limit.on && Number(limit.people) >= data.max_people" class="pz-alert pz-alert-warn pz-limit-warn">
+          <KIcon name="warning" />
+          <span class="pz-grow">Dal sito si prenota al massimo per {{ data.max_people }} persone: con questo limite nessuna richiesta aspetta l'approvazione. Abbassalo, oppure alza il massimo in Disponibilità.</span>
+        </div>
+      </form>
 
       <h2 class="pz-section">Attività e modulo</h2>
       <section class="pz-card pz-rows">
@@ -185,7 +190,7 @@ function setMode(mode) {
         <label class="field-label">Testo della casella<input v-model="modal.terms[modal.lang].label" class="input" /></label>
         <div class="field-label">
           <span>Condizioni</span>
-          <RichText :id="`pz-terms-${modal.lang}`" :key="modal.termsKey" v-model="modal.terms[modal.lang].text" label="Condizioni" />
+          <div :key="modal.termsKey"><RichText :id="`pz-terms-${modal.lang}`" v-model="modal.terms[modal.lang].text" label="Condizioni" /></div>
         </div>
         <p class="muted pz-small pz-m0">Il cliente le apre dal modulo prima di accettare. Se le cambi, le prenotazioni già fatte restano legate alla versione accettata (oggi la {{ data.terms.version }}).</p>
       </template>

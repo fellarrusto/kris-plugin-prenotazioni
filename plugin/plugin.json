@@ -3,7 +3,7 @@
   "name": "prenotazioni",
   "title": "Prenotazioni",
   "description": "Prenotazione di un orario con numero di persone, email di conferma e annullamento, pannello per prenotazioni e disponibilità.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "requires": {"kris": "2.2.0", "php": "8.3", "extensions": ["mbstring"]},
   "types": ["plg_prenotazioni_config", "plg_prenotazioni_closures", "plg_prenotazioni_exceptions", "plg_prenotazioni_bookings"],
   "settings": [],
