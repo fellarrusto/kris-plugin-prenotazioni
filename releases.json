@@ -2,6 +2,18 @@
     "format": 1,
     "releases": [
         {
+            "version": "1.1.1",
+            "zip": "https://github.com/fellarrusto/kris-plugin-prenotazioni/releases/download/v1.1.1/prenotazioni-1.1.1.zip",
+            "sha256": "f9f8da5cdee1451301dda89846bdc02b6fe46a34deeaf44b548a4c1d1d909115",
+            "size": 70298,
+            "requires": {
+                "kris": "2.2.0",
+                "php": "8.3"
+            },
+            "changelog_it": "Corretto l'editor dei testi delle email, che spariva cambiando modello. Impostazioni più chiare per i gruppi numerosi.",
+            "date": "2026-12-03"
+        },
+        {
             "version": "1.1.0",
             "zip": "https://github.com/fellarrusto/kris-plugin-prenotazioni/releases/download/v1.1.0/prenotazioni-1.1.0.zip",
             "sha256": "50a376c855095751f87e36a6ffc837fcb576e5b5acfe8094c70b9fd1e5c39228",
