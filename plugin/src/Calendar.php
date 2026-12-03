@@ -8,7 +8,8 @@ defined('KRIS_ROOT') || exit;
 /**
  * Gli orari non si salvano: si calcolano da orari della settimana, chiusure,
  * eccezioni per data e prenotazioni. Un orario è un'ora di arrivo; la capienza
- * conta le persone che arrivano in quell'orario (stati in Store::ACTIVE).
+ * conta le persone (stati in Store::ACTIVE) che arrivano in un turno, cioè in una fascia, e se
+ * si vuole anche in un singolo orario.
  */
 final class Calendar
 {
@@ -49,18 +50,13 @@ final class Calendar
         return $this->now;
     }
 
-    public function capacity(): int
-    {
-        return max(1, (int) $this->rules['capacity']);
-    }
-
     /** Le fasce di un giorno della settimana (1 lunedì … 7 domenica), ognuna con i suoi orari. */
     public function bands(int $weekday): array
     {
         $out = [];
         foreach ((array) ($this->rules['week'][(string) $weekday] ?? []) as $band) {
             if (!is_array($band) || count($band) < 2 || !Store::isTime((string) $band[0]) || !Store::isTime((string) $band[1])) continue;
-            $out[] = ['from' => $band[0], 'to' => $band[1], 'times' => self::times($band[0], $band[1], (int) $this->rules['cadence'])];
+            $out[] = ['from' => $band[0], 'to' => $band[1], 'capacity' => (int) ($band[2] ?? 0) ?: (int) $this->rules['turn_capacity'], 'times' => self::times($band[0], $band[1], (int) $this->rules['cadence'])];
         }
         return $out;
     }
@@ -109,6 +105,8 @@ final class Calendar
         $reason = $closure ? 'closure' : (($exception['closed'] ?? false) ? 'manual' : (!$bands ? 'rest' : null));
         $off = array_flip($exception['off'] ?? []);
         foreach ($bands as &$band) {
+            // Anche le prenotazioni a un orario che nel frattempo è stato tolto occupano posti nel turno
+            $band['booked'] = array_sum(array_filter($this->booked[$date] ?? [], fn($t) => $t >= $band['from'] && $t <= $band['to'], ARRAY_FILTER_USE_KEY));
             $band['slots'] = array_map(fn($t) => ['time' => $t, 'off' => isset($off[$t]), 'booked' => $this->bookedAt($date, $t)], $band['times']);
             unset($band['times']);
         }
@@ -116,8 +114,30 @@ final class Calendar
         return [
             'date' => $date, 'weekday' => $weekday, 'open' => $reason === null, 'reason' => $reason,
             'message' => $closure ? $closure['message'] : (string) ($exception['message'] ?? ''),
-            'closure' => $closure, 'bands' => $bands, 'capacity' => $this->capacity(),
+            'closure' => $closure, 'bands' => $bands, 'capacity' => (int) $this->rules['capacity'],
         ];
+    }
+
+    /** I limiti di un orario, del turno e dell'orario stesso: [posti rimasti, posti totali]. Vuoto: nessun limite. */
+    private function limits(array $band, array $slot): array
+    {
+        $out = [];
+        if ($band['capacity'] > 0) $out[] = [$band['capacity'] - $band['booked'], $band['capacity']];
+        $cap = (int) $this->rules['capacity'];
+        if ($cap > 0) $out[] = [$cap - $slot['booked'], $cap];
+        return $out;
+    }
+
+    /** L'avviso per il pannello, che può superare la capienza; vuoto se i posti bastano. */
+    public function overbooked(string $date, string $time): string
+    {
+        $day = $this->day($date);
+        foreach ($day['bands'] as $band) {
+            if ($time < $band['from'] || $time > $band['to']) continue;
+            if ($band['capacity'] > 0 && $band['booked'] > $band['capacity']) return "Nel turno {$band['from']}–{$band['to']} ora ci sono {$band['booked']} persone su {$band['capacity']} posti.";
+        }
+        $n = $this->bookedAt($date, $time);
+        return $day['capacity'] > 0 && $n > $day['capacity'] ? "Alle {$time} ora ci sono {$n} persone su {$day['capacity']} posti." : '';
     }
 
     /** Il primo istante prenotabile online e l'ultimo giorno prenotabile. */
@@ -138,15 +158,14 @@ final class Calendar
         $day = $this->day($date);
         $slots = [];
         $anyCapacity = false;
-        $cap = $this->capacity();
         if ($day['open'] && $date <= $last && $date >= $this->today()) {
             foreach ($day['bands'] as $band) {
                 foreach ($band['slots'] as $s) {
                     if ($s['off'] || "{$date} {$s['time']}" < $first) continue;
-                    $left = $cap - $s['booked'];
-                    $ok = $left >= $people;
+                    $limits = $this->limits($band, $s);
+                    $ok = !array_filter($limits, fn($l) => $l[0] < $people);
                     if (!$ok) $anyCapacity = true;
-                    $slots[] = ['time' => $s['time'], 'available' => $ok, 'few' => $ok && $left - $people < max(2, (int) ceil($cap * 0.2))];
+                    $slots[] = ['time' => $s['time'], 'available' => $ok, 'few' => $ok && array_filter($limits, fn($l) => $l[0] - $people < max(2, (int) ceil($l[1] * 0.2))) !== []];
                 }
             }
         }

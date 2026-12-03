@@ -35,10 +35,14 @@ watch(
 const options = computed(() => {
   const out = []
   for (const band of day.value?.bands || []) {
+    // La prenotazione che si sta modificando non toglie posti a sé stessa. 0 posti: nessun limite
+    const inBand = props.current >= band.from && props.current <= band.to ? props.people : 0
     for (const s of band.slots) {
-      const own = s.time === props.current ? props.people : 0
-      const left = day.value.capacity - s.booked + own
-      out.push({ time: s.time, left, off: s.off })
+      const inSlot = s.time === props.current ? props.people : 0
+      const limits = []
+      if (band.capacity) limits.push(band.capacity - band.booked + inBand)
+      if (day.value.capacity) limits.push(day.value.capacity - s.booked + inSlot)
+      out.push({ time: s.time, left: limits.length ? Math.min(...limits) : null, off: s.off })
     }
   }
   if (props.modelValue && !out.some((o) => o.time === props.modelValue)) out.unshift({ time: props.modelValue, left: null, off: false })
@@ -49,8 +53,9 @@ const hint = computed(() => {
   if (!day.value) return ''
   if (!day.value.open) return 'Questo giorno è chiuso: la prenotazione si salva lo stesso.'
   const p = picked.value
-  if (!p || p.left === null) return ''
+  if (!p) return ''
   if (p.off) return `Le ${p.time} sono disattivate in questo giorno.`
+  if (p.left === null) return ''
   return p.left - props.people < 0 ? `Alle ${p.time} restano ${Math.max(0, p.left)} posti: la superi, ma si può.` : `Alle ${p.time} restano ${p.left} posti.`
 })
 watch(hint, (h) => emit('info', h), { immediate: true })

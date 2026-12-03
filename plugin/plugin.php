@@ -29,7 +29,10 @@ return function (Context $kris): void {
     $kris->on('endpoint:decidi', $site->decide(...));
 
     // Il markup dei blocchi lo può sostituire il tema: template/plugin-prenotazioni-modulo.html
-    $kris->on('block:modulo', fn(array $page, array $attrs) => $kris->render('modulo', $site->blockValues($page, $attrs), ['condizioni' => 'richtext']));
+    $kris->on('block:modulo', function (array $page, array $attrs) use ($kris, $store, $site): string {
+        $store->rememberForm($page);
+        return $kris->render('modulo', $site->blockValues($page, $attrs), ['condizioni' => 'richtext']);
+    });
     $kris->on('block:gestione', fn(array $page, array $attrs) => $kris->render('gestione', $site->blockValues($page, $attrs), ['condizioni' => 'richtext']));
 
     foreach ((new Admin($kris, $store, $mailer))->actions() as $name => $fn) {

@@ -5,7 +5,8 @@
  * agli endpoint, per chi scrive la propria interfaccia.
  * window.KrisBooking.mount(elemento): collega un modulo scritto nel tema con gli attributi
  * data-kris-booking (modulo) o data-kris-booking-manage (pagina per annullare). Lo fa da solo
- * al caricamento per tutti quelli nella pagina.
+ * al caricamento per tutti quelli nella pagina. Chi arriva dal link di un'email su una pagina che
+ * ha solo il modulo vede la sua prenotazione in una finestra.
  *
  * Eventi su document e sull'elemento: kris-booking:ready, :days, :slots, :booked, :cancelled, :error.
  * Nessun cookie, nessun gestore inline.
@@ -81,6 +82,23 @@
   function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function parseOpts(attr) {
     try { return JSON.parse(attr || '{}') || {}; } catch (e) { return {}; }
+  }
+
+  function button(cls, label, run) {
+    var b = make('button', 'kb-button ' + cls, label);
+    b.type = 'button';
+    b.addEventListener('click', run);
+    return b;
+  }
+  /** Una finestra vuota, gia' aperta; chiudendola sparisce. */
+  function popup(label) {
+    var d = make('dialog', 'kb-dialog');
+    d.setAttribute('aria-label', label);
+    d.box = d.appendChild(make('section', 'kb'));
+    d.addEventListener('close', function () { d.remove(); });
+    document.body.appendChild(d);
+    d.showModal();
+    return d;
   }
 
   // --- il modulo ----------------------------------------------------------------
@@ -403,19 +421,29 @@
       return api.lookup(token).then(render);
     }).catch(fail);
 
-    if (btn) btn.addEventListener('click', function () {
+    function cancel() {
       btn.disabled = true;
       api.cancel(token).then(function (d) { render(d); emit(root, 'cancelled', d); }).catch(function (e) {
         if (e.data && e.data.state) render(e.data);
         if (err) err.textContent = (e.data && e.data.error) || ui.error;
       }).then(function () { btn.disabled = false; });
+    }
+    // Si annulla solo dopo una conferma, anche con il markup del tema
+    if (btn) btn.addEventListener('click', function () {
+      var d = popup(ui.cancel_ask);
+      var row = make('div', 'kb-review-actions');
+      d.box.appendChild(make('h2', 'kb-title', ui.cancel_ask));
+      d.box.appendChild(make('p', 'kb-muted', ui.cancel_ask_text));
+      row.appendChild(button('kb-button-plain', ui.cancel_keep, function () { d.close(); }));
+      row.appendChild(button('kb-button-danger', ui.cancel_yes, function () { d.close(); cancel(); }));
+      d.box.appendChild(row);
     });
     return { client: api };
   }
 
-  // --- approvare una richiesta dall'email (stessa pagina, #kb-accetta=... o #kb-rifiuta=...) ---
+  // --- approvare o annullare dall'email di chi gestisce (stessa pagina, #kb-accetta=..., #kb-rifiuta=..., #kb-annulla=...) ---
 
-  var review = /^#kb-(accetta|rifiuta)=([A-Za-z0-9_-]+)$/.exec(location.hash);
+  var review = /^#kb-(accetta|rifiuta|annulla)=([A-Za-z0-9_-]+)$/.exec(location.hash);
   // Il gettone non resta nell'indirizzo della pagina
   if (review) history.replaceState(null, '', location.pathname + location.search);
 
@@ -434,21 +462,17 @@
       p.setAttribute('role', 'status');
     }
     function failed(e) { finish((e && e.data && e.data.error) || 'Qualcosa non ha funzionato. Riapri il link dall\'email.'); }
-    function button(cls, label, run) {
-      var b = make('button', 'kb-button ' + cls, label);
-      b.type = 'button';
-      b.addEventListener('click', run);
-      return b;
-    }
 
-    function show(d, rejecting) {
+    // no: si sta rifiutando la richiesta, o annullando la prenotazione gia' confermata
+    function show(d, no) {
+      var confirmed = d.status === 'confirmed';
       box.textContent = '';
-      add(make('h2', 'kb-title', rejecting ? 'Rifiuta la richiesta' : 'Richiesta da approvare'));
+      add(make('h2', 'kb-title', confirmed ? (no ? 'Annulla la prenotazione' : 'Prenotazione confermata') : (no ? 'Rifiuta la richiesta' : 'Richiesta da approvare')));
       add(make('p', 'kb-done-when', d.name + ' \u00b7 ' + d.people + (d.people === 1 ? ' persona' : ' persone')));
       add(make('p', '', d.when));
       if (d.notes) add(make('p', 'kb-muted', d.notes));
       var select;
-      if (rejecting) {
+      if (no) {
         var label = add(make('label', 'kb-row'));
         label.appendChild(make('span', 'kb-label', 'Motivo (lo legge il cliente nell\'email)'));
         select = label.appendChild(make('select', 'kb-input'));
@@ -462,16 +486,16 @@
         api.decide(token, decision, select && select.value).then(function (r) { finish(r.message); }).catch(failed);
       }
       var row = add(make('div', 'kb-review-actions'));
-      if (rejecting) {
-        row.appendChild(button('kb-button-danger', 'Rifiuta e avvisa il cliente', function () { send('rifiuta'); }));
+      if (no) {
+        row.appendChild(button('kb-button-danger', (confirmed ? 'Annulla' : 'Rifiuta') + ' e avvisa il cliente', function () { send(confirmed ? 'annulla' : 'rifiuta'); }));
         row.appendChild(button('kb-button-plain', 'Indietro', function () { show(d, false); }));
       } else {
-        row.appendChild(button('', 'Accetta', function () { send('accetta'); }));
-        row.appendChild(button('kb-button-plain', 'Rifiuta\u2026', function () { show(d, true); }));
+        if (!confirmed) row.appendChild(button('', 'Accetta', function () { send('accetta'); }));
+        row.appendChild(button('kb-button-plain', confirmed ? 'Annulla la prenotazione\u2026' : 'Rifiuta\u2026', function () { show(d, true); }));
       }
     }
 
-    api.review(token).then(function (d) { show(d, review[1] === 'rifiuta'); }).catch(failed);
+    api.review(token).then(function (d) { show(d, review[1] === (d.status === 'confirmed' ? 'annulla' : 'rifiuta')); }).catch(failed);
     return { client: api };
   }
 
@@ -481,7 +505,33 @@
     return el.__krisBooking;
   }
 
+  /** Dal link di un'email su una pagina senza il blocco di gestione: la stessa cosa in una finestra. */
+  function openFromEmail() {
+    var form = q(document, '[data-kris-booking]');
+    var fromLink = review || /^[A-Za-z0-9_-]{32}$/.test(new URLSearchParams(location.search).get('t') || '');
+    if (!form || !fromLink || q(document, '[data-kris-booking-manage]')) return;
+    client(parseOpts(form.getAttribute('data-kris-booking'))).config().then(function (cfg) {
+      var ui = cfg.ui || {};
+      var d = popup(ui.manage_title);
+      var root = make('div', 'kb kb-manage');
+      root.setAttribute('data-kris-booking-manage', form.getAttribute('data-kris-booking'));
+      root.appendChild(make('h2', 'kb-title', ui.manage_title));
+      root.appendChild(make('div')).setAttribute('data-kb-manage-out', '');
+      var err = root.appendChild(make('p', 'kb-error'));
+      err.setAttribute('data-kb-error', '');
+      err.setAttribute('role', 'alert');
+      var btn = root.appendChild(make('button', 'kb-button kb-button-danger', ui.cancel));
+      btn.type = 'button';
+      btn.hidden = true;
+      btn.setAttribute('data-kb-cancel', '');
+      d.box.appendChild(root);
+      d.box.appendChild(button('kb-button-plain', review ? 'Chiudi' : ui.close, function () { d.close(); }));
+      mount(root);
+    });
+  }
+
   function mountAll() {
+    openFromEmail();
     qa(document, '[data-kris-booking], [data-kris-booking-manage]').forEach(mount);
   }
 

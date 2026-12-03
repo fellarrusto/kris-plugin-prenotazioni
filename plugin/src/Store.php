@@ -21,7 +21,7 @@ final class Store
 
     /** Stati che occupano posti. */
     public const ACTIVE = ['pending', 'confirmed', 'arrived'];
-    /** Giorni di validità dei link per approvare dall'email. */
+    /** Giorni di validità dei link per approvare dall'email (quello per annullare vale fino all'orario prenotato). */
     public const REVIEW_DAYS = 7;
     public const STATUSES = ['pending', 'confirmed', 'rejected', 'cancelled', 'arrived', 'noshow'];
 
@@ -45,7 +45,10 @@ final class Store
     public function config(): array
     {
         $v = $this->items(self::T_CONFIG)->get(0)['values'] ?? [];
-        $rules = (is_array($v['rules'] ?? null) ? $v['rules'] : []) + Texts::defaultRules();
+        $rules = is_array($v['rules'] ?? null) ? $v['rules'] : [];
+        // Regole salvate prima della 1.1.2: valeva solo il limite per orario, e resta così finché non si sceglie quello per turno
+        if ($rules) $rules += ['turn_capacity' => 0];
+        $rules += Texts::defaultRules();
         $settings = (is_array($v['settings'] ?? null) ? $v['settings'] : []) + Texts::defaultSettings();
         $terms = is_array($v['terms'] ?? null) ? $v['terms'] : [];
         $terms += Texts::defaultTerms();
@@ -70,6 +73,36 @@ final class Store
             $items->save(['id' => 0, 'values' => $item['values']]);
             return $this->config();
         });
+    }
+
+    /**
+     * La pagina dei link nelle email: quella scelta nelle impostazioni, altrimenti quella con il
+     * modulo (l'ultima visitata); vuota se il modulo non è ancora stato aperto in nessuna pagina.
+     */
+    public static function linkPage(array $config): string
+    {
+        $page = (string) $config['settings']['manage_page'];
+        $forms = (array) ($config['maintenance']['forms'] ?? []);
+        arsort($forms);
+        return $page !== '' ? $page : (string) (array_key_first($forms) ?? '');
+    }
+
+    /** Ricorda in quale pagina sta il modulo: al massimo una scrittura al giorno per pagina. */
+    public function rememberForm(array $page): void
+    {
+        $name = (string) ($page['page'] ?? '');
+        if ((int) ($page['status'] ?? 200) !== 200 || preg_match('/^[a-z0-9_-]+$/i', $name) !== 1) return;
+        $today = date('Y-m-d');
+        $maintenance = $this->config()['maintenance'];
+        $forms = (array) ($maintenance['forms'] ?? []);
+        if (($forms[$name] ?? '') === $today) return;
+        $forms[$name] = $today;
+        arsort($forms);
+        try {
+            $this->saveConfig(['maintenance' => ['forms' => array_slice($forms, 0, 10, true)] + $maintenance]);
+        } catch (\Throwable) {
+            // Il modulo si mostra comunque
+        }
     }
 
     /** Lo stato di una nuova prenotazione dal sito: da approvare, o confermata subito. */

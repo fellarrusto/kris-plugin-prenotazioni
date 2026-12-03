@@ -26,9 +26,10 @@ final class Texts
     {
         $bands = [['12:00', '14:00'], ['19:00', '22:00']];
         return [
-            'cadence' => 30, 'capacity' => 40, 'min_people' => 1, 'max_people' => 10,
+            // turn_capacity: posti per turno (fascia); capacity: posti per orario di arrivo. 0: nessun limite
+            'cadence' => 30, 'turn_capacity' => 40, 'capacity' => 0, 'min_people' => 1, 'max_people' => 10,
             'notice_hours' => 2, 'horizon_days' => 60, 'cancel_hours' => 2,
-            // Giorni ISO: 1 lunedì … 7 domenica
+            // Giorni ISO: 1 lunedì … 7 domenica. Una fascia è [primo arrivo, ultimo arrivo, posti (facoltativi)]
             'week' => ['1' => [], '2' => $bands, '3' => $bands, '4' => $bands, '5' => $bands, '6' => $bands, '7' => [['12:00', '14:30']]],
         ];
     }
@@ -168,7 +169,9 @@ final class Texts
             'done_confirmed' => 'Prenotazione confermata', 'done_pending' => 'Richiesta ricevuta',
             'done_confirmed_text' => 'Ti abbiamo mandato un\'email con i dettagli e il link per annullare.',
             'done_pending_text' => 'Ti scriviamo appena la confermiamo.', 'code' => 'Codice',
-            'manage_title' => 'La tua prenotazione', 'cancel' => 'Annulla la prenotazione', 'cancel_until' => 'Puoi annullare online fino a',
+            'manage_title' => 'La tua prenotazione', 'cancel' => 'Annulla la prenotazione', 'cancel_ask' => 'Vuoi annullare la prenotazione?',
+            'cancel_ask_text' => 'Il tavolo torna disponibile per altri: non si può tornare indietro.', 'cancel_yes' => 'Sì, annulla', 'cancel_keep' => 'No, tienila', 'close' => 'Chiudi',
+            'cancel_until' => 'Puoi annullare online fino a',
             'call' => 'Per modifiche chiamaci', 'people_n' => 'persone',
             'week' => ['L', 'M', 'M', 'G', 'V', 'S', 'D'],
             'months' => self::MONTHS['it'],
@@ -182,7 +185,9 @@ final class Texts
             'done_confirmed' => 'Booking confirmed', 'done_pending' => 'Request received',
             'done_confirmed_text' => 'We sent you an email with the details and a link to cancel.',
             'done_pending_text' => 'We will write again once it is confirmed.', 'code' => 'Code',
-            'manage_title' => 'Your booking', 'cancel' => 'Cancel booking', 'cancel_until' => 'You can cancel online until',
+            'manage_title' => 'Your booking', 'cancel' => 'Cancel booking', 'cancel_ask' => 'Do you want to cancel your booking?',
+            'cancel_ask_text' => 'Your table will be offered to others: this cannot be undone.', 'cancel_yes' => 'Yes, cancel it', 'cancel_keep' => 'No, keep it', 'close' => 'Close',
+            'cancel_until' => 'You can cancel online until',
             'call' => 'For changes call us', 'people_n' => 'people',
             'week' => ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
             'months' => self::MONTHS['en'],

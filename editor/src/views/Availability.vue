@@ -102,7 +102,7 @@ const week = computed(() =>
   WEEKDAYS.map((name, i) => {
     const bands = rules.value?.week?.[String(i + 1)] || []
     const count = bands.reduce((a, b) => a + timesOf(b[0], b[1]).length, 0)
-    return { key: String(i + 1), name, bands, label: bands.length ? bands.map((b) => `${b[0]}–${b[1]}`).join(' · ') : 'Chiuso', count }
+    return { key: String(i + 1), name, bands, label: bands.length ? bands.map((b) => `${b[0]}–${b[1]}${b[2] ? ` (${b[2]} posti)` : ''}`).join(' · ') : 'Chiuso', count }
   })
 )
 function timesOf(from, to) {
@@ -142,7 +142,8 @@ function saveWeek() {
 // --- regole --------------------------------------------------------------------------------
 const RULES = [
   { key: 'cadence', label: 'Un orario ogni', unit: 'minuti', value: (r) => `${r.cadence} minuti`, hint: 'Gli orari di arrivo: ogni mezz\'ora o ogni ora.', choices: [30, 60] },
-  { key: 'capacity', label: 'Posti per orario', unit: 'persone', value: (r) => `${r.capacity} persone`, hint: 'Quante persone possono arrivare nello stesso orario.' },
+  { key: 'turn_capacity', label: 'Posti per turno', unit: 'persone', value: (r) => (r.turn_capacity ? `${r.turn_capacity} persone` : 'Nessun limite'), hint: 'Quante persone in tutto il turno, per esempio a cena. Vale per i turni senza un numero proprio, che si scrive in «Orari della settimana». 0 = nessun limite.' },
+  { key: 'capacity', label: 'Posti per orario di arrivo', unit: 'persone', value: (r) => (r.capacity ? `${r.capacity} persone` : 'Nessun limite'), hint: 'Facoltativo: quante persone possono arrivare alla stessa ora, per non averle tutte insieme. 0 = nessun limite.' },
   { key: 'people', label: 'Persone per prenotazione', value: (r) => `da ${r.min_people} a ${r.max_people}`, hint: 'Il cliente sceglie in questo intervallo. Per gruppi più grandi ti chiama.' },
   { key: 'notice_hours', label: 'Preavviso minimo', unit: 'ore prima', value: (r) => `${r.notice_hours} ore`, hint: 'Entro questo tempo dall\'orario non si prenota più online.' },
   { key: 'horizon_days', label: 'Prenotabile fino a', unit: 'giorni in avanti', value: (r) => `${r.horizon_days} giorni in avanti`, hint: 'Oltre, i giorni nel calendario del sito sono chiusi.' },
@@ -238,7 +239,7 @@ async function cancelled(text) {
         <template v-if="day.open">
           <p class="muted pz-small pz-m0">Tocca un orario per disattivarlo solo in questo giorno.</p>
           <div v-for="(band, i) in day.bands" :key="band.from" class="pz-band">
-            <span class="muted pz-small">{{ bandName(band, i, day.bands) }}</span>
+            <span class="muted pz-small">{{ bandName(band, i, day.bands) }} · {{ band.capacity ? `${band.booked} posti occupati su ${band.capacity}` : plural(band.booked, 'persona', 'persone') }}</span>
             <div class="pz-slots">
               <button
                 v-for="s in band.slots"
@@ -274,7 +275,7 @@ async function cancelled(text) {
         <span v-if="d.count" class="muted pz-small">{{ plural(d.count, 'orario', 'orari') }}</span>
         <button type="button" class="btn pz-ghost" :aria-label="`Modifica ${d.name}`" @click="editWeek(d)">Modifica</button>
       </div>
-      <p class="muted pz-small pz-foot-note">Un orario ogni {{ rules.cadence }} minuti, {{ rules.capacity }} posti ciascuno. Le modifiche non toccano le prenotazioni già fatte.</p>
+      <p class="muted pz-small pz-foot-note">Un orario ogni {{ rules.cadence }} minuti{{ rules.turn_capacity ? `, ${rules.turn_capacity} posti per turno dove non è scritto altro` : '' }}. Le modifiche non toccano le prenotazioni già fatte.</p>
     </section>
 
     <h2 class="pz-section">Regole</h2>
@@ -313,9 +314,11 @@ async function cancelled(text) {
         <div v-for="(b, i) in modal.bands" :key="i" class="pz-band-edit">
           <label class="field-label">Primo arrivo<input v-model="b[0]" class="input mono" type="time" step="1800" /></label>
           <label class="field-label">Ultimo arrivo<input v-model="b[1]" class="input mono" type="time" step="1800" /></label>
-          <button type="button" class="pz-icon-btn" aria-label="Togli questa fascia" :disabled="modal.bands.length === 1" @click="modal.bands.splice(i, 1)"><KIcon name="trash" /></button>
+          <label class="field-label">Posti<input v-model="b[2]" class="input" type="number" min="0" :placeholder="rules.turn_capacity || 'Tutti'" /></label>
+          <button type="button" class="pz-icon-btn" aria-label="Togli questo turno" :disabled="modal.bands.length === 1" @click="modal.bands.splice(i, 1)"><KIcon name="trash" /></button>
         </div>
-        <button type="button" class="btn btn-white btn-small pz-dashed" @click="modal.bands.push(['19:00', '22:00'])"><KIcon name="plus" />Aggiungi fascia</button>
+        <button type="button" class="btn btn-white btn-small pz-dashed" @click="modal.bands.push(['19:00', '22:00'])"><KIcon name="plus" />Aggiungi turno</button>
+        <p class="muted pz-small pz-m0">Posti: quante persone in tutto il turno. Vuoto: {{ rules.turn_capacity ? `${rules.turn_capacity}, come nelle regole` : 'nessun limite' }}.</p>
         <p class="muted pz-small pz-m0">{{ weekPreview }}</p>
       </template>
       <p class="muted pz-small pz-m0">Le modifiche valgono per le nuove prenotazioni.</p>

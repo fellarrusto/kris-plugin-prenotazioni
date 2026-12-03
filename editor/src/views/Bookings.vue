@@ -118,7 +118,8 @@ function changed(text) {
               <td class="pz-c-act">
                 <button v-if="r.status === 'confirmed'" type="button" class="btn btn-white btn-small" :disabled="busy === r.id" @click="quick(r, 'arrived', `${r.name}: arrivati.`)">Arrivati</button>
                 <button v-else-if="r.status === 'pending'" type="button" class="btn btn-primary btn-small" :disabled="busy === r.id" @click="quick(r, 'confirmed', `${r.name}: prenotazione confermata.`)">Accetta</button>
-                <button v-else-if="r.status === 'arrived' || r.status === 'noshow'" type="button" class="btn pz-ghost btn-small" :disabled="busy === r.id" @click="quick(r, 'confirmed', `${r.name}: di nuovo confermata.`)">Annulla</button>
+                <button v-else-if="r.status === 'arrived' || r.status === 'noshow'" type="button" class="btn pz-ghost btn-small" :disabled="busy === r.id" @click="quick(r, 'confirmed', `${r.name}: di nuovo confermata.`)">Ripristina</button>
+                <button type="button" class="btn btn-white btn-small" :aria-label="`Gestisci la prenotazione di ${r.name}`" @click="open(r)">Gestisci</button>
               </td>
             </tr>
           </tbody>

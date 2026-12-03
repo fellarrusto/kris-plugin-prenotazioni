@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
 import { KIcon, useUiStore } from '@kris/editor'
-import { api, STATUS, dayLabel } from '../api'
+import { api, EMAILS, STATUS, dayLabel } from '../api'
 import Modal from './Modal.vue'
 import TimeSelect from './TimeSelect.vue'
 
@@ -28,6 +28,14 @@ async function load() {
 onMounted(load)
 
 const editable = computed(() => b.value && ['pending', 'confirmed'].includes(b.value.status))
+/** Com'è finita una prenotazione annullata o rifiutata: chi, quando e perché. */
+const outcome = computed(() => {
+  if (!['cancelled', 'rejected'].includes(b.value?.status)) return null
+  const h = b.value.history.findLast((x) => /^(Annullata|Rifiutata)/.test(x.what))
+  return h && { what: b.value.reason ? h.what.replace(`: ${b.value.reason}`, '') : h.what, when: when(h.at), by: h.by }
+})
+/** «3 dicembre, 16:42» da «2026-12-03 16:42» */
+const when = (at) => `${dayLabel(at.slice(0, 10)).replace(/^\S+ /, '')}, ${at.slice(11)}`
 const canCancel = computed(() => b.value && ['pending', 'confirmed', 'arrived'].includes(b.value.status))
 const moved = computed(() => b.value && (form.value.date !== b.value.date || form.value.time !== b.value.time || Number(form.value.people) !== b.value.people))
 const dirty = computed(() => b.value && (moved.value || form.value.internal_notes !== b.value.internal_notes))
@@ -95,6 +103,11 @@ watch(
     <template #subtitle>
       <p class="muted pz-m0">{{ STATUS[b.status]?.label }} · <span class="mono">{{ b.code }}</span> · {{ b.source === 'panel' ? 'dal pannello' : 'dal sito' }}</p>
     </template>
+    <div v-if="outcome" class="pz-note pz-outcome">
+      <span class="pz-strong">{{ outcome.what }}</span>
+      <span>{{ outcome.when }}<template v-if="outcome.by"> · {{ outcome.by }}</template></span>
+      <span>{{ b.reason ? `Motivo: ${b.reason}` : 'Nessun motivo indicato' }}</span>
+    </div>
     <div class="pz-contacts">
       <a v-if="b.phone" :href="`tel:${b.phone.replace(/\s/g, '')}`">{{ b.phone }}</a>
       <a v-if="b.email" :href="`mailto:${b.email}`">{{ b.email }}</a>
@@ -121,16 +134,23 @@ watch(
     <div v-else-if="b.status === 'arrived' || b.status === 'noshow'" class="pz-row-btns">
       <button type="button" class="btn btn-white" :disabled="saving" @click="setStatus('confirmed', `${b.name}: di nuovo confermata.`)">Torna a confermata</button>
     </div>
-    <p v-if="b.reason && (b.status === 'cancelled' || b.status === 'rejected')" class="muted pz-m0">Motivo: {{ b.reason }}</p>
     <label class="field-label">Note interne<textarea v-model="form.internal_notes" class="input" rows="2" placeholder="Le vede solo chi usa il pannello"></textarea></label>
+    <div v-if="b.emails.length" class="pz-sent">
+      <span class="pz-strong pz-small">Email al cliente</span>
+      <details v-for="(m, i) in b.emails" :key="'m' + i" class="pz-history">
+        <summary :class="{ 'pz-danger': !m.ok }">{{ EMAILS[m.type] || m.type }} · {{ when(m.at) }}{{ m.ok ? '' : ' · non partita' }}</summary>
+        <div class="pz-sent-body">
+          <span class="muted pz-small">A {{ m.to }}</span>
+          <template v-if="m.text"><span class="pz-strong">{{ m.subject }}</span><span class="pz-sent-text">{{ m.text.trim() }}</span></template>
+          <span v-else class="muted">Il testo si conserva solo per le email inviate dalla versione 1.1.2.</span>
+        </div>
+      </details>
+    </div>
     <details class="pz-history">
       <summary>Cronologia</summary>
       <ul>
         <li v-if="b.terms_version">Condizioni accettate: versione {{ b.terms_version }}</li>
         <li v-for="(h, i) in b.history" :key="'h' + i"><span class="mono">{{ h.at }}</span><span>{{ h.what }}<template v-if="h.by"> · {{ h.by }}</template></span></li>
-        <li v-for="(m, i) in b.emails" :key="'m' + i">
-          <span class="mono">{{ m.at }}</span><span :class="{ 'pz-danger': !m.ok }">Email «{{ m.type }}» a {{ m.to }}: {{ m.ok ? 'inviata' : 'non partita' }}</span>
-        </li>
       </ul>
     </details>
     <template #foot>

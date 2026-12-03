@@ -10,17 +10,25 @@ Contratto dei plugin: `docs/2.0/plugin.md` in [kris-cms](https://github.com/fell
 
 ## Mettere il modulo nel tema
 
-Due pagine del sito, registrate in `schema.pages` (fuori dalla sitemap la seconda):
+Il plugin non crea pagine: si aggiungono al sito, con header e footer del tema, e si registrano in `schema.pages`.
+
+**1. La pagina del modulo (obbligatoria).** Il blocco può stare anche in una pagina che c'è già:
 
 ```html
-<!-- template/prenota.html: il modulo -->
+<!-- template/prenota.html -->
 <div k-plugin="prenotazioni:modulo"></div>
+```
 
-<!-- template/prenotazione.html: la pagina del link nell'email, per vedere e annullare -->
+**2. La pagina dei link nelle email (facoltativa).** Serve al cliente per vedere e annullare la sua prenotazione, e a chi riceve gli avvisi per accettarla, rifiutarla o annullarla. Senza, i link aprono la pagina del modulo, che mostra la prenotazione in una finestra: il plugin la riconosce dalla prima visita. Per averne una dedicata, fuori dalla sitemap:
+
+```html
+<!-- template/prenotazione.html -->
 <div k-plugin="prenotazioni:gestione"></div>
 ```
 
-Poi nel pannello, Impostazioni › **Pagina per annullare**: la seconda pagina. Senza, le email non hanno il link.
+e poi, nel pannello, Impostazioni › **Pagina dei link nelle email**. Va creata e scelta anche se il sito non usa il blocco `modulo` ma un'interfaccia scritta da zero (sotto, «Script e API»).
+
+Sono pagine pubbliche, ma non mostrano nessuna prenotazione a chi le apre da solo: i dati compaiono solo dal link segreto dell'email, e solo per quella prenotazione.
 
 L'integrazione è a strati: ci si ferma dove basta.
 
@@ -55,7 +63,7 @@ Il tema sostituisce il markup del blocco con `template/plugin-prenotazioni-modul
 
 Variabili dei template: `{{lang}}`, `{{min_persone}}`, `{{max_persone}}`, `{{note_attive}}`, `{{etichetta_condizioni}}`, `{{condizioni}}` (HTML filtrato), `{{privacy_url}}`, `{{telefono_attivita}}`, `{{form_token}}`, `{{config_json}}`, `{{script}}`, `{{stile}}`, `{{con_stile}}` e le etichette predefinite `{{ui_*}}` (`ui_people`, `ui_submit`, `ui_pick_day`…). Valgono anche i contenuti del sito, come in ogni template: `{{prenota_testi.titolo}}` per etichette che il cliente modifica dall'editor.
 
-Nella pagina di gestione: `data-kris-booking-manage="{{config_json}}"`, `data-kb-manage-out` (riepilogo) oppure figli `data-kb-out="name|date|time|people|code|until|message|phone"`, `data-kb-cancel` (il pulsante), `data-kb-error`.
+Nella pagina di gestione: `data-kris-booking-manage="{{config_json}}"`, `data-kb-manage-out` (riepilogo) oppure figli `data-kb-out="name|date|time|people|code|until|message|phone"`, `data-kb-cancel` (il pulsante: lo script chiede sempre conferma prima di annullare), `data-kb-error`.
 
 ### 3. Script e API
 
@@ -69,6 +77,8 @@ const day = await kb.slots('2026-12-12', 2)     // { state, message, slots: [{ t
 const r = await kb.book({ persone: 2, data: '2026-12-12', ora: '20:30', nome, cognome, telefono, email, note, condizioni: true, kris_form_token: cfg.form_token })
 // r.status: confirmed | pending; errori: err.status 422 (err.data.errors per campo), 409 (orario pieno, err.data.slots), 403 (gettone scaduto)
 ```
+
+`kb.cancel(token)` annulla subito: un'interfaccia propria deve chiedere conferma al cliente prima di chiamarlo.
 
 `KrisBooking.mount(elemento)` collega un modulo aggiunto dopo il caricamento. Eventi su `document` (e sull'elemento): `kris-booking:ready`, `:days`, `:slots`, `:booked`, `:cancelled`, `:error`.
 
@@ -84,19 +94,19 @@ const r = await kb.book({ persone: 2, data: '2026-12-12', ora: '20:30', nome, co
 | `prenota` | POST (gettone) | 5/10m | la prenotazione |
 | `dettaglio` | GET `t` | 20/10m | riepilogo dal gettone dell'email |
 | `annulla` | POST `t` | 10/10m | annulla entro la soglia |
-| `richiesta` | POST `t` | 30/10m | riepilogo di una richiesta dal link di approvazione |
-| `decidi` | POST `t`, `decisione` (`accetta`, `rifiuta`), `motivo` | 30/10m | accetta o rifiuta la richiesta |
+| `richiesta` | POST `t` | 30/10m | riepilogo di una prenotazione dal link di chi gestisce |
+| `decidi` | POST `t`, `decisione` (`accetta`, `rifiuta`, `annulla`), `motivo` | 30/10m | accetta o rifiuta la richiesta, annulla la prenotazione confermata |
 
 
 ## Email
 
-Modelli per tipo (conferma, richiesta ricevuta, rifiutata, annullata, avviso all'admin) e per lingua (italiano e inglese; l'avviso all'admin solo italiano), con i segnaposto `{{nome}}`, `{{cognome}}`, `{{persone}}`, `{{data}}`, `{{ora}}`, `{{codice}}`, `{{telefono}}`, `{{email}}`, `{{note}}`, `{{link_gestione}}`, `{{annullabile_fino}}`, `{{attivita}}`, `{{telefono_attivita}}`, `{{motivo}}` e le condizioni di Kris (`{{#if motivo}}…{{/if}}`). Partono con `mail()` di PHP: su alcuni hosting non arrivano o finiscono nello spam. Il pannello ha «Invia una prova» e segna nell'elenco le email non partite, con «Riprova l'invio».
+Modelli per tipo (conferma, richiesta ricevuta, rifiutata, annullata, avviso all'admin) e per lingua (italiano e inglese; l'avviso all'admin solo italiano), con i segnaposto `{{nome}}`, `{{cognome}}`, `{{persone}}`, `{{data}}`, `{{ora}}`, `{{codice}}`, `{{telefono}}`, `{{email}}`, `{{note}}`, `{{link_gestione}}`, `{{annullabile_fino}}`, `{{attivita}}`, `{{telefono_attivita}}`, `{{motivo}}` e le condizioni di Kris (`{{#if motivo}}…{{/if}}`). Partono con `mail()` di PHP: su alcuni hosting non arrivano o finiscono nello spam. Il pannello ha «Invia una prova» e segna nell'elenco le email non partite, con «Riprova l'invio». Nella scheda di ogni prenotazione resta il testo delle email inviate al cliente. Un paragrafo con `{{link_gestione}}` non si manda quando il link non c'è.
 
-### Approvare dall'email
+### Approvare e annullare dall'email
 
-Impostazioni › **Avvisami delle nuove prenotazioni**: uno o più indirizzi e, se attivo, i link «Accetta» e «Rifiuta» nelle email delle richieste da approvare. Chi li apre non ha bisogno di un account; la pagina è quella per annullare (`prenotazioni:gestione`).
+Impostazioni › **Avvisami delle nuove prenotazioni**: uno o più indirizzi e, se attivo, i link per decidere: «Accetta» e «Rifiuta» per le richieste da approvare, «Annulla la prenotazione» per quelle già confermate. Chi li apre non ha bisogno di un account di Kris; si aprono nella pagina dei link nelle email.
 
-- Il link vale per una sola richiesta, finché è da approvare, al massimo 7 giorni e non oltre l'orario prenotato. Aprirlo non cambia niente: si decide con un pulsante nella pagina.
+- Ogni link vale per una sola prenotazione e non oltre l'orario prenotato; per approvare, al massimo 7 giorni. Dopo aver accettato, lo stesso link serve ad annullare. Aprirlo non cambia niente: si decide con un pulsante nella pagina.
 - Ogni destinatario ha il suo gettone: la cronologia dice chi ha deciso. Togliere l'indirizzo o spegnere l'opzione annulla i link già mandati.
 - Nell'archivio c'è solo l'impronta del gettone; nell'indirizzo sta dopo `#`, quindi non finisce nei log del server.
 - Al cliente arrivano solo i motivi dell'elenco, mai testo libero.
@@ -104,7 +114,7 @@ Impostazioni › **Avvisami delle nuove prenotazioni**: uno o più indirizzi e, 
 ## Limiti
 
 - Niente cron sugli hosting condivisi: nessun promemoria il giorno prima, nessuna scadenza automatica delle richieste in attesa. L'anonimizzazione dei dati vecchi parte all'apertura del pannello.
-- La capienza conta le persone che **arrivano** in un orario, non quelle presenti in sala.
+- La capienza conta le persone prenotate in un **turno** (una fascia degli orari della settimana) e, se si vuole, quelle che arrivano alla stessa ora. Non segue quando i tavoli si liberano: per due giri di tavoli si creano due turni.
 - Nell'anteprima dello staging i plugin non girano: il blocco lì non compare.
 - L'informativa privacy del sito va aggiornata dal cliente (dati raccolti, conservazione).
 

@@ -12,6 +12,8 @@ export const STATUS = {
   rejected: { label: 'Rifiutata', tone: 'danger' },
 }
 
+export const EMAILS = { confirm: 'Conferma', received: 'Richiesta ricevuta', rejected: 'Rifiutata', cancelled: 'Annullata' }
+
 export const WEEKDAYS = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica']
 export const WEEK_SHORT = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom']
 

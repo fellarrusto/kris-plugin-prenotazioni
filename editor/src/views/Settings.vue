@@ -26,12 +26,12 @@ const rows = computed(() => [
   { key: 'name', label: 'Nome dell’attività', value: s.value.business_name || 'Da compilare' },
   { key: 'phone', label: 'Telefono', value: s.value.business_phone || 'Da compilare' },
   { key: 'sender', label: 'Email inviate da', value: s.value.sender_email ? `${s.value.sender_name || s.value.business_name} · ${s.value.sender_email}` : 'Indirizzo del sito' },
-  { key: 'notify', label: 'Avvisami delle nuove prenotazioni', value: s.value.notify ? s.value.notify_email + (s.value.notify_decide ? ' · approvano dall’email' : '') : 'Spento' },
+  { key: 'notify', label: 'Avvisami delle nuove prenotazioni', value: s.value.notify ? s.value.notify_email + (s.value.notify_decide ? ' · gestiscono dall’email' : '') : 'Spento' },
   { key: 'notes', label: 'Campo note nel modulo', value: s.value.notes_field ? 'Attivo' : 'Spento' },
   { key: 'terms', label: 'Condizioni da accettare', value: `Versione ${data.value?.terms?.version || 1}` },
-  { key: 'page', label: 'Pagina per annullare', value: s.value.manage_page ? `/${s.value.manage_page}` : 'Da scegliere' },
+  { key: 'page', label: 'Pagina dei link nelle email', value: s.value.manage_page ? `/${s.value.manage_page}` : data.value?.link_page ? `Quella del modulo (/${data.value.link_page})` : 'Quella del modulo' },
 ])
-const TITLES = { name: 'Nome dell’attività', phone: 'Telefono dell’attività', sender: 'Mittente delle email', notify: 'Avvisi per te', notes: 'Campo note', terms: 'Condizioni da accettare', page: 'Pagina per annullare', reasons: 'Motivi di rifiuto', keep: 'Conservazione dei dati' }
+const TITLES = { name: 'Nome dell’attività', phone: 'Telefono dell’attività', sender: 'Mittente delle email', notify: 'Avvisi per te', notes: 'Campo note', terms: 'Condizioni da accettare', page: 'Pagina dei link nelle email', reasons: 'Motivi di rifiuto', keep: 'Conservazione dei dati' }
 
 function edit(key) {
   const v = data.value
@@ -86,10 +86,10 @@ function setMode(mode) {
 <template>
   <div class="pz-body pz-narrow">
     <template v-if="data">
-      <div v-if="!s.manage_page || !s.business_name" class="pz-alert pz-alert-warn">
+      <div v-if="!data.link_page || !s.business_name" class="pz-alert pz-alert-warn">
         <KIcon name="warning" />
         <span class="pz-grow">
-          <template v-if="!s.manage_page">Scegli la pagina per annullare: senza, le email non hanno il link per disdire. </template>
+          <template v-if="!data.link_page">Apri una volta la pagina del sito con il modulo di prenotazione: serve ai link nelle email. </template>
           <template v-if="!s.business_name">Scrivi il nome dell'attività: compare nelle email.</template>
         </span>
       </div>
@@ -175,8 +175,8 @@ function setMode(mode) {
         <KSwitch v-model="modal.settings.notify" label="Avvisi" text="Avvisami a ogni nuova prenotazione e annullamento" />
         <template v-if="modal.settings.notify">
           <label class="field-label">Un indirizzo per riga<textarea v-model="modal.settings.notify_email" class="input" rows="3"></textarea></label>
-          <KSwitch v-model="modal.settings.notify_decide" label="Approvazione dall'email" text="Possono accettare o rifiutare dall'email, senza accesso all'editor" />
-          <p v-if="modal.settings.notify_decide" class="muted pz-small pz-m0">Ogni link vale per una sola richiesta e scade dopo 7 giorni. Chi legge l'email può decidere: metti solo indirizzi di persone fidate. Se togli un indirizzo, i suoi link smettono di funzionare.</p>
+          <KSwitch v-model="modal.settings.notify_decide" label="Gestione dall'email" text="Possono accettare, rifiutare e annullare dall'email, senza accesso all'editor" />
+          <p v-if="modal.settings.notify_decide" class="muted pz-small pz-m0">Se la richiesta è da approvare arrivano i link per accettare o rifiutare, validi 7 giorni; se è già confermata, il link per annullarla, valido fino all'orario prenotato. Chi legge l'email può decidere: metti solo indirizzi di persone fidate. Se togli un indirizzo, i suoi link smettono di funzionare.</p>
         </template>
       </template>
       <template v-else-if="modal.key === 'notes'">
@@ -198,11 +198,11 @@ function setMode(mode) {
         <label class="field-label"
           >Pagina del sito
           <select v-model="modal.settings.manage_page" class="input">
-            <option value="">Nessuna</option>
+            <option value="">Quella con il modulo di prenotazione</option>
             <option v-for="p in pages" :key="p" :value="p">/{{ p }}</option>
           </select>
         </label>
-        <p class="muted pz-small pz-m0">Il link nelle email porta qui. La pagina deve contenere il blocco «Gestione prenotazione»: <code>&lt;div k-plugin="prenotazioni:gestione"&gt;&lt;/div&gt;</code>.</p>
+        <p class="muted pz-small pz-m0">Da qui il cliente vede e annulla la sua prenotazione, e chi riceve gli avvisi la gestisce. È una pagina pubblica, ma mostra una prenotazione solo a chi arriva dal link nell'email. Se ne vuoi una dedicata, deve contenere il blocco <code>&lt;div k-plugin="prenotazioni:gestione"&gt;&lt;/div&gt;</code>.</p>
       </template>
       <template v-else-if="modal.key === 'reasons'">
         <div class="seg pz-self-start" role="group" aria-label="Lingua">

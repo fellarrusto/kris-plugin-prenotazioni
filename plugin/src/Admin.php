@@ -190,8 +190,7 @@ final class Admin
     {
         $all = array_filter($this->store->allBookings($date, $date), fn($b) => $b['id'] !== $excludeId);
         $calendar = Calendar::fromStore($this->store, $all);
-        $over = $calendar->bookedAt($date, $time);
-        return $over > $calendar->capacity() ? "Alle {$time} ora ci sono {$over} persone su {$calendar->capacity()} posti." : '';
+        return $calendar->overbooked($date, $time);
     }
 
     public function update(array $req): array
@@ -353,7 +352,8 @@ final class Admin
             if ($v === false || $v < $min || $v > $max) throw new PluginException("Il valore non è valido (da {$min} a {$max}).");
             $rules[$k] = $v;
         };
-        $int('capacity', 1, 1000);
+        $int('turn_capacity', 0, 5000);
+        $int('capacity', 0, 1000);
         $int('min_people', 1, 100);
         $int('max_people', 1, 500);
         $int('notice_hours', 0, 720);
@@ -373,9 +373,15 @@ final class Admin
                     $t = (string) ($band[1] ?? '');
                     if (!Store::isTime($f) || !Store::isTime($t)) throw new PluginException('Scrivi gli orari come 19:30.');
                     if ($t < $f) throw new PluginException("L'ultimo arrivo ({$t}) viene prima del primo ({$f}).");
-                    $clean[] = [$f, $t];
+                    // Posti di questo turno; vuoto: quelli della regola «Posti per turno»
+                    $seats = filter_var(($band[2] ?? '') === '' ? 0 : $band[2], FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 5000]]);
+                    if ($seats === false) throw new PluginException('Scrivi un numero di posti valido.');
+                    $clean[] = $seats > 0 ? [$f, $t, $seats] : [$f, $t];
                 }
                 usort($clean, fn($a, $b) => strcmp($a[0], $b[0]));
+                foreach ($clean as $i => $band) {
+                    if ($i > 0 && $band[0] <= $clean[$i - 1][1]) throw new PluginException("Due turni si sovrappongono alle {$band[0]}: il secondo deve iniziare dopo l'ultimo arrivo del primo.");
+                }
                 $rules['week'][(string) $day] = array_slice($clean, 0, 6);
             }
         }
@@ -579,7 +585,7 @@ final class Admin
     {
         $config = $this->store->config();
         return ['settings' => $config['settings'], 'terms' => $config['terms'], 'reasons' => $config['reasons'], 'languages' => $this->emailLangs(),
-            'max_people' => (int) $config['rules']['max_people']];
+            'max_people' => (int) $config['rules']['max_people'], 'link_page' => Store::linkPage($config)];
     }
 
     public function settingsSave(array $req): array
@@ -615,7 +621,7 @@ final class Admin
             if (array_key_exists('timezone', $in) && in_array((string) $in['timezone'], \DateTimeZone::listIdentifiers(), true)) $s['timezone'] = (string) $in['timezone'];
             if ($s['manage_page'] !== '' && preg_match('/^[a-z0-9_-]+$/i', $s['manage_page']) !== 1) throw new PluginException('Pagina non valida.');
             if ($s['notify'] && $s['notify_email'] === '') throw new PluginException('Scrivi l\'indirizzo a cui mandare gli avvisi.');
-            if ($s['notify'] && $s['notify_decide'] && $s['manage_page'] === '') throw new PluginException('Per approvare dall\'email serve la «Pagina per annullare»: sceglila prima nelle impostazioni.');
+            if ($s['notify'] && $s['notify_decide'] && Store::linkPage(['settings' => $s] + $config) === '') throw new PluginException('Per gestire dall\'email serve la pagina con il modulo: aprila una volta sul sito, poi salva di nuovo.');
             $s['site_url'] = $this->kris->siteUrl();
             $patch['settings'] = $s;
         }
